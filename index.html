@@ -1,13 +1,3 @@
-فهمیدم! این یک قابلیت مدیریتی فوق‌العاده برای معلم (یا کسی که پنل معلم رو داره) هست. 
-
-من ۳ قابلیت خیلی مهم به **پنل معلم** اضافه کردم:
-۱. **اخراج (Kick):** معلم می‌تونه کسی رو از سایت بیرون کنه (اون شخص فوراً از سایت خارج میشه).
-۲. **مسدود کردن (Ban):** معلم می‌تونه کسی رو کامل مسدود کنه (اون شخص دیگه نمی‌تونه وارد سایت بشه، مگر اینکه معلم آنبنش کنه).
-۳. **سکوت (Mute):** معلم می‌تونه دهن یک نفر رو ببنده (اون شخص دیگه نمی‌تونه توی هیچ‌کدوم از بخش‌های چت، پشتیبانی یا گروه‌ها پیام بفرسته).
-
-**این کد کامل و نهایی رو جایگزین کل فایل `index.html` کن:**
-
-```html
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -161,6 +151,7 @@ let activeChat = "public";
 let DB_DATA = { users: [], news: {}, chat: [], support: [], exams: [], groups: [], attendance: {}, creatorBio: "" };
 let selectedDate = "1405/07/01"; 
 let viewingExamId = null;
+let banCheckInterval = null;
 
 const AVATARS = [
   { bg: 'bg-1', icon: '🦊' }, { bg: 'bg-2', icon: '🐱' }, { bg: 'bg-3', icon: '🐼' }, { bg: 'bg-4', icon: '🐸' },
@@ -199,12 +190,18 @@ async function loadData() {
 
 async function saveData() {
   try {
-    await fetch(API_URL, {
+    const res = await fetch(API_URL, {
       method: "PUT",
       headers: { "Content-Type": "application/json", "X-Master-Key": API_KEY },
       body: JSON.stringify(DB_DATA)
     });
-  } catch (e) { console.log("خطا در ذخیره"); }
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return true;
+  } catch (e) {
+    console.error("خطا در ذخیره:", e);
+    alert("⚠️ ذخیره در سرور ناموفق بود! تغییرات ممکن است از بین برود. اینترنت را چک کن.");
+    return false;
+  }
 }
 
 async function register() {
@@ -212,7 +209,8 @@ async function register() {
   if (!name || !family || !phone) return authMsg.innerHTML = '<div class="msg err">همه فیلدها را پر کن!</div>';
   if (DB_DATA.users.find(u => u.phone === phone)) return authMsg.innerHTML = '<div class="msg err">این شماره قبلاً ثبت‌نام کرده!</div>';
   DB_DATA.users.push({ name, family, phone, id: Date.now(), bio: "", avatar: null, isBanned: false, isMuted: false });
-  await saveData();
+  const ok = await saveData();
+  if (!ok) return authMsg.innerHTML = '<div class="msg err">ثبت‌نام ذخیره نشد! دوباره تلاش کن.</div>';
   authMsg.innerHTML = '<div class="msg ok">ثبت‌نام موفق! حالا وارد شو.</div>';
   loginPhone.value = phone;
   regName.value = regFamily.value = regPhone.value = "";
@@ -231,6 +229,7 @@ function login() {
 }
 
 function logout() {
+  if (banCheckInterval) { clearInterval(banCheckInterval); banCheckInterval = null; }
   currentUser = null; isTeacher = false; activeTab = "news"; activeChat = "public"; viewingExamId = null;
   localStorage.removeItem("cls_current");
   app.classList.add("hidden"); authPage.classList.remove("hidden");
@@ -241,7 +240,28 @@ async function showApp() {
   currentUserEl.textContent = currentUser.name + " " + currentUser.family;
   teacherBadge.classList.toggle("hidden", !isTeacher);
   await loadData();
+  const fresh = DB_DATA.users.find(x => x.phone === currentUser.phone);
+  if (fresh) currentUser = fresh;
   renderTabs(); renderContent();
+
+  if (banCheckInterval) { clearInterval(banCheckInterval); banCheckInterval = null; }
+  if (!isTeacher) {
+    banCheckInterval = setInterval(async () => {
+      if (!currentUser || isTeacher) return;
+      try {
+        const res = await fetch(API_URL + "/latest", { headers: { "X-Master-Key": API_KEY } });
+        const data = await res.json();
+        if (!data.record || !data.record.users) return;
+        const freshU = data.record.users.find(x => x.phone === currentUser.phone);
+        if (!freshU) { alert("شما توسط مدیریت از سایت اخراج شدید."); logout(); return; }
+        if (freshU.isBanned) { alert("حساب شما مسدود شده است."); logout(); return; }
+        if (freshU.kickTrigger && freshU.kickTrigger !== currentUser.kickTrigger) {
+          alert("شما توسط مدیریت اخراج شدید."); logout(); return;
+        }
+        currentUser = freshU;
+      } catch (e) { /* شبکه قطع بود */ }
+    }, 10000);
+  }
 }
 
 function renderTabs() {
@@ -260,12 +280,14 @@ async function renderContent() {
   contentEl.innerHTML = "<p style='text-align:center;font-weight:bold;color:#a78bfa'>در حال بارگذاری...</p>";
   await loadData();
   
-  // اگر کاربر وسط سایت کیک شده بود
   if (!isTeacher && currentUser) {
     const u = DB_DATA.users.find(x => x.phone === currentUser.phone);
     if (!u) { alert("شما توسط مدیریت از سایت اخراج شدید."); logout(); return; }
     if (u.isBanned) { alert("حساب شما مسدود شده است."); logout(); return; }
-    currentUser = u; // آپدیت اطلاعات کاربر
+    if (u.kickTrigger && currentUser.kickTrigger && u.kickTrigger !== currentUser.kickTrigger) {
+      alert("شما توسط مدیریت اخراج شدید."); logout(); return;
+    }
+    currentUser = u;
   }
   
   contentEl.innerHTML = "";
@@ -320,16 +342,20 @@ function renderProfile() {
 
 async function selectAvatar(index) {
   const me = DB_DATA.users.find(u => u.phone === currentUser.phone);
+  const oldAvatar = me.avatar;
   me.avatar = AVATARS[index];
+  const ok = await saveData();
+  if (!ok) { me.avatar = oldAvatar; return; }
   currentUser.avatar = AVATARS[index];
-  await saveData();
   renderProfile();
 }
 
 async function saveProfile() {
   const me = DB_DATA.users.find(u => u.phone === currentUser.phone);
+  const oldBio = me.bio;
   me.bio = document.getElementById("bioInput").value;
-  await saveData(); 
+  const ok = await saveData(); 
+  if (!ok) { me.bio = oldBio; return; }
   alert("✅ پروفایل ذخیره شد!");
 }
 
@@ -349,7 +375,7 @@ function renderTeacherPanel() {
   }
   const dayNews = (DB_DATA.news || {})[selectedDate] || {};
   let usersHtml = DB_DATA.users.map(u => {
-    if (u.phone === currentUser.phone) return ""; // خود معلم رو نشون نده
+    if (u.phone === currentUser.phone) return "";
     let status = u.isBanned ? "<span style='color:#e74c3c'>(مسدود)</span>" : (u.isMuted ? "<span style='color:#f39c12'>(سکوت)</span>" : "<span style='color:#2ecc71'>(فعال)</span>");
     return `<div class="list-item">
       <span>${u.name} ${u.family} ${status}</span>
@@ -385,33 +411,38 @@ function renderTeacherPanel() {
 async function toggleBan(phone) {
   const u = DB_DATA.users.find(x => x.phone === phone);
   if (!u) return;
+  const oldBan = u.isBanned, oldMute = u.isMuted;
   u.isBanned = !u.isBanned;
-  if (u.isBanned) u.isMuted = false; // اگه بن شد، میوتش لغو میشه
-  await saveData(); renderTeacherPanel();
+  if (u.isBanned) u.isMuted = false;
+  const ok = await saveData();
+  if (!ok) { u.isBanned = oldBan; u.isMuted = oldMute; return; }
+  renderTeacherPanel();
 }
 async function toggleMute(phone) {
   const u = DB_DATA.users.find(x => x.phone === phone);
   if (!u) return;
+  const oldMute = u.isMuted;
   u.isMuted = !u.isMuted;
-  await saveData(); renderTeacherPanel();
+  const ok = await saveData();
+  if (!ok) { u.isMuted = oldMute; return; }
+  renderTeacherPanel();
 }
 async function kickUser(phone) {
-  if(!confirm("این کاربر اخراج شود؟ (می‌تواند دوباره وارد شود)")) return;
-  // برای کیک کردن، کاربر رو از لیست کل حذف نمی‌کنیم، فقط تو مرورگر خودش خطا می‌ده
-  // ولی چون اطلاعات مشترکه، بهترین راه اینه که یه پیام سیستم بفرستیم یا کاربر رو موقتا بن کنیم.
-  // برای راحتی کار، اینجا کاربر رو بن نمی‌کنیم، فقط ازش می‌خوایم صفحه رو رفرش کنه و از سایت خارج بشه.
+  if (!confirm("این کاربر اخراج شود؟ (می‌تواند دوباره وارد شود)")) return;
   const target = DB_DATA.users.find(u => u.phone === phone);
-  if(target) {
-    target.kickTrigger = Date.now(); // یه تریگر برای کیک
-    await saveData();
-    alert("کاربر در صورت آنلاین بودن، از سایت اخراج خواهد شد.");
-    renderTeacherPanel();
-  }
+  if (!target) return;
+  target.kickTrigger = Date.now();
+  const ok = await saveData();
+  if (!ok) return;
+  alert("کاربر در صورت آنلاین بودن، از سایت اخراج خواهد شد.");
+  renderTeacherPanel();
 }
 
 async function saveCreatorBio() {
   DB_DATA.creatorBio = document.getElementById("creatorBioInput").value;
-  await saveData(); alert("✅ متن بخش سازنده ذخیره شد!");
+  const ok = await saveData();
+  if (!ok) return;
+  alert("✅ متن بخش سازنده ذخیره شد!");
 }
 
 function renderThemes() {
@@ -457,7 +488,7 @@ function renderAttendance() {
 }
 function changeAttDate() { selectedDate = document.getElementById("attDate").value; renderAttendance(); }
 function setAttDate(d) { selectedDate = d; renderAttendance(); }
-async function setAtt(phone, val) { if (!isTeacher) return alert("فقط معلم!"); if (!DB_DATA.attendance[selectedDate]) DB_DATA.attendance[selectedDate] = {}; DB_DATA.attendance[selectedDate][phone] = val; await saveData(); renderAttendance(); }
+async function setAtt(phone, val) { if (!isTeacher) return alert("فقط معلم!"); if (!DB_DATA.attendance[selectedDate]) DB_DATA.attendance[selectedDate] = {}; const oldVal = DB_DATA.attendance[selectedDate][phone]; DB_DATA.attendance[selectedDate][phone] = val; const ok = await saveData(); if (!ok) { if (oldVal === undefined) delete DB_DATA.attendance[selectedDate][phone]; else DB_DATA.attendance[selectedDate][phone] = oldVal; return; } renderAttendance(); }
 
 function renderGrades() { 
   const exams = DB_DATA.exams || [];
@@ -484,9 +515,9 @@ function renderGrades() {
     }
   }
 }
-async function createExam() { const title = document.getElementById("newExamTitle").value.trim(); if (!title) return alert("اسم آزمون را بنویسید."); DB_DATA.exams.push({ id: Date.now(), title: title, results: [] }); await saveData(); renderGrades(); }
-async function deleteExam(id) { if (!confirm("مطمئنی می‌خوای این آزمون حذف بشه؟")) return; DB_DATA.exams = DB_DATA.exams.filter(e => e.id !== id); await saveData(); renderGrades(); }
-async function saveExamResult(examId, phone) { const exam = DB_DATA.exams.find(e => e.id === examId); if (!exam) return; const scoreVal = document.getElementById(`score_${examId}_${phone}`).value.trim(); const noteVal = document.getElementById(`note_${examId}_${phone}`).value.trim(); let resultIndex = exam.results.findIndex(r => r.phone === phone); if (resultIndex !== -1) { exam.results[resultIndex].score = scoreVal; exam.results[resultIndex].note = noteVal; } else { exam.results.push({ phone: phone, score: scoreVal, note: noteVal }); } await saveData(); alert("✅ نمره و یادداشت ذخیره شد."); }
+async function createExam() { const title = document.getElementById("newExamTitle").value.trim(); if (!title) return alert("اسم آزمون را بنویسید."); DB_DATA.exams.push({ id: Date.now(), title: title, results: [] }); const ok = await saveData(); if (!ok) { DB_DATA.exams = DB_DATA.exams.filter(e => e.title !== title); return; } renderGrades(); }
+async function deleteExam(id) { if (!confirm("مطمئنی می‌خوای این آزمون حذف بشه؟")) return; const backup = JSON.parse(JSON.stringify(DB_DATA.exams)); DB_DATA.exams = DB_DATA.exams.filter(e => e.id !== id); const ok = await saveData(); if (!ok) { DB_DATA.exams = backup; return; } renderGrades(); }
+async function saveExamResult(examId, phone) { const exam = DB_DATA.exams.find(e => e.id === examId); if (!exam) return; const scoreVal = document.getElementById(`score_${examId}_${phone}`).value.trim(); const noteVal = document.getElementById(`note_${examId}_${phone}`).value.trim(); let resultIndex = exam.results.findIndex(r => r.phone === phone); const oldResult = resultIndex !== -1 ? { ...exam.results[resultIndex] } : null; if (resultIndex !== -1) { exam.results[resultIndex].score = scoreVal; exam.results[resultIndex].note = noteVal; } else { exam.results.push({ phone: phone, score: scoreVal, note: noteVal }); } const ok = await saveData(); if (!ok) { if (oldResult) exam.results[resultIndex] = oldResult; else exam.results = exam.results.filter(r => r.phone !== phone); return; } alert("✅ نمره و یادداشت ذخیره شد."); }
 
 function renderChat() { 
   const users = DB_DATA.users; const groups = DB_DATA.groups || []; const others = users.filter(u => u.phone !== currentUser.phone);
@@ -530,13 +561,14 @@ async function sendChat() {
   const t = chatInput.value.trim(); if (!t) return; 
   const msg = { from: currentUser.phone, text: t, time: Date.now() }; 
   if (activeChat.startsWith("pv:")) msg.to = activeChat.slice(3); else if (activeChat.startsWith("group:")) msg.group = activeChat.slice(6); 
-  DB_DATA.chat.push(msg); await saveData(); renderChat(); 
+  DB_DATA.chat.push(msg); const ok = await saveData(); if (!ok) { DB_DATA.chat = DB_DATA.chat.filter(m => m !== msg); return; } renderChat(); 
 }
 async function createGroup() { 
   if (currentUser.isMuted) return alert("شما سکوت هستید!");
   const name = newGroupName.value.trim(); if (!name) return alert("اسم گروه را بنویس"); 
-  DB_DATA.groups.push({ id: Date.now(), name, members: DB_DATA.users.map(u => u.phone) }); 
-  await saveData(); renderChat(); 
+  const group = { id: Date.now(), name, members: DB_DATA.users.map(u => u.phone) };
+  DB_DATA.groups.push(group); 
+  const ok = await saveData(); if (!ok) { DB_DATA.groups = DB_DATA.groups.filter(g => g.id !== group.id); return; } renderChat(); 
 }
 
 function renderSupport() { 
@@ -570,15 +602,32 @@ function renderSupport() {
 async function sendSupport() { 
   if (currentUser.isMuted) return alert("شما سکوت هستید!");
   const t = document.getElementById("supportInput").value.trim(); if (!t) return; 
-  DB_DATA.support.push({ id: Date.now(), type: "q", from: currentUser.phone, text: t, time: Date.now() }); 
-  await saveData(); renderSupport(); 
+  const msg = { id: Date.now(), type: "q", from: currentUser.phone, text: t, time: Date.now() };
+  DB_DATA.support.push(msg); 
+  const ok = await saveData(); if (!ok) { DB_DATA.support = DB_DATA.support.filter(m => m.id !== msg.id); return; } renderSupport(); 
 }
-async function answerSupport(qid) { const t = document.getElementById(`ans_${qid}`).value.trim(); if (!t) return; DB_DATA.support.push({ id: Date.now(), type: "a", replyTo: qid, from: currentUser.phone, text: t, time: Date.now() }); await saveData(); renderSupport(); }
-async function deleteSupportMsg(id) { if (!confirm("مطمئنی می‌خوای این پیام حذف بشه؟")) return; DB_DATA.support = DB_DATA.support.filter(m => m.id !== id); await saveData(); renderSupport(); }
+async function answerSupport(qid) { const t = document.getElementById(`ans_${qid}`).value.trim(); if (!t) return; const msg = { id: Date.now(), type: "a", replyTo: qid, from: currentUser.phone, text: t, time: Date.now() }; DB_DATA.support.push(msg); const ok = await saveData(); if (!ok) { DB_DATA.support = DB_DATA.support.filter(m => m.id !== msg.id); return; } renderSupport(); }
+async function deleteSupportMsg(id) { if (!confirm("مطمئنی می‌خوای این پیام حذف بشه؟")) return; const backup = JSON.parse(JSON.stringify(DB_DATA.support)); DB_DATA.support = DB_DATA.support.filter(m => m.id !== id); const ok = await saveData(); if (!ok) { DB_DATA.support = backup; return; } renderSupport(); }
 
 function changeTeacherDate() { selectedDate = document.getElementById("tDate").value; renderTeacherPanel(); }
-function checkCode() { if (codeInput.value === TEACHER_CODE) { if (!localStorage.getItem("cls_teacher_owner")) localStorage.setItem("cls_teacher_owner", currentUser.phone); isTeacher = true; teacherBadge.classList.remove("hidden"); renderContent(); } else alert("❌ کد اشتباه!"); }
-async function saveNews() { if (!DB_DATA.news) DB_DATA.news = {}; DB_DATA.news[selectedDate] = { lessons: tLessons.value, homework: tHomework.value, supplies: tSupplies.value }; await saveData(); alert("✅ اخبار ذخیره شد!"); renderContent(); }
+function checkCode() { 
+  if (codeInput.value === TEACHER_CODE) { 
+    if (!localStorage.getItem("cls_teacher_owner")) localStorage.setItem("cls_teacher_owner", currentUser.phone); 
+    isTeacher = true; 
+    teacherBadge.classList.remove("hidden"); 
+    if (banCheckInterval) { clearInterval(banCheckInterval); banCheckInterval = null; }
+    renderContent(); 
+  } else alert("❌ کد اشتباه!"); 
+}
+async function saveNews() { 
+  if (!DB_DATA.news) DB_DATA.news = {}; 
+  const oldNews = DB_DATA.news[selectedDate] ? { ...DB_DATA.news[selectedDate] } : null;
+  DB_DATA.news[selectedDate] = { lessons: tLessons.value, homework: tHomework.value, supplies: tSupplies.value }; 
+  const ok = await saveData(); 
+  if (!ok) { if (oldNews) DB_DATA.news[selectedDate] = oldNews; else delete DB_DATA.news[selectedDate]; return; }
+  alert("✅ اخبار ذخیره شد!"); 
+  renderContent(); 
+}
 
 const authPage = document.getElementById("authPage");
 const app = document.getElementById("app");
@@ -603,4 +652,3 @@ init();
 </script>
 </body>
 </html>
-```
