@@ -7,7 +7,7 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, sans-serif; }
   
-  /* پس زمینه میز گیمینگ مشکی با خطوط نئونی */
+  /* استایل های پیشفرض (گیمینگ) */
   body { 
     background-color: #0d0d12;
     background-image: 
@@ -17,26 +17,54 @@
       linear-gradient(-45deg, #0d0d12 0%, #1a1a24 100%);
     background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
     background-attachment: fixed;
-    min-height: 100vh; padding: 20px; color: #333; 
+    min-height: 100vh; padding: 20px; color: #333; transition: all 0.5s ease;
   }
+
+  /* تم ها */
+  body.theme-gaming { background-color: #0d0d12; background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px), radial-gradient(circle at 50% 0%, rgba(118, 75, 162, 0.4) 0%, transparent 60%), linear-gradient(-45deg, #0d0d12 0%, #1a1a24 100%); background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%; }
+  body.theme-ocean { background: linear-gradient(-45deg, #1e3c72, #2a5298, #6a11cb, #2575fc); background-size: 400% 400%; animation: gradientBG 15s ease infinite; }
+  body.theme-sunset { background: linear-gradient(-45deg, #ff7e5f, #feb47b, #ff6a88, #ff99cc); background-size: 400% 400%; animation: gradientBG 15s ease infinite; }
+  body.theme-light { background: #f0f2f5; background-image: none; }
   @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
 
   .container { max-width: 900px; margin: 0 auto; }
   
+  /* کارت ها بر اساس تم تغییر می کنند */
   .card { 
     background: rgba(25, 25, 35, 0.75); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
     border: 1px solid rgba(118, 75, 162, 0.3); border-radius: 20px; 
-    padding: 24px; margin-bottom: 20px; 
+    padding: 24px; margin-bottom: 20px; color: #e0e0e0;
     box-shadow: 0 15px 35px rgba(0,0,0,0.6), inset 0 0 20px rgba(118, 75, 162, 0.1); 
-    color: #e0e0e0;
+    transition: all 0.5s ease;
   }
   
-  h1 { text-align: center; color: #fff; text-shadow: 0 0 10px rgba(118, 75, 162, 0.8), 0 0 20px rgba(118, 75, 162, 0.4); margin-bottom: 24px; font-size: 36px; font-weight: bold; }
-  h2 { color: #a78bfa; margin-bottom: 16px; font-size: 20px; text-shadow: 0 0 5px rgba(167, 139, 250, 0.5); }
-  h3 { color: #a78bfa; margin: 16px 0 8px; font-size: 16px; }
+  /* استایل های مخصوص تم روشن */
+  body.theme-light .card { background: #ffffff; border: 1px solid #ddd; box-shadow: 0 10px 30px rgba(0,0,0,0.1); color: #333; }
+  body.theme-light h1 { color: #4a148c; text-shadow: none; }
+  body.theme-light h2, body.theme-light h3 { color: #4a148c; text-shadow: none; }
+  body.theme-light .list-item { color: #333; border-bottom: 1px solid #eee; }
+  body.theme-light input, body.theme-light textarea, body.theme-light select { background: #f9f9f9; color: #333; border: 2px solid #ccc; }
+  body.theme-light input::placeholder { color: #888; }
+  body.theme-light .chat-box { background: #f5f5f5; border: 1px solid #ddd; }
+  body.theme-light .chat-msg.other { background: #fff; color: #333; border: 1px solid #ddd; }
+  body.theme-light .chat-msg .name { color: #764ba2; }
+  body.theme-light .group-item { color: #333; background: #f5f5f5; border: 1px solid #eee; }
+  body.theme-light .group-item.active { background: #764ba2; color: white; }
+  body.theme-light .section-title { color: #4a148c; }
+  body.theme-light .tab-bar { background: rgba(255,255,255,0.8); border: 1px solid #ddd; }
+  body.theme-light .tab-bar button { color: #4a148c; border: 1px solid #ddd; }
+  body.theme-light .tab-bar button.active { background: #4a148c; color: white; }
+  body.theme-light .exam-card { background: #fff; border-right-color: #f39c12; border-top-color: #eee; }
+  body.theme-light .exam-note { background: #fff3cd; color: #333; }
+  body.theme-light .chat-msg.question { background: #fff3cd; color: #333; border-right-color: #f39c12; }
+  body.theme-light .chat-msg.answer { background: #d4edda; color: #333; border-right-color: #27ae60; }
+
+  h1 { text-align: center; color: #fff; text-shadow: 0 0 10px rgba(118, 75, 162, 0.8), 0 0 20px rgba(118, 75, 162, 0.4); margin-bottom: 24px; font-size: 36px; font-weight: bold; transition: all 0.5s ease; }
+  h2 { color: #a78bfa; margin-bottom: 16px; font-size: 20px; text-shadow: 0 0 5px rgba(167, 139, 250, 0.5); transition: all 0.5s ease; }
+  h3 { color: #a78bfa; margin: 16px 0 8px; font-size: 16px; transition: all 0.5s ease; }
   
   input, textarea, button, select { font-family: Tahoma; }
-  input, textarea, select { width: 100%; padding: 12px; border: 2px solid rgba(118, 75, 162, 0.4); border-radius: 10px; margin-bottom: 12px; font-size: 14px; background: rgba(0,0,0,0.5); color: #fff; }
+  input, textarea, select { width: 100%; padding: 12px; border: 2px solid rgba(118, 75, 162, 0.4); border-radius: 10px; margin-bottom: 12px; font-size: 14px; background: rgba(0,0,0,0.5); color: #fff; transition: all 0.5s ease; }
   input:focus, textarea:focus, select:focus { outline: none; border-color: #a78bfa; box-shadow: 0 0 10px rgba(167, 139, 250, 0.5); }
   input::placeholder, textarea::placeholder { color: #888; }
   select option { background: #1a1a24; color: #fff; }
@@ -46,11 +74,12 @@
   button.small { padding: 6px 12px; font-size: 12px; }
   button.danger { background: linear-gradient(135deg, #e74c3c, #c0392b); box-shadow: 0 4px 15px rgba(231,76,60,0.4); }
   button.success { background: linear-gradient(135deg, #27ae60, #2ecc71); box-shadow: 0 4px 15px rgba(39,174,96,0.4); }
-  button.ghost { background: rgba(255,255,255,0.1); color: #ccc; border: 1px solid rgba(255,255,255,0.2); box-shadow: none; }
+  button.ghost { background: rgba(255,255,255,0.1); color: #ccc; border: 1px solid rgba(255,255,255,0.2); box-shadow: none; transition: all 0.5s ease; }
   button.ghost:hover { background: rgba(255,255,255,0.2); }
+  body.theme-light button.ghost { background: #eee; color: #333; border: 1px solid #ccc; }
 
   .hidden { display: none; }
-  .tab-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 25px; background: rgba(0, 0, 0, 0.6); padding: 10px; border-radius: 15px; backdrop-filter: blur(10px); border: 1px solid rgba(118, 75, 162, 0.3); }
+  .tab-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 25px; background: rgba(0, 0, 0, 0.6); padding: 10px; border-radius: 15px; backdrop-filter: blur(10px); border: 1px solid rgba(118, 75, 162, 0.3); transition: all 0.5s ease; }
   .tab-bar button { flex: 1; min-width: 100px; background: transparent; color: #a78bfa; box-shadow: none; border: 1px solid rgba(118, 75, 162, 0.2); border-radius: 10px; padding: 10px; font-size: 14px; }
   .tab-bar button:hover { background: rgba(118, 75, 162, 0.2); transform: scale(1.05); }
   .tab-bar button.active { background: #764ba2; color: white; font-weight: bold; box-shadow: 0 0 15px rgba(118, 75, 162, 0.8); transform: scale(1.05); }
@@ -58,17 +87,18 @@
   .msg { padding: 10px; border-radius: 8px; margin-bottom: 12px; font-size: 14px; }
   .msg.ok { background: rgba(39, 174, 96, 0.2); color: #2ecc71; border: 1px solid #2ecc71; }
   .msg.err { background: rgba(231, 76, 60, 0.2); color: #e74c3c; border: 1px solid #e74c3c; }
-  .list-item { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; color: #ccc; }
+  
+  .list-item { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; color: #ccc; transition: all 0.5s ease; }
   .list-item:last-child { border-bottom: none; }
   
-  .chat-box { height: 350px; overflow-y: auto; background: rgba(0,0,0,0.4); border-radius: 10px; padding: 15px; margin-bottom: 12px; border: 1px solid rgba(118, 75, 162, 0.2); display: flex; flex-direction: column; }
+  .chat-box { height: 350px; overflow-y: auto; background: rgba(0,0,0,0.4); border-radius: 10px; padding: 15px; margin-bottom: 12px; border: 1px solid rgba(118, 75, 162, 0.2); display: flex; flex-direction: column; transition: all 0.5s ease; }
   .chat-msg { padding: 10px 15px; border-radius: 10px; margin-bottom: 10px; max-width: 85%; position: relative; }
   .chat-msg.mine { background: linear-gradient(135deg, #764ba2, #667eea); color: white; margin-right: auto; margin-left: 0; }
-  .chat-msg.other { background: rgba(255,255,255,0.1); color: #ddd; margin-left: auto; margin-right: 0; border: 1px solid rgba(255,255,255,0.1); }
+  .chat-msg.other { background: rgba(255,255,255,0.1); color: #ddd; margin-left: auto; margin-right: 0; border: 1px solid rgba(255,255,255,0.1); transition: all 0.5s ease; }
   .chat-msg .name { font-weight: bold; font-size: 11px; opacity: 0.8; margin-bottom: 5px; color: #a78bfa; }
   .chat-msg .time { font-size: 10px; opacity: 0.7; margin-top: 5px; text-align: left; }
-  .chat-msg.answer { background: rgba(39, 174, 96, 0.15); border-right: 4px solid #2ecc71; color: #ddd; }
-  .chat-msg.question { background: rgba(243, 156, 18, 0.15); border-right: 4px solid #f39c12; color: #ddd; }
+  .chat-msg.answer { background: rgba(39, 174, 96, 0.15); border-right: 4px solid #2ecc71; color: #ddd; transition: all 0.5s ease; }
+  .chat-msg.question { background: rgba(243, 156, 18, 0.15); border-right: 4px solid #f39c12; color: #ddd; transition: all 0.5s ease; }
   
   .del-btn { position: absolute; top: 5px; left: 5px; background: #e74c3c; color: white; border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
   .del-btn:hover { background: #c0392b; transform: scale(1.1); }
@@ -79,16 +109,16 @@
   .group-item { padding: 10px; background: rgba(255,255,255,0.05); border-radius: 8px; margin-bottom: 8px; cursor: pointer; display: flex; justify-content: space-between; transition: 0.2s; color: #ccc; }
   .group-item:hover { background: rgba(118, 75, 162, 0.2); transform: scale(1.02); }
   .group-item.active { background: #764ba2; color: white; }
-  .section-title { font-weight: bold; margin: 16px 0 8px; color: #a78bfa; }
+  .section-title { font-weight: bold; margin: 16px 0 8px; color: #a78bfa; transition: all 0.5s ease; }
   
   .exam-btn { display: block; width: 100%; text-align: right; margin-bottom: 10px; background: linear-gradient(135deg, #f39c12, #e67e22); font-size: 16px; padding: 15px; border: 1px solid #f39c12; box-shadow: 0 0 15px rgba(243, 156, 18, 0.4); }
-  .exam-card { background: rgba(0,0,0,0.5); border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.5); border-right: 8px solid #f39c12; margin-bottom: 15px; border-top: 1px solid rgba(255,255,255,0.1); }
+  .exam-card { background: rgba(0,0,0,0.5); border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.5); border-right: 8px solid #f39c12; margin-bottom: 15px; border-top: 1px solid rgba(255,255,255,0.1); transition: all 0.5s ease; }
   .exam-title { font-size: 22px; font-weight: bold; color: #f39c12; margin-bottom: 15px; text-shadow: 0 0 10px rgba(243, 156, 18, 0.5); }
   .exam-score { font-size: 40px; font-weight: bold; color: #2ecc71; margin-bottom: 10px; text-shadow: 0 0 15px rgba(46, 204, 113, 0.5); }
-  .exam-note { background: rgba(243, 156, 18, 0.1); padding: 15px; border-radius: 8px; color: #ccc; font-style: italic; text-align: right; border-right: 4px solid #e67e22; }
+  .exam-note { background: rgba(243, 156, 18, 0.1); padding: 15px; border-radius: 8px; color: #ccc; font-style: italic; text-align: right; border-right: 4px solid #e67e22; transition: all 0.5s ease; }
 </style>
 </head>
-<body>
+<body class="theme-gaming">
 <div class="container">
   <h1>🏫 کلاس خانم افضلی</h1>
 
@@ -127,6 +157,13 @@ let activeChat = "public";
 let DB_DATA = { users: [], news: {}, chat: [], support: [], exams: [], groups: [], attendance: {} };
 let selectedDate = "1405/07/01"; 
 let viewingExamId = null;
+
+// سیستم تم ها
+function changeTheme(themeName) {
+  document.body.className = "theme-" + themeName;
+  localStorage.setItem("cls_theme", themeName);
+  renderContent(); // برای اعمال تغییرات روی دکمه های فعال
+}
 
 async function loadData() {
   document.getElementById("authMsg").innerHTML = '<div class="msg ok">در حال دریافت اطلاعات...</div>';
@@ -201,6 +238,7 @@ function renderTabs() {
     { id: "chat", label: "💬 چت" },
     { id: "support", label: "🆘 پشتیبانی" },
     { id: "profile", label: "👤 پروفایل" },
+    { id: "themes", label: "🎨 ظاهر" }, /* تب جدید */
     { id: "teacher", label: "🔐 پنل معلم" }
   ];
   tabsEl.innerHTML = tabs.map(t =>
@@ -214,7 +252,7 @@ function switchTab(id) {
 }
 
 async function renderContent() {
-  contentEl.innerHTML = "<p style='text-align:center;color:white;font-weight:bold'>در حال بارگذاری...</p>";
+  contentEl.innerHTML = "<p style='text-align:center;font-weight:bold;color:#a78bfa'>در حال بارگذاری...</p>";
   await loadData();
   contentEl.innerHTML = "";
   switch(activeTab) {
@@ -224,10 +262,28 @@ async function renderContent() {
     case "chat": renderChat(); break;
     case "support": renderSupport(); break;
     case "profile": renderProfile(); break;
+    case "themes": renderThemes(); break; /* تب جدید */
     case "teacher": renderTeacherPanel(); break;
   }
 }
 
+// ===== بخش انتخاب تم =====
+function renderThemes() {
+  const currentTheme = localStorage.getItem("cls_theme") || "gaming";
+  contentEl.innerHTML = `<div class="card">
+    <h2>🎨 حالت پس‌زمینه را انتخاب کنید</h2>
+    <p style="font-size:13px; margin-bottom:20px; color:#888;">تم انتخابی فقط برای شما ذخیره می‌شود و روی بقیه تاثیری ندارد.</p>
+    
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+      <button class="${currentTheme==='gaming'?'success':'ghost'}" style="height:80px; font-size:16px;" onclick="changeTheme('gaming')">🌌 گیمینگ (مشکی)</button>
+      <button class="${currentTheme==='ocean'?'success':'ghost'}" style="height:80px; font-size:16px;" onclick="changeTheme('ocean')">🌊 اقیانوس (آبی)</button>
+      <button class="${currentTheme==='sunset'?'success':'ghost'}" style="height:80px; font-size:16px;" onclick="changeTheme('sunset')">🌅 غروب (نارنجی)</button>
+      <button class="${currentTheme==='light'?'success':'ghost'}" style="height:80px; font-size:16px;" onclick="changeTheme('light')">☀️ روز (روشن)</button>
+    </div>
+  </div>`;
+}
+
+// ===== بقیه بخش ها =====
 function getDateOptions() {
   const months = [
     { name: "مهر", days: 30 }, { name: "آبان", days: 30 }, { name: "آذر", days: 30 },
@@ -252,26 +308,25 @@ function renderNews() {
   const dayNews = news[selectedDate] || {};
   contentEl.innerHTML = `<div class="card">
     <h2>📰 اخبار و تکالیف روز</h2>
-    <div class="row" style="margin-bottom: 16px; background: rgba(0,0,0,0.4); padding: 10px; border-radius: 8px;">
-      <label style="font-weight:bold; color:#a78bfa;">📅 تاریخ:</label>
+    <div class="row" style="margin-bottom: 16px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px;">
+      <label style="font-weight:bold;">📅 تاریخ:</label>
       <select id="newsDate" onchange="changeNewsDate()" style="margin:0; flex:1; font-weight:bold; cursor:pointer;">
         ${getDateOptions()}
       </select>
     </div>
-    <div style="margin-bottom:12px;"><b>📚 درس‌های امروز:</b><p style="white-space:pre-wrap;color:#ccc;">${dayNews.lessons || "هنوز ثبت نشده"}</p></div>
-    <div style="margin-bottom:12px;"><b>📝 تکالیف امروز:</b><p style="white-space:pre-wrap;color:#ccc;">${dayNews.homework || "هنوز ثبت نشده"}</p></div>
-    <div><b>🎒 وسایل لازم برای فردا:</b><p style="white-space:pre-wrap;color:#ccc;">${dayNews.supplies || "هنوز ثبت نشده"}</p></div>
+    <div style="margin-bottom:12px;"><b>📚 درس‌های امروز:</b><p style="white-space:pre-wrap;">${dayNews.lessons || "هنوز ثبت نشده"}</p></div>
+    <div style="margin-bottom:12px;"><b>📝 تکالیف امروز:</b><p style="white-space:pre-wrap;">${dayNews.homework || "هنوز ثبت نشده"}</p></div>
+    <div><b>🎒 وسایل لازم برای فردا:</b><p style="white-space:pre-wrap;">${dayNews.supplies || "هنوز ثبت نشده"}</p></div>
   </div>`;
 }
-
 function changeNewsDate() { selectedDate = document.getElementById("newsDate").value; renderNews(); }
 
 function renderAttendance() {
   const att = DB_DATA.attendance || {};
   const savedDates = Object.keys(att).sort().reverse();
   let dateSelector = `
-    <div class="row" style="margin-bottom: 16px; background: rgba(0,0,0,0.4); padding: 10px; border-radius: 8px;">
-      <label style="font-weight:bold; color:#a78bfa;">📅 تاریخ:</label>
+    <div class="row" style="margin-bottom: 16px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px;">
+      <label style="font-weight:bold;">📅 تاریخ:</label>
       <select id="attDate" onchange="changeAttDate()" style="margin:0; flex:1; font-weight:bold; cursor:pointer;">${getDateOptions()}</select>
     </div>`;
   if (savedDates.length > 0) {
@@ -286,7 +341,6 @@ function renderAttendance() {
   }).join("");
   contentEl.innerHTML = `<div class="card"><h2>📋 حضور و غیاب</h2>${dateSelector}<hr style="border:0; border-top:1px dashed #444; margin-bottom:16px;">${rows || "<p>کسی نیست</p>"}</div>`;
 }
-
 function changeAttDate() { selectedDate = document.getElementById("attDate").value; renderAttendance(); }
 function setAttDate(d) { selectedDate = d; renderAttendance(); }
 async function setAtt(phone, val) {
@@ -300,19 +354,17 @@ function renderGrades() {
   const exams = DB_DATA.exams || [];
   if (isTeacher) {
     let html = `<h3>مدیریت آزمون‌ها</h3>`;
-    html += `<div style="background: rgba(0,0,0,0.4); padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+    html += `<div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 10px; margin-bottom: 20px;">
       <b>➕ ساخت آزمون جدید:</b>
       <div class="row" style="margin-top:10px;">
         <input id="newExamTitle" placeholder="مثلاً: امتحان ریاضی آبان" style="margin:0; flex:2;">
         <button class="small success" onclick="createExam()">ساخت آزمون</button>
       </div>
     </div>`;
-
-    if (exams.length === 0) {
-      html += "<p>هنوز آزمونی ساخته نشده است.</p>";
-    } else {
+    if (exams.length === 0) { html += "<p>هنوز آزمونی ساخته نشده است.</p>"; } 
+    else {
       exams.forEach(exam => {
-        html += `<div style="background:rgba(0,0,0,0.4); border-radius:12px; padding:15px; margin-bottom:15px; border-right:5px solid #f39c12; border-top:1px solid rgba(255,255,255,0.1);">
+        html += `<div style="background:rgba(0,0,0,0.2); border-radius:12px; padding:15px; margin-bottom:15px; border-right:5px solid #f39c12; border-top:1px solid rgba(255,255,255,0.1);">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <b style="color:#f39c12; font-size:18px;">${exam.title}</b>
             <button class="small danger" onclick="deleteExam(${exam.id})">حذف آزمون</button>
@@ -332,7 +384,6 @@ function renderGrades() {
       });
     }
     contentEl.innerHTML = `<div class="card"><h2>📝 نمرات و آزمون‌ها</h2>${html}</div>`;
-  
   } else {
     if (viewingExamId !== null) {
       const exam = exams.find(e => e.id === viewingExamId);
@@ -342,42 +393,36 @@ function renderGrades() {
         <button class="small ghost" style="margin-bottom:15px;" onclick="viewingExamId=null; renderGrades();">🔙 بازگشت به لیست</button>
         <div class="exam-card">
           <div class="exam-title">${exam.title}</div>
-          <div style="color:#888; font-size:13px; margin-bottom:10px;">نمره شما در این آزمون:</div>
+          <div style="font-size:13px; margin-bottom:10px;">نمره شما در این آزمون:</div>
           <div class="exam-score">${result.score}</div>
-          <div style="color:#888; font-size:13px; margin-top:15px; margin-bottom:10px;">یادداشت معلم:</div>
+          <div style="font-size:13px; margin-top:15px; margin-bottom:10px;">یادداشت معلم:</div>
           <div class="exam-note">${result.note || "معلم برای این آزمون یادداشتی ننوشته است."}</div>
         </div>
       </div>`;
     } else {
-      let html = `<h3>لیست آزمون‌ها:</h3><p style="font-size:13px; color:#888; margin-bottom:15px;">برای دیدن نمره و یادداشت، روی هر آزمون کلیک کنید.</p>`;
+      let html = `<h3>لیست آزمون‌ها:</h3><p style="font-size:13px; margin-bottom:15px;">برای دیدن نمره و یادداشت، روی هر آزمون کلیک کنید.</p>`;
       const myExams = exams.filter(exam => exam.results.some(r => r.phone === currentUser.phone && r.score !== ""));
-      if (myExams.length === 0) {
-        html += "<p style='text-align:center; color:#888'>هنوز نمره‌ای برای شما ثبت نشده است.</p>";
-      } else {
+      if (myExams.length === 0) { html += "<p style='text-align:center;'>هنوز نمره‌ای برای شما ثبت نشده است.</p>"; } 
+      else {
         myExams.forEach(exam => {
-          html += `<button class="exam-btn" onclick="viewingExamId=${exam.id}; renderGrades();">
-            📄 ${exam.title}
-          </button>`;
+          html += `<button class="exam-btn" onclick="viewingExamId=${exam.id}; renderGrades();">📄 ${exam.title}</button>`;
         });
       }
       contentEl.innerHTML = `<div class="card"><h2>📊 کارنامه من</h2>${html}</div>`;
     }
   }
 }
-
 async function createExam() {
   const title = document.getElementById("newExamTitle").value.trim();
   if (!title) return alert("اسم آزمون را بنویسید.");
   DB_DATA.exams.push({ id: Date.now(), title: title, results: [] });
   await saveData(); renderGrades();
 }
-
 async function deleteExam(id) {
   if (!confirm("مطمئنی می‌خوای این آزمون حذف بشه؟")) return;
   DB_DATA.exams = DB_DATA.exams.filter(e => e.id !== id);
   await saveData(); renderGrades();
 }
-
 async function saveExamResult(examId, phone) {
   const exam = DB_DATA.exams.find(e => e.id === examId);
   if (!exam) return;
@@ -390,21 +435,19 @@ async function saveExamResult(examId, phone) {
   } else {
     exam.results.push({ phone: phone, score: scoreVal, note: noteVal });
   }
-  await saveData();
-  alert("✅ نمره و یادداشت ذخیره شد.");
+  await saveData(); alert("✅ نمره و یادداشت ذخیره شد.");
 }
 
 function renderChat() {
   const users = DB_DATA.users;
   const groups = DB_DATA.groups || [];
   const others = users.filter(u => u.phone !== currentUser.phone);
-
   let convList = `<div class="group-item ${activeChat==='public'?'active':''}" onclick="openChat('public')"><span>🌐 چت عمومی</span></div>`;
   convList += `<div class="section-title">👥 گروه‌ها</div>`;
-  convList += groups.map(g => `<div class="group-item ${activeChat==='group:'+g.id?'active':''}" onclick="openChat('group:${g.id}')"><span>👥 ${g.name}</span></div>`).join("") || "<p style='font-size:13px;color:#888'>گروهی نیست</p>";
+  convList += groups.map(g => `<div class="group-item ${activeChat==='group:'+g.id?'active':''}" onclick="openChat('group:${g.id}')"><span>👥 ${g.name}</span></div>`).join("") || "<p style='font-size:13px;'>گروهی نیست</p>";
   convList += `<div class="row" style="margin-top:8px"><input id="newGroupName" placeholder="اسم گروه جدید" style="margin:0"><button class="small" onclick="createGroup()">+ گروه</button></div>`;
   convList += `<div class="section-title">💬 چت خصوصی</div>`;
-  convList += others.map(u => `<div class="group-item ${activeChat==='pv:'+u.phone?'active':''}" onclick="openChat('pv:${u.phone}')"><span>${u.name} ${u.family}</span></div>`).join("") || "<p style='font-size:13px;color:#888'>کسی نیست</p>";
+  convList += others.map(u => `<div class="group-item ${activeChat==='pv:'+u.phone?'active':''}" onclick="openChat('pv:${u.phone}')"><span>${u.name} ${u.family}</span></div>`).join("") || "<p style='font-size:13px;'>کسی نیست</p>";
 
   let msgsHtml = "";
   let title = "";
@@ -420,12 +463,12 @@ function renderChat() {
     const gid = activeChat.slice(6); const g = groups.find(x => x.id == gid);
     if (g) { title = "👥 " + g.name; msgsHtml = allMsgs.filter(m => m.group == g.id).map(m => renderMsg(m)).join(""); }
   }
-  if (!msgsHtml) msgsHtml = "<p style='color:#888;text-align:center'>هنوز پیامی نیست</p>";
+  if (!msgsHtml) msgsHtml = "<p style='text-align:center'>هنوز پیامی نیست</p>";
 
   contentEl.innerHTML = `<div class="card">
     <h2>💬 چت</h2>
     <div style="display:grid;grid-template-columns:1fr 2fr;gap:12px" class="chat-layout">
-      <div style="background:rgba(0,0,0,0.4);padding:8px;border-radius:8px;max-height:420px;overflow-y:auto">${convList}</div>
+      <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:8px;max-height:420px;overflow-y:auto">${convList}</div>
       <div>
         <h3>${title}</h3>
         <div class="chat-box" id="chatBox">${msgsHtml}</div>
@@ -435,12 +478,10 @@ function renderChat() {
   </div>`;
   const box = document.getElementById("chatBox"); if (box) box.scrollTop = box.scrollHeight;
 }
-
 function renderMsg(m) {
   const mine = m.from === currentUser.phone;
   const from = DB_DATA.users.find(u => u.phone === m.from);
-  let timeStr = "";
-  if(m.time) { timeStr = new Date(m.time).toLocaleTimeString('fa-IR', {hour: '2-digit', minute:'2-digit'}); }
+  let timeStr = ""; if(m.time) { timeStr = new Date(m.time).toLocaleTimeString('fa-IR', {hour: '2-digit', minute:'2-digit'}); }
   return `<div class="chat-msg ${mine?'mine':'other'}"><div class="name">${from ? from.name : "?"}</div>${m.text}<div class="time">${timeStr}</div></div>`;
 }
 function openChat(c) { activeChat = c; renderChat(); }
@@ -457,108 +498,68 @@ async function createGroup() {
   await saveData(); renderChat();
 }
 
-// ===== بخش پشتیبانی (خصوصی و با قابلیت حذف) =====
 function renderSupport() {
   const msgs = DB_DATA.support || [];
   const owner = localStorage.getItem("cls_teacher_owner"); 
   const isSupporter = owner && owner === currentUser.phone;
-  
   let html = "";
   
   if (isSupporter) {
-    // معلم همه پیام ها را می بیند
-    if (msgs.length === 0) {
-      html = `<div style="text-align:center; padding:20px; color:#888;"><h3>👋 سلام!</h3><p>هنوز کسی پیامی نفرستاده است.</p></div>`;
-    } else {
+    if (msgs.length === 0) { html = `<div style="text-align:center; padding:20px;"><h3>👋 سلام!</h3><p>هنوز کسی پیامی نفرستاده است.</p></div>`; } 
+    else {
       html = msgs.map(m => {
         if (m.type === "q") { 
           const u = DB_DATA.users.find(x => x.phone === m.from); 
           return `<div class="chat-msg question">
             <button class="del-btn" onclick="deleteSupportMsg(${m.id})">×</button>
-            <div class="name">❓ سوال از: ${u?u.name:"?"}</div>
-            ${m.text}
-            <div class="row" style="margin-top:8px;">
-              <input id="ans_${m.id}" placeholder="پاسخ شما..." style="margin:0; padding:6px; font-size:12px;">
-              <button class="small success" onclick="answerSupport(${m.id})">ارسال پاسخ</button>
-            </div>
+            <div class="name">❓ سوال از: ${u?u.name:"?"}</div>${m.text}
+            <div class="row" style="margin-top:8px;"><input id="ans_${m.id}" placeholder="پاسخ شما..." style="margin:0; padding:6px; font-size:12px;"><button class="small success" onclick="answerSupport(${m.id})">ارسال پاسخ</button></div>
           </div>`;
         } else { 
           return `<div class="chat-msg answer" style="margin-right:20px;">
             <button class="del-btn" onclick="deleteSupportMsg(${m.id})">×</button>
-            <div class="name">✅ پاسخ پشتیبان:</div>
-            ${m.text}
+            <div class="name">✅ پاسخ پشتیبان:</div>${m.text}
           </div>`; 
         }
       }).join("");
     }
   } else {
-    // دانش آموز فقط پیام های خودش را می بیند
-    const myMsgs = msgs.filter(m => m.from === currentUser.phone || msgs.some(q => q.id === m.replyTo && q.from === currentUser.phone));
     const myQuestions = msgs.filter(m => m.type === "q" && m.from === currentUser.phone);
-    
     if (myQuestions.length === 0) {
-      html = `<div style="text-align:center; padding:20px; color:#888;">
-        <h3>👋 سلام!</h3>
-        <p>چه کمکی می‌تونم بکنم؟ در سریع‌ترین زمان پاسخ می‌دم.</p>
-      </div>`;
+      html = `<div style="text-align:center; padding:20px;"><h3>👋 سلام!</h3><p>چه کمکی می‌تونم بکنم؟ در سریع‌ترین زمان پاسخ می‌دم.</p></div>`;
     } else {
-      html = msgs.filter(m => 
-        (m.type === "q" && m.from === currentUser.phone) || 
-        (m.type === "a" && msgs.find(q => q.id === m.replyTo && q.from === currentUser.phone))
-      ).map(m => {
-        if (m.type === "q") { 
-          return `<div class="chat-msg question">
-            <div class="name">❓ سوال شما:</div>
-            ${m.text}
-          </div>`;
-        } else { 
-          return `<div class="chat-msg answer" style="margin-right:20px;">
-            <div class="name">✅ پاسخ پشتیبان:</div>
-            ${m.text}
-          </div>`; 
-        }
+      html = msgs.filter(m => (m.type === "q" && m.from === currentUser.phone) || (m.type === "a" && msgs.find(q => q.id === m.replyTo && q.from === currentUser.phone))).map(m => {
+        if (m.type === "q") { return `<div class="chat-msg question"><div class="name">❓ سوال شما:</div>${m.text}</div>`;
+        } else { return `<div class="chat-msg answer" style="margin-right:20px;"><div class="name">✅ پاسخ پشتیبان:</div>${m.text}</div>`; }
       }).join("");
     }
   }
 
   let inputHtml = "";
   if (!isSupporter) {
-    inputHtml = `<div class="row">
-      <input id="supportInput" placeholder="سوال خود را بنویسید..." style="margin:0" onkeypress="if(event.key==='Enter')sendSupport()">
-      <button onclick="sendSupport()">ارسال سوال</button>
-    </div>`;
+    inputHtml = `<div class="row"><input id="supportInput" placeholder="سوال خود را بنویسید..." style="margin:0" onkeypress="if(event.key==='Enter')sendSupport()"><button onclick="sendSupport()">ارسال سوال</button></div>`;
   } else {
-    inputHtml = `<p style="text-align:center; color:#a78bfa; font-weight:bold; font-size:13px;">شما در حال مشاهده پیام‌های کاربران هستید.</p>`;
+    inputHtml = `<p style="text-align:center; font-weight:bold; font-size:13px;">شما در حال مشاهده پیام‌های کاربران هستید.</p>`;
   }
 
-  contentEl.innerHTML = `<div class="card">
-    <h2>🆘 پشتیبانی</h2>
-    <div class="chat-box" id="supportBox">${html}</div>
-    ${inputHtml}
-  </div>`;
-  
-  const box = document.getElementById("supportBox"); 
-  if (box) box.scrollTop = box.scrollHeight;
+  contentEl.innerHTML = `<div class="card"><h2>🆘 پشتیبانی</h2><div class="chat-box" id="supportBox">${html}</div>${inputHtml}</div>`;
+  const box = document.getElementById("supportBox"); if (box) box.scrollTop = box.scrollHeight;
 }
-
 async function sendSupport() {
   const t = document.getElementById("supportInput").value.trim(); if (!t) return;
   DB_DATA.support.push({ id: Date.now(), type: "q", from: currentUser.phone, text: t, time: Date.now() });
   await saveData(); renderSupport();
 }
-
 async function answerSupport(qid) {
   const t = document.getElementById(`ans_${qid}`).value.trim(); if (!t) return;
   DB_DATA.support.push({ id: Date.now(), type: "a", replyTo: qid, from: currentUser.phone, text: t, time: Date.now() });
   await saveData(); renderSupport();
 }
-
 async function deleteSupportMsg(id) {
   if (!confirm("مطمئنی می‌خوای این پیام حذف بشه؟")) return;
   DB_DATA.support = DB_DATA.support.filter(m => m.id !== id);
   await saveData(); renderSupport();
 }
-// ==========================================
 
 function renderProfile() {
   const me = DB_DATA.users.find(u => u.phone === currentUser.phone);
@@ -571,27 +572,22 @@ async function saveBio() {
 
 function renderTeacherPanel() {
   if (!isTeacher) {
-    contentEl.innerHTML = `<div class="card"><h2>🔐 ورود معلم</h2><p style="margin-bottom:12px;color:#888">کد مخصوص را وارد کن:</p><input id="codeInput" placeholder="کد ورود" type="password"><button onclick="checkCode()">ورود</button></div>`;
+    contentEl.innerHTML = `<div class="card"><h2>🔐 ورود معلم</h2><p style="margin-bottom:12px;">کد مخصوص را وارد کن:</p><input id="codeInput" placeholder="کد ورود" type="password"><button onclick="checkCode()">ورود</button></div>`;
     return;
   }
-  
   const dayNews = (DB_DATA.news || {})[selectedDate] || {};
-  
   contentEl.innerHTML = `<div class="card"><h2>🔐 پنل معلم</h2><div class="msg ok">✅ شما معلم/پشتیبان هستید</div>
-    
     <h3>📰 ویرایش اخبار</h3>
     <div class="row" style="margin-bottom: 12px;"><label style="font-weight:bold;">📅 تاریخ:</label><select id="tDate" onchange="changeTeacherDate()" style="margin:0; font-weight:bold;">${getDateOptions()}</select></div>
     <label>درس‌های امروز:</label><textarea id="tLessons" rows="2">${dayNews.lessons||""}</textarea>
     <label>تکالیف امروز:</label><textarea id="tHomework" rows="2">${dayNews.homework||""}</textarea>
     <label>وسایل فردا:</label><textarea id="tSupplies" rows="2">${dayNews.supplies||""}</textarea>
     <button onclick="saveNews()">💾 ذخیره اخبار این روز</button>
-
     <h3 style="margin-top:24px;">📝 مدیریت آزمون‌ها و نمرات</h3>
-    <p style="font-size:13px; color:#888; margin-bottom:10px;">برای ساخت آزمون و ثبت نمره، به تب «📝 نمرات» بروید.</p>
+    <p style="font-size:13px; margin-bottom:10px;">برای ساخت آزمون و ثبت نمره، به تب «📝 نمرات» بروید.</p>
     <button class="ghost" onclick="switchTab('grades')">رفتن به بخش آزمون‌ها</button>
   </div>`;
 }
-
 function changeTeacherDate() { selectedDate = document.getElementById("tDate").value; renderTeacherPanel(); }
 function checkCode() {
   if (codeInput.value === TEACHER_CODE) {
@@ -614,6 +610,9 @@ const tabsEl = document.getElementById("tabs");
 const contentEl = document.getElementById("content");
 
 async function init() {
+  const savedTheme = localStorage.getItem("cls_theme") || "gaming";
+  document.body.className = "theme-" + savedTheme; // اعمال تم هنگام لود
+  
   await loadData();
   const saved = localStorage.getItem("cls_current");
   if (saved) {
