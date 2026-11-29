@@ -7,21 +7,14 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, sans-serif; }
   
-  /* استایل های پیشفرض (گیمینگ) */
   body { 
     background-color: #0d0d12;
-    background-image: 
-      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      radial-gradient(circle at 50% 0%, rgba(118, 75, 162, 0.4) 0%, transparent 60%),
-      linear-gradient(-45deg, #0d0d12 0%, #1a1a24 100%);
+    background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px), radial-gradient(circle at 50% 0%, rgba(118, 75, 162, 0.4) 0%, transparent 60%), linear-gradient(-45deg, #0d0d12 0%, #1a1a24 100%);
     background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
     background-attachment: fixed;
     min-height: 100vh; padding: 20px; color: #333; transition: all 0.5s ease;
   }
 
-  /* تم ها */
-  body.theme-gaming { background-color: #0d0d12; background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px), radial-gradient(circle at 50% 0%, rgba(118, 75, 162, 0.4) 0%, transparent 60%), linear-gradient(-45deg, #0d0d12 0%, #1a1a24 100%); background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%; }
   body.theme-ocean { background: linear-gradient(-45deg, #1e3c72, #2a5298, #6a11cb, #2575fc); background-size: 400% 400%; animation: gradientBG 15s ease infinite; }
   body.theme-sunset { background: linear-gradient(-45deg, #ff7e5f, #feb47b, #ff6a88, #ff99cc); background-size: 400% 400%; animation: gradientBG 15s ease infinite; }
   body.theme-light { background: #f0f2f5; background-image: none; }
@@ -29,16 +22,12 @@
 
   .container { max-width: 900px; margin: 0 auto; }
   
-  /* کارت ها بر اساس تم تغییر می کنند */
   .card { 
     background: rgba(25, 25, 35, 0.75); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
-    border: 1px solid rgba(118, 75, 162, 0.3); border-radius: 20px; 
-    padding: 24px; margin-bottom: 20px; color: #e0e0e0;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.6), inset 0 0 20px rgba(118, 75, 162, 0.1); 
-    transition: all 0.5s ease;
+    border: 1px solid rgba(118, 75, 162, 0.3); border-radius: 20px; padding: 24px; margin-bottom: 20px; color: #e0e0e0;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6), inset 0 0 20px rgba(118, 75, 162, 0.1); transition: all 0.5s ease;
   }
   
-  /* استایل های مخصوص تم روشن */
   body.theme-light .card { background: #ffffff; border: 1px solid #ddd; box-shadow: 0 10px 30px rgba(0,0,0,0.1); color: #333; }
   body.theme-light h1 { color: #4a148c; text-shadow: none; }
   body.theme-light h2, body.theme-light h3 { color: #4a148c; text-shadow: none; }
@@ -116,9 +105,25 @@
   .exam-title { font-size: 22px; font-weight: bold; color: #f39c12; margin-bottom: 15px; text-shadow: 0 0 10px rgba(243, 156, 18, 0.5); }
   .exam-score { font-size: 40px; font-weight: bold; color: #2ecc71; margin-bottom: 10px; text-shadow: 0 0 15px rgba(46, 204, 113, 0.5); }
   .exam-note { background: rgba(243, 156, 18, 0.1); padding: 15px; border-radius: 8px; color: #ccc; font-style: italic; text-align: right; border-right: 4px solid #e67e22; transition: all 0.5s ease; }
+
+  /* استایل آواتارها */
+  .avatar-display { width: 100px; height: 100px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; margin: 0 auto 15px auto; box-shadow: 0 0 15px rgba(0,0,0,0.5); border: 3px solid #fff; }
+  .avatar-grid { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; }
+  .avatar-option { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; border: 2px solid transparent; transition: 0.2s; }
+  .avatar-option:hover { transform: scale(1.1); border-color: #fff; }
+  .avatar-option.selected { border-color: #27ae60; box-shadow: 0 0 10px #27ae60; transform: scale(1.1); }
+  
+  .bg-1 { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%); }
+  .bg-2 { background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); }
+  .bg-3 { background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%); }
+  .bg-4 { background: linear-gradient(135deg, #fccb90 0%, #d57eeb 100%); }
+  .bg-5 { background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%); }
+  .bg-6 { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); }
+  .bg-7 { background: linear-gradient(135deg, #5ee7df 0%, #b490ca 100%); }
+  .bg-8 { background: linear-gradient(135deg, #ff0844 0%, #ffb199 100%); }
 </style>
 </head>
-<body class="theme-gaming">
+<body>
 <div class="container">
   <h1>🏫 کلاس خانم افضلی</h1>
 
@@ -154,15 +159,25 @@ let currentUser = null;
 let isTeacher = false;
 let activeTab = "news";
 let activeChat = "public";
-let DB_DATA = { users: [], news: {}, chat: [], support: [], exams: [], groups: [], attendance: {} };
+let DB_DATA = { users: [], news: {}, chat: [], support: [], exams: [], groups: [], attendance: {}, creatorBio: "" };
 let selectedDate = "1405/07/01"; 
 let viewingExamId = null;
 
-// سیستم تم ها
+// آواتارها
+const AVATARS = [
+  { bg: 'bg-1', icon: '🦊' }, { bg: 'bg-2', icon: '🐱' }, { bg: 'bg-3', icon: '🐼' }, { bg: 'bg-4', icon: '🐸' },
+  { bg: 'bg-5', icon: '🦉' }, { bg: 'bg-6', icon: '🦁' }, { bg: 'bg-7', icon: '🐨' }, { bg: 'bg-8', icon: '🦄' }
+];
+
+function getAvatarStyle(user) {
+  const av = user.avatar || AVATARS[0];
+  return `class="avatar-display ${av.bg}"`;
+}
+
 function changeTheme(themeName) {
   document.body.className = "theme-" + themeName;
   localStorage.setItem("cls_theme", themeName);
-  renderContent(); // برای اعمال تغییرات روی دکمه های فعال
+  renderContent(); 
 }
 
 async function loadData() {
@@ -178,6 +193,7 @@ async function loadData() {
       if(!DB_DATA.chat) DB_DATA.chat = [];
       if(!DB_DATA.support) DB_DATA.support = [];
       if(!DB_DATA.groups) DB_DATA.groups = [];
+      if(!DB_DATA.creatorBio) DB_DATA.creatorBio = "";
     }
     document.getElementById("authMsg").innerHTML = '';
   } catch (e) {
@@ -199,7 +215,7 @@ async function register() {
   const name = regName.value.trim(), family = regFamily.value.trim(), phone = regPhone.value.trim();
   if (!name || !family || !phone) return authMsg.innerHTML = '<div class="msg err">همه فیلدها را پر کن!</div>';
   if (DB_DATA.users.find(u => u.phone === phone)) return authMsg.innerHTML = '<div class="msg err">این شماره قبلاً ثبت‌نام کرده!</div>';
-  DB_DATA.users.push({ name, family, phone, id: Date.now(), bio: "" });
+  DB_DATA.users.push({ name, family, phone, id: Date.now(), bio: "", avatar: AVATARS[0] });
   await saveData();
   authMsg.innerHTML = '<div class="msg ok">ثبت‌نام موفق! حالا وارد شو.</div>';
   loginPhone.value = phone;
@@ -238,7 +254,8 @@ function renderTabs() {
     { id: "chat", label: "💬 چت" },
     { id: "support", label: "🆘 پشتیبانی" },
     { id: "profile", label: "👤 پروفایل" },
-    { id: "themes", label: "🎨 ظاهر" }, /* تب جدید */
+    { id: "creator", label: "💡 سازنده" }, /* تب جدید */
+    { id: "themes", label: "🎨 ظاهر" }, 
     { id: "teacher", label: "🔐 پنل معلم" }
   ];
   tabsEl.innerHTML = tabs.map(t =>
@@ -262,57 +279,118 @@ async function renderContent() {
     case "chat": renderChat(); break;
     case "support": renderSupport(); break;
     case "profile": renderProfile(); break;
-    case "themes": renderThemes(); break; /* تب جدید */
+    case "themes": renderThemes(); break; 
+    case "creator": renderCreator(); break;
     case "teacher": renderTeacherPanel(); break;
   }
 }
 
-// ===== بخش انتخاب تم =====
+// ===== بخش پروفایل =====
+function renderProfile() {
+  const me = DB_DATA.users.find(u => u.phone === currentUser.phone);
+  let avatarsHtml = AVATARS.map((av, index) => {
+    const isSelected = me.avatar && me.avatar.bg === av.bg;
+    return `<div class="avatar-option ${av.bg} ${isSelected ? 'selected' : ''}" onclick="selectAvatar(${index})">${av.icon}</div>`;
+  }).join("");
+
+  contentEl.innerHTML = `<div class="card">
+    <h2>👤 پروفایل من</h2>
+    <div ${getAvatarStyle(me)}>${me.avatar ? me.avatar.icon : '🦊'}</div>
+    <p style="text-align:center; margin-bottom:5px;"><b>${me.name} ${me.family}</b></p>
+    <p style="text-align:center; font-size:13px; margin-bottom:20px;">${me.phone}</p>
+    
+    <h3>آواتار خود را انتخاب کنید:</h3>
+    <div class="avatar-grid">${avatarsHtml}</div>
+
+    <h3>درباره من:</h3>
+    <textarea id="bioInput" rows="3" style="margin-top:8px">${me.bio || ""}</textarea>
+    <button onclick="saveProfile()">💾 ذخیره تغییرات</button>
+  </div>`;
+}
+
+async function selectAvatar(index) {
+  const me = DB_DATA.users.find(u => u.phone === currentUser.phone);
+  me.avatar = AVATARS[index];
+  currentUser.avatar = AVATARS[index];
+  await saveData();
+  renderProfile();
+}
+
+async function saveProfile() {
+  const me = DB_DATA.users.find(u => u.phone === currentUser.phone);
+  me.bio = document.getElementById("bioInput").value;
+  await saveData(); 
+  alert("✅ پروفایل ذخیره شد!");
+}
+
+// ===== بخش درباره سازنده =====
+function renderCreator() {
+  let html = `<div class="card" style="text-align:center;">
+    <h2>💡 درباره سازنده</h2>
+    <div style="font-size:50px; margin-bottom:15px;">👨‍💻</div>
+    <p style="line-height:1.8; font-size:15px;">${DB_DATA.creatorBio || "هنوز متنی توسط معلم نوشته نشده است."}</p>
+  </div>`;
+  contentEl.innerHTML = html;
+}
+
+// ===== پنل معلم (با امکان ویرایش درباره سازنده) =====
+function renderTeacherPanel() {
+  if (!isTeacher) {
+    contentEl.innerHTML = `<div class="card"><h2>🔐 ورود معلم</h2><p style="margin-bottom:12px;">کد مخصوص را وارد کن:</p><input id="codeInput" placeholder="کد ورود" type="password"><button onclick="checkCode()">ورود</button></div>`;
+    return;
+  }
+  const dayNews = (DB_DATA.news || {})[selectedDate] || {};
+  contentEl.innerHTML = `<div class="card"><h2>🔐 پنل معلم</h2><div class="msg ok">✅ شما معلم/پشتیبان هستید</div>
+    
+    <h3>📰 ویرایش اخبار</h3>
+    <div class="row" style="margin-bottom: 12px;"><label style="font-weight:bold;">📅 تاریخ:</label><select id="tDate" onchange="changeTeacherDate()" style="margin:0; font-weight:bold;">${getDateOptions()}</select></div>
+    <label>درس‌های امروز:</label><textarea id="tLessons" rows="2">${dayNews.lessons||""}</textarea>
+    <label>تکالیف امروز:</label><textarea id="tHomework" rows="2">${dayNews.homework||""}</textarea>
+    <label>وسایل فردا:</label><textarea id="tSupplies" rows="2">${dayNews.supplies||""}</textarea>
+    <button onclick="saveNews()">💾 ذخیره اخبار این روز</button>
+
+    <h3 style="margin-top:24px; color:#f39c12;">💡 ویرایش بخش سازنده</h3>
+    <textarea id="creatorBioInput" rows="3">${DB_DATA.creatorBio || ""}</textarea>
+    <button class="success" onclick="saveCreatorBio()">💾 ذخیره متن سازنده</button>
+
+    <h3 style="margin-top:24px;">📝 مدیریت آزمون‌ها و نمرات</h3>
+    <p style="font-size:13px; margin-bottom:10px;">برای ساخت آزمون و ثبت نمره، به تب «📝 نمرات» بروید.</p>
+    <button class="ghost" onclick="switchTab('grades')">رفتن به بخش آزمون‌ها</button>
+  </div>`;
+}
+
+async function saveCreatorBio() {
+  DB_DATA.creatorBio = document.getElementById("creatorBioInput").value;
+  await saveData();
+  alert("✅ متن بخش سازنده ذخیره شد!");
+}
+
+// ===== بقیه بخش‌ها =====
 function renderThemes() {
   const currentTheme = localStorage.getItem("cls_theme") || "gaming";
   contentEl.innerHTML = `<div class="card">
     <h2>🎨 حالت پس‌زمینه را انتخاب کنید</h2>
-    <p style="font-size:13px; margin-bottom:20px; color:#888;">تم انتخابی فقط برای شما ذخیره می‌شود و روی بقیه تاثیری ندارد.</p>
-    
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
-      <button class="${currentTheme==='gaming'?'success':'ghost'}" style="height:80px; font-size:16px;" onclick="changeTheme('gaming')">🌌 گیمینگ (مشکی)</button>
-      <button class="${currentTheme==='ocean'?'success':'ghost'}" style="height:80px; font-size:16px;" onclick="changeTheme('ocean')">🌊 اقیانوس (آبی)</button>
-      <button class="${currentTheme==='sunset'?'success':'ghost'}" style="height:80px; font-size:16px;" onclick="changeTheme('sunset')">🌅 غروب (نارنجی)</button>
-      <button class="${currentTheme==='light'?'success':'ghost'}" style="height:80px; font-size:16px;" onclick="changeTheme('light')">☀️ روز (روشن)</button>
+      <button class="${currentTheme==='gaming'?'success':'ghost'}" style="height:80px;" onclick="changeTheme('gaming')">🌌 گیمینگ</button>
+      <button class="${currentTheme==='ocean'?'success':'ghost'}" style="height:80px;" onclick="changeTheme('ocean')">🌊 اقیانوس</button>
+      <button class="${currentTheme==='sunset'?'success':'ghost'}" style="height:80px;" onclick="changeTheme('sunset')">🌅 غروب</button>
+      <button class="${currentTheme==='light'?'success':'ghost'}" style="height:80px;" onclick="changeTheme('light')">☀️ روز</button>
     </div>
   </div>`;
 }
 
-// ===== بقیه بخش ها =====
-function getDateOptions() {
-  const months = [
-    { name: "مهر", days: 30 }, { name: "آبان", days: 30 }, { name: "آذر", days: 30 },
-    { name: "دی", days: 30 }, { name: "بهمن", days: 30 }, { name: "اسفند", days: 29 },
-    { name: "فروردین", days: 31 }, { name: "اردیبهشت", days: 31 }
-  ];
+function getDateOptions() { /* ... (همون کد قبلی) ... */ 
+  const months = [ { name: "مهر", days: 30 }, { name: "آبان", days: 30 }, { name: "آذر", days: 30 }, { name: "دی", days: 30 }, { name: "بهمن", days: 30 }, { name: "اسفند", days: 29 }, { name: "فروردین", days: 31 }, { name: "اردیبهشت", days: 31 } ];
   let optionsHtml = ""; let monthCounter = 7; 
-  months.forEach(m => {
-    for(let d = 1; d <= m.days; d++) {
-       let mStr = monthCounter.toString().padStart(2, '0');
-       let dStr = d.toString().padStart(2, '0');
-       let dateStr = `1405/${mStr}/${dStr}`;
-       optionsHtml += `<option value="${dateStr}" ${selectedDate === dateStr ? 'selected' : ''}>${d} ${m.name}</option>`;
-    }
-    monthCounter++; if(monthCounter === 13) monthCounter = 1; 
-  });
+  months.forEach(m => { for(let d = 1; d <= m.days; d++) { let mStr = monthCounter.toString().padStart(2, '0'); let dStr = d.toString().padStart(2, '0'); let dateStr = `1405/${mStr}/${dStr}`; optionsHtml += `<option value="${dateStr}" ${selectedDate === dateStr ? 'selected' : ''}>${d} ${m.name}</option>`; } monthCounter++; if(monthCounter === 13) monthCounter = 1; });
   return optionsHtml;
 }
 
-function renderNews() {
-  const news = DB_DATA.news || {};
-  const dayNews = news[selectedDate] || {};
-  contentEl.innerHTML = `<div class="card">
-    <h2>📰 اخبار و تکالیف روز</h2>
+function renderNews() { /* ... (همون کد قبلی) ... */ 
+  const news = DB_DATA.news || {}; const dayNews = news[selectedDate] || {};
+  contentEl.innerHTML = `<div class="card"><h2>📰 اخبار و تکالیف روز</h2>
     <div class="row" style="margin-bottom: 16px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px;">
-      <label style="font-weight:bold;">📅 تاریخ:</label>
-      <select id="newsDate" onchange="changeNewsDate()" style="margin:0; flex:1; font-weight:bold; cursor:pointer;">
-        ${getDateOptions()}
-      </select>
+      <label style="font-weight:bold;">📅 تاریخ:</label><select id="newsDate" onchange="changeNewsDate()" style="margin:0; flex:1; font-weight:bold; cursor:pointer;">${getDateOptions()}</select>
     </div>
     <div style="margin-bottom:12px;"><b>📚 درس‌های امروز:</b><p style="white-space:pre-wrap;">${dayNews.lessons || "هنوز ثبت نشده"}</p></div>
     <div style="margin-bottom:12px;"><b>📝 تکالیف امروز:</b><p style="white-space:pre-wrap;">${dayNews.homework || "هنوز ثبت نشده"}</p></div>
@@ -321,285 +399,100 @@ function renderNews() {
 }
 function changeNewsDate() { selectedDate = document.getElementById("newsDate").value; renderNews(); }
 
-function renderAttendance() {
-  const att = DB_DATA.attendance || {};
-  const savedDates = Object.keys(att).sort().reverse();
-  let dateSelector = `
-    <div class="row" style="margin-bottom: 16px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px;">
-      <label style="font-weight:bold;">📅 تاریخ:</label>
-      <select id="attDate" onchange="changeAttDate()" style="margin:0; flex:1; font-weight:bold; cursor:pointer;">${getDateOptions()}</select>
-    </div>`;
-  if (savedDates.length > 0) {
-    dateSelector += `<div style="margin-bottom:16px; font-size:13px;">تاریخ‌های ثبت شده: <br> ` + savedDates.map(d => `<span class="badge" style="cursor:pointer; margin:4px; display:inline-block;" onclick="setAttDate('${d}')">${d}</span>`).join("") + `</div>`;
-  }
+function renderAttendance() { /* ... (همون کد قبلی) ... */ 
+  const att = DB_DATA.attendance || {}; const savedDates = Object.keys(att).sort().reverse();
+  let dateSelector = `<div class="row" style="margin-bottom: 16px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px;"><label style="font-weight:bold;">📅 تاریخ:</label><select id="attDate" onchange="changeAttDate()" style="margin:0; flex:1; font-weight:bold; cursor:pointer;">${getDateOptions()}</select></div>`;
+  if (savedDates.length > 0) { dateSelector += `<div style="margin-bottom:16px; font-size:13px;">تاریخ‌های ثبت شده: <br> ` + savedDates.map(d => `<span class="badge" style="cursor:pointer; margin:4px; display:inline-block;" onclick="setAttDate('${d}')">${d}</span>`).join("") + `</div>`; }
   const dayAtt = att[selectedDate] || {};
-  const rows = DB_DATA.users.map(u => {
-    const s = dayAtt[u.phone];
-    const label = s === true ? "✅ حاضر" : s === false ? "❌ غایب" : "⏳ نامشخص";
-    const btns = isTeacher ? `<button class="small success" onclick="setAtt('${u.phone}',true)">حاضر</button> <button class="small danger" onclick="setAtt('${u.phone}',false)">غایب</button>` : "";
-    return `<div class="list-item"><span>${u.name} ${u.family}</span><span class="row"><span>${label}</span>${btns}</span></div>`;
-  }).join("");
+  const rows = DB_DATA.users.map(u => { const s = dayAtt[u.phone]; const label = s === true ? "✅ حاضر" : s === false ? "❌ غایب" : "⏳ نامشخص"; const btns = isTeacher ? `<button class="small success" onclick="setAtt('${u.phone}',true)">حاضر</button> <button class="small danger" onclick="setAtt('${u.phone}',false)">غایب</button>` : ""; return `<div class="list-item"><span>${u.name} ${u.family}</span><span class="row"><span>${label}</span>${btns}</span></div>`; }).join("");
   contentEl.innerHTML = `<div class="card"><h2>📋 حضور و غیاب</h2>${dateSelector}<hr style="border:0; border-top:1px dashed #444; margin-bottom:16px;">${rows || "<p>کسی نیست</p>"}</div>`;
 }
 function changeAttDate() { selectedDate = document.getElementById("attDate").value; renderAttendance(); }
 function setAttDate(d) { selectedDate = d; renderAttendance(); }
-async function setAtt(phone, val) {
-  if (!isTeacher) return alert("فقط معلم!");
-  if (!DB_DATA.attendance[selectedDate]) DB_DATA.attendance[selectedDate] = {};
-  DB_DATA.attendance[selectedDate][phone] = val; 
-  await saveData(); renderAttendance();
-}
+async function setAtt(phone, val) { if (!isTeacher) return alert("فقط معلم!"); if (!DB_DATA.attendance[selectedDate]) DB_DATA.attendance[selectedDate] = {}; DB_DATA.attendance[selectedDate][phone] = val; await saveData(); renderAttendance(); }
 
-function renderGrades() {
+function renderGrades() { /* ... (همون کد قبلی) ... */ 
   const exams = DB_DATA.exams || [];
   if (isTeacher) {
-    let html = `<h3>مدیریت آزمون‌ها</h3>`;
-    html += `<div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 10px; margin-bottom: 20px;">
-      <b>➕ ساخت آزمون جدید:</b>
-      <div class="row" style="margin-top:10px;">
-        <input id="newExamTitle" placeholder="مثلاً: امتحان ریاضی آبان" style="margin:0; flex:2;">
-        <button class="small success" onclick="createExam()">ساخت آزمون</button>
-      </div>
-    </div>`;
-    if (exams.length === 0) { html += "<p>هنوز آزمونی ساخته نشده است.</p>"; } 
-    else {
+    let html = `<h3>مدیریت آزمون‌ها</h3><div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 10px; margin-bottom: 20px;"><b>➕ ساخت آزمون جدید:</b><div class="row" style="margin-top:10px;"><input id="newExamTitle" placeholder="مثلاً: امتحان ریاضی آبان" style="margin:0; flex:2;"><button class="small success" onclick="createExam()">ساخت آزمون</button></div></div>`;
+    if (exams.length === 0) { html += "<p>هنوز آزمونی ساخته نشده است.</p>"; } else {
       exams.forEach(exam => {
-        html += `<div style="background:rgba(0,0,0,0.2); border-radius:12px; padding:15px; margin-bottom:15px; border-right:5px solid #f39c12; border-top:1px solid rgba(255,255,255,0.1);">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <b style="color:#f39c12; font-size:18px;">${exam.title}</b>
-            <button class="small danger" onclick="deleteExam(${exam.id})">حذف آزمون</button>
-          </div>`;
-        DB_DATA.users.forEach(u => {
-          const result = exam.results.find(r => r.phone === u.phone) || { score: "", note: "" };
-          html += `<div style="border-top:1px solid #444; padding-top:10px; margin-top:10px;">
-            <b>${u.name} ${u.family}:</b>
-            <div class="row" style="margin-top:5px;">
-              <input id="score_${exam.id}_${u.phone}" value="${result.score}" placeholder="نمره" type="number" style="width:80px; margin:0;">
-              <input id="note_${exam.id}_${u.phone}" value="${result.note}" placeholder="یادداشت معلم..." style="margin:0; flex:1;">
-              <button class="small" onclick="saveExamResult(${exam.id}, '${u.phone}')">💾 ثبت</button>
-            </div>
-          </div>`;
-        });
+        html += `<div style="background:rgba(0,0,0,0.2); border-radius:12px; padding:15px; margin-bottom:15px; border-right:5px solid #f39c12; border-top:1px solid rgba(255,255,255,0.1);"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><b style="color:#f39c12; font-size:18px;">${exam.title}</b><button class="small danger" onclick="deleteExam(${exam.id})">حذف آزمون</button></div>`;
+        DB_DATA.users.forEach(u => { const result = exam.results.find(r => r.phone === u.phone) || { score: "", note: "" }; html += `<div style="border-top:1px solid #444; padding-top:10px; margin-top:10px;"><b>${u.name} ${u.family}:</b><div class="row" style="margin-top:5px;"><input id="score_${exam.id}_${u.phone}" value="${result.score}" placeholder="نمره" type="number" style="width:80px; margin:0;"><input id="note_${exam.id}_${u.phone}" value="${result.note}" placeholder="یادداشت معلم..." style="margin:0; flex:1;"><button class="small" onclick="saveExamResult(${exam.id}, '${u.phone}')">💾 ثبت</button></div></div>`; });
         html += `</div>`;
       });
     }
     contentEl.innerHTML = `<div class="card"><h2>📝 نمرات و آزمون‌ها</h2>${html}</div>`;
   } else {
     if (viewingExamId !== null) {
-      const exam = exams.find(e => e.id === viewingExamId);
-      if (!exam) { viewingExamId = null; renderGrades(); return; }
+      const exam = exams.find(e => e.id === viewingExamId); if (!exam) { viewingExamId = null; renderGrades(); return; }
       const result = exam.results.find(r => r.phone === currentUser.phone) || { score: "ثبت نشده", note: "یادداشتی ثبت نشده است." };
-      contentEl.innerHTML = `<div class="card">
-        <button class="small ghost" style="margin-bottom:15px;" onclick="viewingExamId=null; renderGrades();">🔙 بازگشت به لیست</button>
-        <div class="exam-card">
-          <div class="exam-title">${exam.title}</div>
-          <div style="font-size:13px; margin-bottom:10px;">نمره شما در این آزمون:</div>
-          <div class="exam-score">${result.score}</div>
-          <div style="font-size:13px; margin-top:15px; margin-bottom:10px;">یادداشت معلم:</div>
-          <div class="exam-note">${result.note || "معلم برای این آزمون یادداشتی ننوشته است."}</div>
-        </div>
-      </div>`;
+      contentEl.innerHTML = `<div class="card"><button class="small ghost" style="margin-bottom:15px;" onclick="viewingExamId=null; renderGrades();">🔙 بازگشت به لیست</button><div class="exam-card"><div class="exam-title">${exam.title}</div><div style="font-size:13px; margin-bottom:10px;">نمره شما در این آزمون:</div><div class="exam-score">${result.score}</div><div style="font-size:13px; margin-top:15px; margin-bottom:10px;">یادداشت معلم:</div><div class="exam-note">${result.note || "معلم برای این آزمون یادداشتی ننوشته است."}</div></div></div>`;
     } else {
       let html = `<h3>لیست آزمون‌ها:</h3><p style="font-size:13px; margin-bottom:15px;">برای دیدن نمره و یادداشت، روی هر آزمون کلیک کنید.</p>`;
       const myExams = exams.filter(exam => exam.results.some(r => r.phone === currentUser.phone && r.score !== ""));
-      if (myExams.length === 0) { html += "<p style='text-align:center;'>هنوز نمره‌ای برای شما ثبت نشده است.</p>"; } 
-      else {
-        myExams.forEach(exam => {
-          html += `<button class="exam-btn" onclick="viewingExamId=${exam.id}; renderGrades();">📄 ${exam.title}</button>`;
-        });
-      }
+      if (myExams.length === 0) { html += "<p style='text-align:center;'>هنوز نمره‌ای برای شما ثبت نشده است.</p>"; } else { myExams.forEach(exam => { html += `<button class="exam-btn" onclick="viewingExamId=${exam.id}; renderGrades();">📄 ${exam.title}</button>`; }); }
       contentEl.innerHTML = `<div class="card"><h2>📊 کارنامه من</h2>${html}</div>`;
     }
   }
 }
-async function createExam() {
-  const title = document.getElementById("newExamTitle").value.trim();
-  if (!title) return alert("اسم آزمون را بنویسید.");
-  DB_DATA.exams.push({ id: Date.now(), title: title, results: [] });
-  await saveData(); renderGrades();
-}
-async function deleteExam(id) {
-  if (!confirm("مطمئنی می‌خوای این آزمون حذف بشه؟")) return;
-  DB_DATA.exams = DB_DATA.exams.filter(e => e.id !== id);
-  await saveData(); renderGrades();
-}
-async function saveExamResult(examId, phone) {
-  const exam = DB_DATA.exams.find(e => e.id === examId);
-  if (!exam) return;
-  const scoreVal = document.getElementById(`score_${examId}_${phone}`).value.trim();
-  const noteVal = document.getElementById(`note_${examId}_${phone}`).value.trim();
-  let resultIndex = exam.results.findIndex(r => r.phone === phone);
-  if (resultIndex !== -1) {
-    exam.results[resultIndex].score = scoreVal;
-    exam.results[resultIndex].note = noteVal;
-  } else {
-    exam.results.push({ phone: phone, score: scoreVal, note: noteVal });
-  }
-  await saveData(); alert("✅ نمره و یادداشت ذخیره شد.");
-}
+async function createExam() { const title = document.getElementById("newExamTitle").value.trim(); if (!title) return alert("اسم آزمون را بنویسید."); DB_DATA.exams.push({ id: Date.now(), title: title, results: [] }); await saveData(); renderGrades(); }
+async function deleteExam(id) { if (!confirm("مطمئنی می‌خوای این آزمون حذف بشه؟")) return; DB_DATA.exams = DB_DATA.exams.filter(e => e.id !== id); await saveData(); renderGrades(); }
+async function saveExamResult(examId, phone) { const exam = DB_DATA.exams.find(e => e.id === examId); if (!exam) return; const scoreVal = document.getElementById(`score_${examId}_${phone}`).value.trim(); const noteVal = document.getElementById(`note_${examId}_${phone}`).value.trim(); let resultIndex = exam.results.findIndex(r => r.phone === phone); if (resultIndex !== -1) { exam.results[resultIndex].score = scoreVal; exam.results[resultIndex].note = noteVal; } else { exam.results.push({ phone: phone, score: scoreVal, note: noteVal }); } await saveData(); alert("✅ نمره و یادداشت ذخیره شد."); }
 
-function renderChat() {
-  const users = DB_DATA.users;
-  const groups = DB_DATA.groups || [];
-  const others = users.filter(u => u.phone !== currentUser.phone);
+function renderChat() { /* ... (همون کد قبلی) ... */ 
+  const users = DB_DATA.users; const groups = DB_DATA.groups || []; const others = users.filter(u => u.phone !== currentUser.phone);
   let convList = `<div class="group-item ${activeChat==='public'?'active':''}" onclick="openChat('public')"><span>🌐 چت عمومی</span></div>`;
   convList += `<div class="section-title">👥 گروه‌ها</div>`;
   convList += groups.map(g => `<div class="group-item ${activeChat==='group:'+g.id?'active':''}" onclick="openChat('group:${g.id}')"><span>👥 ${g.name}</span></div>`).join("") || "<p style='font-size:13px;'>گروهی نیست</p>";
   convList += `<div class="row" style="margin-top:8px"><input id="newGroupName" placeholder="اسم گروه جدید" style="margin:0"><button class="small" onclick="createGroup()">+ گروه</button></div>`;
   convList += `<div class="section-title">💬 چت خصوصی</div>`;
   convList += others.map(u => `<div class="group-item ${activeChat==='pv:'+u.phone?'active':''}" onclick="openChat('pv:${u.phone}')"><span>${u.name} ${u.family}</span></div>`).join("") || "<p style='font-size:13px;'>کسی نیست</p>";
-
-  let msgsHtml = "";
-  let title = "";
-  const allMsgs = DB_DATA.chat || [];
-  
-  if (activeChat === "public") {
-    title = "🌐 چت عمومی"; msgsHtml = allMsgs.filter(m => !m.to && !m.group).map(m => renderMsg(m)).join("");
-  } else if (activeChat.startsWith("pv:")) {
-    const other = activeChat.slice(3); const otherUser = users.find(x => x.phone === other);
-    title = "💬 چت خصوصی با " + (otherUser ? otherUser.name : "?");
-    msgsHtml = allMsgs.filter(m => (m.from === currentUser.phone && m.to === other) || (m.from === other && m.to === currentUser.phone)).map(m => renderMsg(m)).join("");
-  } else if (activeChat.startsWith("group:")) {
-    const gid = activeChat.slice(6); const g = groups.find(x => x.id == gid);
-    if (g) { title = "👥 " + g.name; msgsHtml = allMsgs.filter(m => m.group == g.id).map(m => renderMsg(m)).join(""); }
-  }
+  let msgsHtml = ""; let title = ""; const allMsgs = DB_DATA.chat || [];
+  if (activeChat === "public") { title = "🌐 چت عمومی"; msgsHtml = allMsgs.filter(m => !m.to && !m.group).map(m => renderMsg(m)).join(""); } 
+  else if (activeChat.startsWith("pv:")) { const other = activeChat.slice(3); const otherUser = users.find(x => x.phone === other); title = "💬 چت خصوصی با " + (otherUser ? otherUser.name : "?"); msgsHtml = allMsgs.filter(m => (m.from === currentUser.phone && m.to === other) || (m.from === other && m.to === currentUser.phone)).map(m => renderMsg(m)).join(""); } 
+  else if (activeChat.startsWith("group:")) { const gid = activeChat.slice(6); const g = groups.find(x => x.id == gid); if (g) { title = "👥 " + g.name; msgsHtml = allMsgs.filter(m => m.group == g.id).map(m => renderMsg(m)).join(""); } }
   if (!msgsHtml) msgsHtml = "<p style='text-align:center'>هنوز پیامی نیست</p>";
-
-  contentEl.innerHTML = `<div class="card">
-    <h2>💬 چت</h2>
-    <div style="display:grid;grid-template-columns:1fr 2fr;gap:12px" class="chat-layout">
-      <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:8px;max-height:420px;overflow-y:auto">${convList}</div>
-      <div>
-        <h3>${title}</h3>
-        <div class="chat-box" id="chatBox">${msgsHtml}</div>
-        <div class="row"><input id="chatInput" placeholder="پیامت..." style="margin:0" onkeypress="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">ارسال</button></div>
-      </div>
-    </div>
-  </div>`;
+  contentEl.innerHTML = `<div class="card"><h2>💬 چت</h2><div style="display:grid;grid-template-columns:1fr 2fr;gap:12px" class="chat-layout"><div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:8px;max-height:420px;overflow-y:auto">${convList}</div><div><h3>${title}</h3><div class="chat-box" id="chatBox">${msgsHtml}</div><div class="row"><input id="chatInput" placeholder="پیامت..." style="margin:0" onkeypress="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">ارسال</button></div></div></div></div>`;
   const box = document.getElementById("chatBox"); if (box) box.scrollTop = box.scrollHeight;
 }
-function renderMsg(m) {
-  const mine = m.from === currentUser.phone;
-  const from = DB_DATA.users.find(u => u.phone === m.from);
-  let timeStr = ""; if(m.time) { timeStr = new Date(m.time).toLocaleTimeString('fa-IR', {hour: '2-digit', minute:'2-digit'}); }
-  return `<div class="chat-msg ${mine?'mine':'other'}"><div class="name">${from ? from.name : "?"}</div>${m.text}<div class="time">${timeStr}</div></div>`;
-}
+function renderMsg(m) { const mine = m.from === currentUser.phone; const from = DB_DATA.users.find(u => u.phone === m.from); let timeStr = ""; if(m.time) { timeStr = new Date(m.time).toLocaleTimeString('fa-IR', {hour: '2-digit', minute:'2-digit'}); } return `<div class="chat-msg ${mine?'mine':'other'}"><div class="name">${from ? from.name : "?"}</div>${m.text}<div class="time">${timeStr}</div></div>`; }
 function openChat(c) { activeChat = c; renderChat(); }
-async function sendChat() {
-  const t = chatInput.value.trim(); if (!t) return;
-  const msg = { from: currentUser.phone, text: t, time: Date.now() };
-  if (activeChat.startsWith("pv:")) msg.to = activeChat.slice(3);
-  else if (activeChat.startsWith("group:")) msg.group = activeChat.slice(6);
-  DB_DATA.chat.push(msg); await saveData(); renderChat();
-}
-async function createGroup() {
-  const name = newGroupName.value.trim(); if (!name) return alert("اسم گروه را بنویس");
-  DB_DATA.groups.push({ id: Date.now(), name, members: DB_DATA.users.map(u => u.phone) });
-  await saveData(); renderChat();
-}
+async function sendChat() { const t = chatInput.value.trim(); if (!t) return; const msg = { from: currentUser.phone, text: t, time: Date.now() }; if (activeChat.startsWith("pv:")) msg.to = activeChat.slice(3); else if (activeChat.startsWith("group:")) msg.group = activeChat.slice(6); DB_DATA.chat.push(msg); await saveData(); renderChat(); }
+async function createGroup() { const name = newGroupName.value.trim(); if (!name) return alert("اسم گروه را بنویس"); DB_DATA.groups.push({ id: Date.now(), name, members: DB_DATA.users.map(u => u.phone) }); await saveData(); renderChat(); }
 
-function renderSupport() {
-  const msgs = DB_DATA.support || [];
-  const owner = localStorage.getItem("cls_teacher_owner"); 
-  const isSupporter = owner && owner === currentUser.phone;
+function renderSupport() { /* ... (همون کد قبلی) ... */ 
+  const msgs = DB_DATA.support || []; const owner = localStorage.getItem("cls_teacher_owner"); const isSupporter = owner && owner === currentUser.phone;
   let html = "";
-  
   if (isSupporter) {
-    if (msgs.length === 0) { html = `<div style="text-align:center; padding:20px;"><h3>👋 سلام!</h3><p>هنوز کسی پیامی نفرستاده است.</p></div>`; } 
-    else {
+    if (msgs.length === 0) { html = `<div style="text-align:center; padding:20px;"><h3>👋 سلام!</h3><p>هنوز کسی پیامی نفرستاده است.</p></div>`; } else {
       html = msgs.map(m => {
-        if (m.type === "q") { 
-          const u = DB_DATA.users.find(x => x.phone === m.from); 
-          return `<div class="chat-msg question">
-            <button class="del-btn" onclick="deleteSupportMsg(${m.id})">×</button>
-            <div class="name">❓ سوال از: ${u?u.name:"?"}</div>${m.text}
-            <div class="row" style="margin-top:8px;"><input id="ans_${m.id}" placeholder="پاسخ شما..." style="margin:0; padding:6px; font-size:12px;"><button class="small success" onclick="answerSupport(${m.id})">ارسال پاسخ</button></div>
-          </div>`;
-        } else { 
-          return `<div class="chat-msg answer" style="margin-right:20px;">
-            <button class="del-btn" onclick="deleteSupportMsg(${m.id})">×</button>
-            <div class="name">✅ پاسخ پشتیبان:</div>${m.text}
-          </div>`; 
-        }
+        if (m.type === "q") { const u = DB_DATA.users.find(x => x.phone === m.from); return `<div class="chat-msg question"><button class="del-btn" onclick="deleteSupportMsg(${m.id})">×</button><div class="name">❓ سوال از: ${u?u.name:"?"}</div>${m.text}<div class="row" style="margin-top:8px;"><input id="ans_${m.id}" placeholder="پاسخ شما..." style="margin:0; padding:6px; font-size:12px;"><button class="small success" onclick="answerSupport(${m.id})">ارسال پاسخ</button></div></div>`;
+        } else { return `<div class="chat-msg answer" style="margin-right:20px;"><button class="del-btn" onclick="deleteSupportMsg(${m.id})">×</button><div class="name">✅ پاسخ پشتیبان:</div>${m.text}</div>`; }
       }).join("");
     }
   } else {
     const myQuestions = msgs.filter(m => m.type === "q" && m.from === currentUser.phone);
-    if (myQuestions.length === 0) {
-      html = `<div style="text-align:center; padding:20px;"><h3>👋 سلام!</h3><p>چه کمکی می‌تونم بکنم؟ در سریع‌ترین زمان پاسخ می‌دم.</p></div>`;
-    } else {
+    if (myQuestions.length === 0) { html = `<div style="text-align:center; padding:20px;"><h3>👋 سلام!</h3><p>چه کمکی می‌تونم بکنم؟ در سریع‌ترین زمان پاسخ می‌دم.</p></div>`; } 
+    else {
       html = msgs.filter(m => (m.type === "q" && m.from === currentUser.phone) || (m.type === "a" && msgs.find(q => q.id === m.replyTo && q.from === currentUser.phone))).map(m => {
-        if (m.type === "q") { return `<div class="chat-msg question"><div class="name">❓ سوال شما:</div>${m.text}</div>`;
-        } else { return `<div class="chat-msg answer" style="margin-right:20px;"><div class="name">✅ پاسخ پشتیبان:</div>${m.text}</div>`; }
+        if (m.type === "q") { return `<div class="chat-msg question"><div class="name">❓ سوال شما:</div>${m.text}</div>`; } else { return `<div class="chat-msg answer" style="margin-right:20px;"><div class="name">✅ پاسخ پشتیبان:</div>${m.text}</div>`; }
       }).join("");
     }
   }
-
   let inputHtml = "";
-  if (!isSupporter) {
-    inputHtml = `<div class="row"><input id="supportInput" placeholder="سوال خود را بنویسید..." style="margin:0" onkeypress="if(event.key==='Enter')sendSupport()"><button onclick="sendSupport()">ارسال سوال</button></div>`;
-  } else {
-    inputHtml = `<p style="text-align:center; font-weight:bold; font-size:13px;">شما در حال مشاهده پیام‌های کاربران هستید.</p>`;
-  }
-
+  if (!isSupporter) { inputHtml = `<div class="row"><input id="supportInput" placeholder="سوال خود را بنویسید..." style="margin:0" onkeypress="if(event.key==='Enter')sendSupport()"><button onclick="sendSupport()">ارسال سوال</button></div>`; } 
+  else { inputHtml = `<p style="text-align:center; font-weight:bold; font-size:13px;">شما در حال مشاهده پیام‌های کاربران هستید.</p>`; }
   contentEl.innerHTML = `<div class="card"><h2>🆘 پشتیبانی</h2><div class="chat-box" id="supportBox">${html}</div>${inputHtml}</div>`;
   const box = document.getElementById("supportBox"); if (box) box.scrollTop = box.scrollHeight;
 }
-async function sendSupport() {
-  const t = document.getElementById("supportInput").value.trim(); if (!t) return;
-  DB_DATA.support.push({ id: Date.now(), type: "q", from: currentUser.phone, text: t, time: Date.now() });
-  await saveData(); renderSupport();
-}
-async function answerSupport(qid) {
-  const t = document.getElementById(`ans_${qid}`).value.trim(); if (!t) return;
-  DB_DATA.support.push({ id: Date.now(), type: "a", replyTo: qid, from: currentUser.phone, text: t, time: Date.now() });
-  await saveData(); renderSupport();
-}
-async function deleteSupportMsg(id) {
-  if (!confirm("مطمئنی می‌خوای این پیام حذف بشه؟")) return;
-  DB_DATA.support = DB_DATA.support.filter(m => m.id !== id);
-  await saveData(); renderSupport();
-}
+async function sendSupport() { const t = document.getElementById("supportInput").value.trim(); if (!t) return; DB_DATA.support.push({ id: Date.now(), type: "q", from: currentUser.phone, text: t, time: Date.now() }); await saveData(); renderSupport(); }
+async function answerSupport(qid) { const t = document.getElementById(`ans_${qid}`).value.trim(); if (!t) return; DB_DATA.support.push({ id: Date.now(), type: "a", replyTo: qid, from: currentUser.phone, text: t, time: Date.now() }); await saveData(); renderSupport(); }
+async function deleteSupportMsg(id) { if (!confirm("مطمئنی می‌خوای این پیام حذف بشه؟")) return; DB_DATA.support = DB_DATA.support.filter(m => m.id !== id); await saveData(); renderSupport(); }
 
-function renderProfile() {
-  const me = DB_DATA.users.find(u => u.phone === currentUser.phone);
-  contentEl.innerHTML = `<div class="card"><h2>👤 پروفایل من</h2><p style="margin-bottom:8px"><b>نام:</b> ${me.name} ${me.family}</p><p style="margin-bottom:12px"><b>شماره:</b> ${me.phone}</p><b>درباره من:</b><textarea id="bioInput" rows="4" style="margin-top:8px">${me.bio || ""}</textarea><button onclick="saveBio()">💾 ذخیره</button></div>`;
-}
-async function saveBio() {
-  const me = DB_DATA.users.find(u => u.phone === currentUser.phone);
-  me.bio = bioInput.value; await saveData(); alert("✅ ذخیره شد!");
-}
-
-function renderTeacherPanel() {
-  if (!isTeacher) {
-    contentEl.innerHTML = `<div class="card"><h2>🔐 ورود معلم</h2><p style="margin-bottom:12px;">کد مخصوص را وارد کن:</p><input id="codeInput" placeholder="کد ورود" type="password"><button onclick="checkCode()">ورود</button></div>`;
-    return;
-  }
-  const dayNews = (DB_DATA.news || {})[selectedDate] || {};
-  contentEl.innerHTML = `<div class="card"><h2>🔐 پنل معلم</h2><div class="msg ok">✅ شما معلم/پشتیبان هستید</div>
-    <h3>📰 ویرایش اخبار</h3>
-    <div class="row" style="margin-bottom: 12px;"><label style="font-weight:bold;">📅 تاریخ:</label><select id="tDate" onchange="changeTeacherDate()" style="margin:0; font-weight:bold;">${getDateOptions()}</select></div>
-    <label>درس‌های امروز:</label><textarea id="tLessons" rows="2">${dayNews.lessons||""}</textarea>
-    <label>تکالیف امروز:</label><textarea id="tHomework" rows="2">${dayNews.homework||""}</textarea>
-    <label>وسایل فردا:</label><textarea id="tSupplies" rows="2">${dayNews.supplies||""}</textarea>
-    <button onclick="saveNews()">💾 ذخیره اخبار این روز</button>
-    <h3 style="margin-top:24px;">📝 مدیریت آزمون‌ها و نمرات</h3>
-    <p style="font-size:13px; margin-bottom:10px;">برای ساخت آزمون و ثبت نمره، به تب «📝 نمرات» بروید.</p>
-    <button class="ghost" onclick="switchTab('grades')">رفتن به بخش آزمون‌ها</button>
-  </div>`;
-}
 function changeTeacherDate() { selectedDate = document.getElementById("tDate").value; renderTeacherPanel(); }
-function checkCode() {
-  if (codeInput.value === TEACHER_CODE) {
-    if (!localStorage.getItem("cls_teacher_owner")) localStorage.setItem("cls_teacher_owner", currentUser.phone);
-    isTeacher = true; teacherBadge.classList.remove("hidden"); renderContent();
-  } else alert("❌ کد اشتباه!");
-}
-async function saveNews() {
-  if (!DB_DATA.news) DB_DATA.news = {};
-  DB_DATA.news[selectedDate] = { lessons: tLessons.value, homework: tHomework.value, supplies: tSupplies.value };
-  await saveData(); alert("✅ اخبار ذخیره شد!"); renderContent();
-}
+function checkCode() { if (codeInput.value === TEACHER_CODE) { if (!localStorage.getItem("cls_teacher_owner")) localStorage.setItem("cls_teacher_owner", currentUser.phone); isTeacher = true; teacherBadge.classList.remove("hidden"); renderContent(); } else alert("❌ کد اشتباه!"); }
+async function saveNews() { if (!DB_DATA.news) DB_DATA.news = {}; DB_DATA.news[selectedDate] = { lessons: tLessons.value, homework: tHomework.value, supplies: tSupplies.value }; await saveData(); alert("✅ اخبار ذخیره شد!"); renderContent(); }
 
 const authPage = document.getElementById("authPage");
 const app = document.getElementById("app");
@@ -611,8 +504,7 @@ const contentEl = document.getElementById("content");
 
 async function init() {
   const savedTheme = localStorage.getItem("cls_theme") || "gaming";
-  document.body.className = "theme-" + savedTheme; // اعمال تم هنگام لود
-  
+  document.body.className = "theme-" + savedTheme;
   await loadData();
   const saved = localStorage.getItem("cls_current");
   if (saved) {
