@@ -189,7 +189,9 @@
 </div>
 
 <script>
-// ⚠️ دیتابیس جدید و خالی جایگزین شد ⚠️
+/* ============================================================
+   تنظیمات دیتابیس
+   ============================================================ */
 const BIN_ID = "654f829354105e766fca5e2d";
 const API_KEY = "$2a$10$0WKosutM/4lfu2pjh36h9eM3sXw0wiSnFpoAS4hp8sGTUeX7PhDoC";
 const API_URL = "https://api.jsonbin.io/v3/b/" + BIN_ID;
@@ -205,7 +207,7 @@ let isTeacher = false;
 let activeTab = "news";
 let activeChat = "public";
 let DB_DATA = { users: [], news: {}, chat: [], support: [], exams: [], groups: [], attendance: {}, creatorBio: "" };
-let selectedDate = "1405/07/01"; 
+let selectedDate = "1405/07/01";
 let viewingExamId = null;
 let banCheckInterval = null;
 let sessionTimer = null;
@@ -222,6 +224,9 @@ const AVATARS = [
   { bg: 'bg-5', icon: '🦉' }, { bg: 'bg-6', icon: '🦁' }, { bg: 'bg-7', icon: '🐨' }, { bg: 'bg-8', icon: '🦄' }
 ];
 
+/* ============================================================
+   ابزارهای کمکی
+   ============================================================ */
 async function sha256(text) {
   const enc = new TextEncoder().encode(text);
   const hash = await crypto.subtle.digest("SHA-256", enc);
@@ -242,9 +247,138 @@ function validatePassword(pw) {
   return { ok: true };
 }
 
-function getLoginAttempts(phone) { try { const data = JSON.parse(localStorage.getItem("cls_login_attempts") || "{}"); return data[phone] || { count: 0, lockedUntil: 0 }; } catch { return { count: 0, lockedUntil: 0 }; } }
-function setLoginAttempts(phone, count, lockedUntil) { try { const data = JSON.parse(localStorage.getItem("cls_login_attempts") || "{}"); data[phone] = { count, lockedUntil }; localStorage.setItem("cls_login_attempts", JSON.stringify(data)); } catch {} }
-function resetLoginAttempts(phone) { try { const data = JSON.parse(localStorage.getItem("cls_login_attempts") || "{}"); delete data[phone]; localStorage.setItem("cls_login_attempts", JSON.stringify(data)); } catch {} }
+/* ============================================================
+   MERGE — قلب حل مشکل
+   این تابع دو نسخه از دیتابیس را ادغام می‌کند بدون از دست رفتن داده
+   ============================================================ */
+function mergeData(server, local) {
+  const merged = JSON.parse(JSON.stringify(local));
+
+  // users: بر اساس phoneHash
+  const userMap = new Map();
+  (server.users || []).forEach(u => userMap.set(u.phoneHash, u));
+  (local.users || []).forEach(u => userMap.set(u.phoneHash, u));
+  merged.users = Array.from(userMap.values());
+
+  // chat: union بر اساس id یا (from+time+text)
+  const chatKey = m => (m.id ? "id_" + m.id : `${m.from}|${m.time}|${m.text}|${m.to || ''}|${m.group || ''}`);
+  const chatMap = new Map();
+  (server.chat || []).forEach(m => chatMap.set(chatKey(m), m));
+  (local.chat || []).forEach(m => chatMap.set(chatKey(m), m));
+  merged.chat = Array.from(chatMap.values()).sort((a, b) => (a.time || 0) - (b.time || 0));
+
+  // support: union بر اساس id
+  const supMap = new Map();
+  (server.support || []).forEach(m => supMap.set(m.id, m));
+  (local.support || []).forEach(m => supMap.set(m.id, m));
+  merged.support = Array.from(supMap.values()).sort((a, b) => (a.time || 0) - (b.time || 0));
+
+  // groups: union بر اساس id
+  const grpMap = new Map();
+  (server.groups || []).forEach(g => grpMap.set(g.id, g));
+  (local.groups || []).forEach(g => grpMap.set(g.id, g));
+  merged.groups = Array.from(grpMap.values());
+
+  // exams: union بر اساس id، سپس merge results
+  const examMap = new Map();
+  (server.exams || []).forEach(e => examMap.set(e.id, JSON.parse(JSON.stringify(e))));
+  (local.exams || []).forEach(e => {
+    if (!examMap.has(e.id)) { examMap.set(e.id, JSON.parse(JSON.stringify(e))); return; }
+    const ex = examMap.get(e.id);
+    ex.title = e.title || ex.title;
+    const resMap = new Map();
+    (ex.results || []).forEach(r => resMap.set(r.phoneHash, r));
+    (e.results || []).forEach(r => resMap.set(r.phoneHash, r));
+    ex.results = Array.from(resMap.values());
+  });
+  merged.exams = Array.from(examMap.values());
+
+  // news: ادغام عمیق بر اساس تاریخ — کلیدهای محلی اولویت دارند، ولی اگر محلی خالی بود از سرور
+  merged.news = { ...(server.news || {}) };
+  Object.keys(local.news || {}).forEach(d => {
+    merged.news[d] = { ...(merged.news[d] || {}), ...(local.news[d] || {}) };
+  });
+
+  // attendance: ادغام عمیق
+  merged.attendance = { ...(server.attendance || {}) };
+  Object.keys(local.attendance || {}).forEach(d => {
+    merged.attendance[d] = { ...(merged.attendance[d] || {}), ...(local.attendance[d] || {}) };
+  });
+
+  // creatorBio
+  merged.creatorBio = local.creatorBio || server.creatorBio || "";
+
+  return merged;
+}
+
+/* ============================================================
+   loadData — دریافت از سرور
+   ============================================================ */
+async function loadData(silent = false) {
+  if (!silent) document.getElementById("authMsg").innerHTML = '<div class="msg ok">در حال دریافت اطلاعات...</div>';
+  try {
+    const res = await fetch(API_URL + "/latest", { headers: { "X-Master-Key": API_KEY } });
+    const data = await res.json();
+    if (data.record) {
+      if (silent) {
+        // ادغام کامل: نه فقط users و chat
+        DB_DATA = mergeData(data.record, DB_DATA);
+      } else {
+        DB_DATA = mergeData(data.record, DB_DATA);
+      }
+      // اطمینان از وجود فیلدها
+      if (!DB_DATA.attendance) DB_DATA.attendance = {};
+      if (!DB_DATA.news) DB_DATA.news = {};
+      if (!DB_DATA.exams) DB_DATA.exams = [];
+      if (!DB_DATA.chat) DB_DATA.chat = [];
+      if (!DB_DATA.support) DB_DATA.support = [];
+      if (!DB_DATA.groups) DB_DATA.groups = [];
+      if (!DB_DATA.users) DB_DATA.users = [];
+      if (!DB_DATA.creatorBio) DB_DATA.creatorBio = "";
+    }
+    if (!silent) document.getElementById("authMsg").innerHTML = '';
+    return true;
+  } catch (e) {
+    console.error("loadData error:", e);
+    if (!silent) document.getElementById("authMsg").innerHTML = '<div class="msg err">خطا در ارتباط با سرور! اینترنت را چک کن.</div>';
+    return false;
+  }
+}
+
+/* ============================================================
+   saveData — قبل از نوشتن، سرور را می‌خواند و merge می‌کند
+   تا تغییرات بقیه کاربران پاک نشود
+   ============================================================ */
+async function saveData() {
+  try {
+    // ۱. آخرین نسخه سرور را بگیر
+    const getRes = await fetch(API_URL + "/latest", { headers: { "X-Master-Key": API_KEY } });
+    const getData = await getRes.json();
+    // ۲. merge با نسخه محلی
+    if (getData.record) {
+      DB_DATA = mergeData(getData.record, DB_DATA);
+    }
+    // ۳. بنویس
+    const res = await fetch(API_URL, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json", "X-Master-Key": API_KEY },
+      body: JSON.stringify(DB_DATA)
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return true;
+  } catch (e) {
+    console.error("saveData error:", e);
+    alert("⚠️ ذخیره در سرور ناموفق بود! تغییرات ممکن است از بین برود. اینترنت را چک کن.");
+    return false;
+  }
+}
+
+/* ============================================================
+   احراز هویت
+   ============================================================ */
+function getLoginAttempts(phone) { try { const d = JSON.parse(localStorage.getItem("cls_login_attempts") || "{}"); return d[phone] || { count: 0, lockedUntil: 0 }; } catch { return { count: 0, lockedUntil: 0 }; } }
+function setLoginAttempts(phone, count, lockedUntil) { try { const d = JSON.parse(localStorage.getItem("cls_login_attempts") || "{}"); d[phone] = { count, lockedUntil }; localStorage.setItem("cls_login_attempts", JSON.stringify(d)); } catch {} }
+function resetLoginAttempts(phone) { try { const d = JSON.parse(localStorage.getItem("cls_login_attempts") || "{}"); delete d[phone]; localStorage.setItem("cls_login_attempts", JSON.stringify(d)); } catch {} }
 
 function generateCaptcha(boxId) {
   const a = Math.floor(Math.random() * 9) + 1;
@@ -252,7 +386,6 @@ function generateCaptcha(boxId) {
   document.getElementById(boxId).textContent = `${a} + ${b} = ?`;
   return a + b;
 }
-
 function generateOTP(boxId) {
   const code = Math.floor(100000 + Math.random() * 900000).toString();
   document.getElementById(boxId).textContent = `کد تأیید: ${code}`;
@@ -373,6 +506,9 @@ async function login() {
     return authMsg.innerHTML = `<div class="msg err">🔒 حساب موقتاً قفل است. ${mins} دقیقه دیگر تلاش کن.</div>`;
   }
 
+  // همیشه قبل از ورود، دیتای تازه از سرور بگیر
+  await loadData();
+
   const phoneHash = await sha256(phone);
   let u = DB_DATA.users.find(x => x.phoneHash === phoneHash);
 
@@ -471,6 +607,7 @@ async function resetPassword() {
     return alert("کپچا اشتباه است! دوباره تلاش کن.");
   }
   
+  await loadData();
   const phoneHash = await sha256(phone);
   let u = DB_DATA.users.find(x => x.phoneHash === phoneHash);
   if (!u) u = DB_DATA.users.find(x => x.phone === phone);
@@ -563,50 +700,9 @@ function changeTheme(themeName) {
   renderContent(); 
 }
 
-async function loadData(silent = false) {
-  if (!silent) document.getElementById("authMsg").innerHTML = '<div class="msg ok">در حال دریافت اطلاعات...</div>';
-  try {
-    const res = await fetch(API_URL + "/latest", { headers: { "X-Master-Key": API_KEY } });
-    const data = await res.json();
-    if (data.record && data.record.users) { 
-      if (silent) {
-        data.record.users.forEach(u => {
-          if (!DB_DATA.users.find(x => x.phoneHash === u.phoneHash)) DB_DATA.users.push(u);
-        });
-        if (data.record.chat.length >= DB_DATA.chat.length) DB_DATA.chat = data.record.chat;
-      } else {
-        DB_DATA = data.record; 
-      }
-      if(!DB_DATA.attendance) DB_DATA.attendance = {};
-      if(!DB_DATA.news) DB_DATA.news = {};
-      if(!DB_DATA.exams) DB_DATA.exams = [];
-      if(!DB_DATA.chat) DB_DATA.chat = [];
-      if(!DB_DATA.support) DB_DATA.support = [];
-      if(!DB_DATA.groups) DB_DATA.groups = [];
-      if(!DB_DATA.creatorBio) DB_DATA.creatorBio = "";
-    }
-    if (!silent) document.getElementById("authMsg").innerHTML = '';
-  } catch (e) {
-    if (!silent) document.getElementById("authMsg").innerHTML = '<div class="msg err">خطا در ارتباط با سرور! اینترنت را چک کن.</div>';
-  }
-}
-
-async function saveData() {
-  try {
-    const res = await fetch(API_URL, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json", "X-Master-Key": API_KEY },
-      body: JSON.stringify(DB_DATA)
-    });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    return true;
-  } catch (e) {
-    console.error("خطا در ذخیره:", e);
-    alert("⚠️ ذخیره در سرور ناموفق بود! تغییرات ممکن است از بین برود. اینترنت را چک کن.");
-    return false;
-  }
-}
-
+/* ============================================================
+   نمایش اپ
+   ============================================================ */
 async function showApp() {
   authPage.classList.add("hidden"); app.classList.remove("hidden");
   currentUserEl.textContent = currentUser.name + " " + currentUser.family;
@@ -637,12 +733,15 @@ async function showApp() {
     }, 10000);
   }
 
+  // auto-update هر ۵ ثانیه با merge کامل
   autoUpdateInterval = setInterval(async () => {
     await loadData(true);
     if (activeTab === "chat") renderChat();
     else if (activeTab === "attendance") renderAttendance();
+    else if (activeTab === "grades") renderGrades();
     else if (activeTab === "teacher") renderTeacherPanel();
-  }, 4000);
+    else if (activeTab === "news") renderNews();
+  }, 5000);
 }
 
 function renderTabs() {
@@ -696,6 +795,7 @@ function viewOtherProfile(phoneHash) {
 
 function renderProfile() {
   const me = DB_DATA.users.find(u => u.phoneHash === currentUser.phoneHash);
+  if (!me) return;
   let avatarsHtml = AVATARS.map((av, index) => {
     const isSelected = me.avatar && me.avatar.bg === av.bg;
     return `<div class="avatar-option ${av.bg} ${isSelected ? 'selected' : ''}" onclick="selectAvatar(${index})">${av.icon}</div>`;
@@ -815,225 +915,4 @@ function renderThemes() {
     <h2>🎨 حالت پس‌زمینه را انتخاب کنید</h2>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
       <button class="${currentTheme==='gaming'?'success':'ghost'}" style="height:80px;" onclick="changeTheme('gaming')">🌌 گیمینگ</button>
-      <button class="${currentTheme==='ocean'?'success':'ghost'}" style="height:80px;" onclick="changeTheme('ocean')">🌊 اقیانوس</button>
-      <button class="${currentTheme==='sunset'?'success':'ghost'}" style="height:80px;" onclick="changeTheme('sunset')">🌅 غروب</button>
-      <button class="${currentTheme==='light'?'success':'ghost'}" style="height:80px;" onclick="changeTheme('light')">☀️ روز</button>
-    </div>
-  </div>`;
-}
-
-function getDateOptions() { 
-  const months = [ { name: "مهر", days: 30 }, { name: "آبان", days: 30 }, { name: "آذر", days: 30 }, { name: "دی", days: 30 }, { name: "بهمن", days: 30 }, { name: "اسفند", days: 29 }, { name: "فروردین", days: 31 }, { name: "اردیبهشت", days: 31 } ];
-  let optionsHtml = ""; let monthCounter = 7; 
-  months.forEach(m => { for(let d = 1; d <= m.days; d++) { let mStr = monthCounter.toString().padStart(2, '0'); let dStr = d.toString().padStart(2, '0'); let dateStr = `1405/${mStr}/${dStr}`; optionsHtml += `<option value="${dateStr}" ${selectedDate === dateStr ? 'selected' : ''}>${d} ${m.name}</option>`; } monthCounter++; if(monthCounter === 13) monthCounter = 1; });
-  return optionsHtml;
-}
-
-function renderNews() { 
-  const news = DB_DATA.news || {}; const dayNews = news[selectedDate] || {};
-  contentEl.innerHTML = `<div class="card"><h2>📰 اخبار و تکالیف روز</h2>
-    <div class="row" style="margin-bottom: 16px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px;">
-      <label style="font-weight:bold;">📅 تاریخ:</label><select id="newsDate" onchange="changeNewsDate()" style="margin:0; flex:1; font-weight:bold; cursor:pointer;">${getDateOptions()}</select>
-    </div>
-    <div style="margin-bottom:12px;"><b>📚 درس‌های امروز:</b><p style="white-space:pre-wrap;">${dayNews.lessons || "هنوز ثبت نشده"}</p></div>
-    <div style="margin-bottom:12px;"><b>📝 تکالیف امروز:</b><p style="white-space:pre-wrap;">${dayNews.homework || "هنوز ثبت نشده"}</p></div>
-    <div><b>🎒 وسایل لازم برای فردا:</b><p style="white-space:pre-wrap;">${dayNews.supplies || "هنوز ثبت نشده"}</p></div>
-  </div>`;
-}
-function changeNewsDate() { selectedDate = document.getElementById("newsDate").value; renderNews(); }
-
-function renderAttendance() { 
-  const att = DB_DATA.attendance || {}; const savedDates = Object.keys(att).sort().reverse();
-  let dateSelector = `<div class="row" style="margin-bottom: 16px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px;"><label style="font-weight:bold;">📅 تاریخ:</label><select id="attDate" onchange="changeAttDate()" style="margin:0; flex:1; font-weight:bold; cursor:pointer;">${getDateOptions()}</select></div>`;
-  if (savedDates.length > 0) { dateSelector += `<div style="margin-bottom:16px; font-size:13px;">تاریخ‌های ثبت شده: <br> ` + savedDates.map(d => `<span class="badge" style="cursor:pointer; margin:4px; display:inline-block;" onclick="setAttDate('${d}')">${d}</span>`).join("") + `</div>`; }
-  const dayAtt = att[selectedDate] || {};
-  const rows = DB_DATA.users.map(u => { const s = dayAtt[u.phoneHash]; const label = s === true ? "✅ حاضر" : s === false ? "❌ غایب" : "⏳ نامشخص"; const btns = isTeacher ? `<button class="small success" onclick="setAtt('${u.phoneHash}',true)">حاضر</button> <button class="small danger" onclick="setAtt('${u.phoneHash}',false)">غایب</button>` : ""; return `<div class="list-item"><span>${u.name} ${u.family}</span><span class="row"><span>${label}</span>${btns}</span></div>`; }).join("");
-  contentEl.innerHTML = `<div class="card"><h2>📋 حضور و غیاب</h2>${dateSelector}<hr style="border:0; border-top:1px dashed #444; margin-bottom:16px;">${rows || "<p>کسی نیست</p>"}</div>`;
-}
-function changeAttDate() { selectedDate = document.getElementById("attDate").value; renderAttendance(); }
-function setAttDate(d) { selectedDate = d; renderAttendance(); }
-async function setAtt(phoneHash, val) { if (!isTeacher) return alert("فقط معلم!"); if (!DB_DATA.attendance[selectedDate]) DB_DATA.attendance[selectedDate] = {}; const oldVal = DB_DATA.attendance[selectedDate][phoneHash]; DB_DATA.attendance[selectedDate][phoneHash] = val; const ok = await saveData(); if (!ok) { if (oldVal === undefined) delete DB_DATA.attendance[selectedDate][phoneHash]; else DB_DATA.attendance[selectedDate][phoneHash] = oldVal; return; } renderAttendance(); }
-
-function renderGrades() { 
-  const exams = DB_DATA.exams || [];
-  if (isTeacher) {
-    let html = `<h3>مدیریت آزمون‌ها</h3><div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 10px; margin-bottom: 20px;"><b>➕ ساخت آزمون جدید:</b><div class="row" style="margin-top:10px;"><input id="newExamTitle" placeholder="مثلاً: امتحان ریاضی آبان" style="margin:0; flex:2;"><button class="small success" onclick="createExam()">ساخت آزمون</button></div></div>`;
-    if (exams.length === 0) { html += "<p>هنوز آزمونی ساخته نشده است.</p>"; } else {
-      exams.forEach(exam => {
-        html += `<div style="background:rgba(0,0,0,0.2); border-radius:12px; padding:15px; margin-bottom:15px; border-right:5px solid #f39c12; border-top:1px solid rgba(255,255,255,0.1);"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><b style="color:#f39c12; font-size:18px;">${exam.title}</b><button class="small danger" onclick="deleteExam(${exam.id})">حذف آزمون</button></div>`;
-        DB_DATA.users.forEach(u => { const result = exam.results.find(r => r.phoneHash === u.phoneHash) || { score: "", note: "" }; html += `<div style="border-top:1px solid #444; padding-top:10px; margin-top:10px;"><b>${u.name} ${u.family}:</b><div class="row" style="margin-top:5px;"><input id="score_${exam.id}_${u.phoneHash}" value="${result.score}" placeholder="نمره" type="number" style="width:80px; margin:0;"><input id="note_${exam.id}_${u.phoneHash}" value="${result.note}" placeholder="یادداشت معلم..." style="margin:0; flex:1;"><button class="small" onclick="saveExamResult(${exam.id}, '${u.phoneHash}')">💾 ثبت</button></div></div>`; });
-        html += `</div>`;
-      });
-    }
-    contentEl.innerHTML = `<div class="card"><h2>📝 نمرات و آزمون‌ها</h2>${html}</div>`;
-  } else {
-    if (viewingExamId !== null) {
-      const exam = exams.find(e => e.id === viewingExamId); if (!exam) { viewingExamId = null; renderGrades(); return; }
-      const result = exam.results.find(r => r.phoneHash === currentUser.phoneHash) || { score: "ثبت نشده", note: "یادداشتی ثبت نشده است." };
-      contentEl.innerHTML = `<div class="card"><button class="small ghost" style="margin-bottom:15px;" onclick="viewingExamId=null; renderGrades();">🔙 بازگشت به لیست</button><div class="exam-card"><div class="exam-title">${exam.title}</div><div style="font-size:13px; margin-bottom:10px;">نمره شما در این آزمون:</div><div class="exam-score">${result.score}</div><div style="font-size:13px; margin-top:15px; margin-bottom:10px;">یادداشت معلم:</div><div class="exam-note">${result.note || "معلم برای این آزمون یادداشتی ننوشته است."}</div></div></div>`;
-    } else {
-      let html = `<h3>لیست آزمون‌ها:</h3><p style="font-size:13px; margin-bottom:15px;">برای دیدن نمره و یادداشت، روی هر آزمون کلیک کنید.</p>`;
-      const myExams = exams.filter(exam => exam.results.some(r => r.phoneHash === currentUser.phoneHash && r.score !== ""));
-      if (myExams.length === 0) { html += "<p style='text-align:center;'>هنوز نمره‌ای برای شما ثبت نشده است.</p>"; } else { myExams.forEach(exam => { html += `<button class="exam-btn" onclick="viewingExamId=${exam.id}; renderGrades();">📄 ${exam.title}</button>`; }); }
-      contentEl.innerHTML = `<div class="card"><h2>📊 کارنامه من</h2>${html}</div>`;
-    }
-  }
-}
-async function createExam() { const title = sanitize(document.getElementById("newExamTitle").value.trim()); if (!title) return alert("اسم آزمون را بنویسید."); DB_DATA.exams.push({ id: Date.now(), title: title, results: [] }); const ok = await saveData(); if (!ok) { DB_DATA.exams = DB_DATA.exams.filter(e => e.title !== title); return; } renderGrades(); }
-async function deleteExam(id) { if (!confirm("مطمئنی می‌خوای این آزمون حذف بشه؟")) return; const backup = JSON.parse(JSON.stringify(DB_DATA.exams)); DB_DATA.exams = DB_DATA.exams.filter(e => e.id !== id); const ok = await saveData(); if (!ok) { DB_DATA.exams = backup; return; } renderGrades(); }
-async function saveExamResult(examId, phoneHash) { const exam = DB_DATA.exams.find(e => e.id === examId); if (!exam) return; const scoreVal = document.getElementById(`score_${examId}_${phoneHash}`).value.trim(); const noteVal = sanitize(document.getElementById(`note_${examId}_${phoneHash}`).value.trim()); let resultIndex = exam.results.findIndex(r => r.phoneHash === phoneHash); const oldResult = resultIndex !== -1 ? { ...exam.results[resultIndex] } : null; if (resultIndex !== -1) { exam.results[resultIndex].score = scoreVal; exam.results[resultIndex].note = noteVal; } else { exam.results.push({ phoneHash: phoneHash, score: scoreVal, note: noteVal }); } const ok = await saveData(); if (!ok) { if (oldResult) exam.results[resultIndex] = oldResult; else exam.results = exam.results.filter(r => r.phoneHash !== phoneHash); return; } alert("✅ نمره و یادداشت ذخیره شد."); }
-
-function renderChat() { 
-  const users = DB_DATA.users; const groups = DB_DATA.groups || []; const others = users.filter(u => u.phoneHash !== currentUser.phoneHash);
-  let convList = `<div class="group-item ${activeChat==='public'?'active':''}" onclick="openChat('public')"><span>🌐 چت عمومی</span></div>`;
-  convList += `<div class="section-title">👥 گروه‌ها</div>`;
-  convList += groups.map(g => `<div class="group-item ${activeChat==='group:'+g.id?'active':''}" onclick="openChat('group:${g.id}')"><span>👥 ${g.name}</span></div>`).join("") || "<p style='font-size:13px;'>گروهی نیست</p>";
-  convList += `<div class="row" style="margin-top:8px"><input id="newGroupName" placeholder="اسم گروه جدید" style="margin:0"><button class="small" onclick="createGroup()">+ گروه</button></div>`;
-  convList += `<div class="section-title">💬 چت خصوصی</div>`;
-  convList += others.map(u => `<div class="group-item ${activeChat==='pv:'+u.phoneHash?'active':''}" onclick="openChat('pv:${u.phoneHash}')"><span>${u.name} ${u.family}</span></div>`).join("") || "<p style='font-size:13px;'>کسی نیست</p>";
-  
-  let msgsHtml = ""; let title = ""; const allMsgs = DB_DATA.chat || [];
-  
-  if (activeChat === "public") { title = "🌐 چت عمومی"; msgsHtml = allMsgs.filter(m => !m.to && !m.group).map(m => renderMsg(m)).join(""); } 
-  else if (activeChat.startsWith("pv:")) { const other = activeChat.slice(3); const otherUser = users.find(x => x.phoneHash === other); title = "💬 چت خصوصی با " + (otherUser ? otherUser.name : "ناشناس"); msgsHtml = allMsgs.filter(m => (m.from === currentUser.phoneHash && m.to === other) || (m.from === other && m.to === currentUser.phoneHash)).map(m => renderMsg(m)).join(""); } 
-  else if (activeChat.startsWith("group:")) { const gid = activeChat.slice(6); const g = groups.find(x => x.id == gid); if (g) { title = "👥 " + g.name; msgsHtml = allMsgs.filter(m => m.group == g.id).map(m => renderMsg(m)).join(""); } }
-  if (!msgsHtml) msgsHtml = "<p style='text-align:center'>هنوز پیامی نیست</p>";
-
-  let inputHtml = "";
-  if (currentUser.isMuted) {
-    inputHtml = `<div class="msg err" style="text-align:center;">🚫 شما توسط مدیریت سکوت شده‌اید و نمی‌توانید پیام بفرستید.</div>`;
-  } else {
-    inputHtml = `<div class="row"><input id="chatInput" placeholder="پیامت..." style="margin:0" onkeypress="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">ارسال</button></div>`;
-  }
-
-  contentEl.innerHTML = `<div class="card"><h2>💬 چت</h2>
-    <div style="display:grid;grid-template-columns:1fr 2fr;gap:12px;min-width:0;" class="chat-layout">
-      <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:8px;max-height:420px;overflow-y:auto;min-width:0;">${convList}</div>
-      <div style="min-width:0; overflow:hidden;">
-        <h3>${title}</h3>
-        <div class="chat-box" id="chatBox">${msgsHtml}</div>
-        ${inputHtml}
-      </div>
-    </div>
-  </div>`;
-  
-  const box = document.getElementById("chatBox"); if (box) box.scrollTop = box.scrollHeight;
-}
-
-function renderMsg(m) { 
-  const mine = m.from === currentUser.phoneHash; 
-  const from = DB_DATA.users.find(u => u.phoneHash === m.from); 
-  let timeStr = ""; if(m.time) { timeStr = new Date(m.time).toLocaleTimeString('fa-IR', {hour: '2-digit', minute:'2-digit'}); } 
-  const av = from ? getAvatar(from) : { bg: 'bg-default', icon: '👤' };
-  const clickAction = mine ? '' : `onclick="viewOtherProfile('${m.from}')"`; 
-  return `<div class="chat-msg ${mine?'mine':'other'}" ${clickAction}><div class="chat-header"><div class="chat-avatar ${av.bg}">${av.icon}</div><div class="name">${from ? from.name : "?"}</div></div>${sanitize(m.text)}<div class="time">${timeStr}</div></div>`; 
-}
-
-function openChat(c) { activeChat = c; renderChat(); }
-async function sendChat() { 
-  if (currentUser.isMuted) return alert("شما سکوت هستید!");
-  const now = Date.now();
-  if (now - lastMessageTime < RATE_LIMIT_MS) return alert("⏳ لطفاً کمی صبر کن و بعد پیام بفرست.");
-  const t = sanitize(chatInput.value.trim()); if (!t) return; 
-  const msg = { from: currentUser.phoneHash, text: t, time: now }; 
-  if (activeChat.startsWith("pv:")) msg.to = activeChat.slice(3); else if (activeChat.startsWith("group:")) msg.group = activeChat.slice(6); 
-  DB_DATA.chat.push(msg); lastMessageTime = now;
-  const ok = await saveData(); if (!ok) { DB_DATA.chat = DB_DATA.chat.filter(m => m !== msg); return; } renderChat(); 
-}
-async function createGroup() { 
-  if (currentUser.isMuted) return alert("شما سکوت هستید!");
-  const name = sanitize(newGroupName.value.trim()); if (!name) return alert("اسم گروه را بنویس"); 
-  const group = { id: Date.now(), name, members: DB_DATA.users.map(u => u.phoneHash) };
-  DB_DATA.groups.push(group); 
-  const ok = await saveData(); if (!ok) { DB_DATA.groups = DB_DATA.groups.filter(g => g.id !== group.id); return; } renderChat(); 
-}
-
-function renderSupport() { 
-  const msgs = DB_DATA.support || []; const owner = localStorage.getItem("cls_teacher_owner"); const isSupporter = owner && owner === currentUser.phoneHash;
-  let html = "";
-  if (isSupporter) {
-    if (msgs.length === 0) { html = `<div style="text-align:center; padding:20px;"><h3>👋 سلام!</h3><p>هنوز کسی پیامی نفرستاده است.</p></div>`; } else {
-      html = msgs.map(m => {
-        if (m.type === "q") { const u = DB_DATA.users.find(x => x.phoneHash === m.from); return `<div class="chat-msg question"><button class="del-btn" onclick="deleteSupportMsg(${m.id})">×</button><div class="name">❓ سوال از: ${u?u.name:"?"}</div>${sanitize(m.text)}<div class="row" style="margin-top:8px;"><input id="ans_${m.id}" placeholder="پاسخ شما..." style="margin:0; padding:6px; font-size:12px;"><button class="small success" onclick="answerSupport(${m.id})">ارسال پاسخ</button></div></div>`;
-        } else { return `<div class="chat-msg answer" style="margin-right:20px;"><button class="del-btn" onclick="deleteSupportMsg(${m.id})">×</button><div class="name">✅ پاسخ پشتیبان:</div>${sanitize(m.text)}</div>`; }
-      }).join("");
-    }
-  } else {
-    const myQuestions = msgs.filter(m => m.type === "q" && m.from === currentUser.phoneHash);
-    if (myQuestions.length === 0) { html = `<div style="text-align:center; padding:20px;"><h3>👋 سلام!</h3><p>چه کمکی می‌تونم بکنم؟ در سریع‌ترین زمان پاسخ می‌دم.</p></div>`; } 
-    else {
-      html = msgs.filter(m => (m.type === "q" && m.from === currentUser.phoneHash) || (m.type === "a" && msgs.find(q => q.id === m.replyTo && q.from === currentUser.phoneHash))).map(m => {
-        if (m.type === "q") { return `<div class="chat-msg question"><div class="name">❓ سوال شما:</div>${sanitize(m.text)}</div>`; } else { return `<div class="chat-msg answer" style="margin-right:20px;"><div class="name">✅ پاسخ پشتیبان:</div>${sanitize(m.text)}</div>`; }
-      }).join("");
-    }
-  }
-  let inputHtml = "";
-  if (!isSupporter) { 
-    if(currentUser.isMuted) inputHtml = `<div class="msg err" style="text-align:center;">🚫 شما سکوت هستید و نمی‌توانید سوال بپرسید.</div>`;
-    else inputHtml = `<div class="row"><input id="supportInput" placeholder="سوال خود را بنویسید..." style="margin:0" onkeypress="if(event.key==='Enter')sendSupport()"><button onclick="sendSupport()">ارسال سوال</button></div>`; 
-  } 
-  else { inputHtml = `<p style="text-align:center; font-weight:bold; font-size:13px;">شما در حال مشاهده پیام‌های کاربران هستید.</p>`; }
-  contentEl.innerHTML = `<div class="card"><h2>🆘 پشتیبانی</h2><div class="chat-box" id="supportBox">${html}</div>${inputHtml}</div>`;
-  const box = document.getElementById("supportBox"); if (box) box.scrollTop = box.scrollHeight;
-}
-async function sendSupport() { 
-  if (currentUser.isMuted) return alert("شما سکوت هستید!");
-  const t = sanitize(document.getElementById("supportInput").value.trim()); if (!t) return; 
-  const msg = { id: Date.now(), type: "q", from: currentUser.phoneHash, text: t, time: Date.now() };
-  DB_DATA.support.push(msg); 
-  const ok = await saveData(); if (!ok) { DB_DATA.support = DB_DATA.support.filter(m => m.id !== msg.id); return; } renderSupport(); 
-}
-async function answerSupport(qid) { const t = sanitize(document.getElementById(`ans_${qid}`).value.trim()); if (!t) return; const msg = { id: Date.now(), type: "a", replyTo: qid, from: currentUser.phoneHash, text: t, time: Date.now() }; DB_DATA.support.push(msg); const ok = await saveData(); if (!ok) { DB_DATA.support = DB_DATA.support.filter(m => m.id !== msg.id); return; } renderSupport(); }
-async function deleteSupportMsg(id) { if (!confirm("مطمئنی می‌خوای این پیام حذف بشه؟")) return; const backup = JSON.parse(JSON.stringify(DB_DATA.support)); DB_DATA.support = DB_DATA.support.filter(m => m.id !== id); const ok = await saveData(); if (!ok) { DB_DATA.support = backup; return; } renderSupport(); }
-
-function changeTeacherDate() { selectedDate = document.getElementById("tDate").value; renderTeacherPanel(); }
-function checkCode() { 
-  if (codeInput.value === TEACHER_CODE) { 
-    if (!localStorage.getItem("cls_teacher_owner")) localStorage.setItem("cls_teacher_owner", currentUser.phoneHash); 
-    isTeacher = true; 
-    teacherBadge.classList.remove("hidden"); 
-    if (banCheckInterval) { clearInterval(banCheckInterval); banCheckInterval = null; }
-    renderContent(); 
-  } else alert("❌ کد اشتباه!"); 
-}
-async function saveNews() { 
-  if (!DB_DATA.news) DB_DATA.news = {}; 
-  const oldNews = DB_DATA.news[selectedDate] ? { ...DB_DATA.news[selectedDate] } : null;
-  DB_DATA.news[selectedDate] = { lessons: sanitize(tLessons.value), homework: sanitize(tHomework.value), supplies: sanitize(tSupplies.value) }; 
-  const ok = await saveData(); 
-  if (!ok) { if (oldNews) DB_DATA.news[selectedDate] = oldNews; else delete DB_DATA.news[selectedDate]; return; }
-  alert("✅ اخبار ذخیره شد!"); 
-  renderContent(); 
-}
-
-const authPage = document.getElementById("authPage");
-const app = document.getElementById("app");
-const authMsg = document.getElementById("authMsg");
-const currentUserEl = document.getElementById("currentUser");
-const teacherBadge = document.getElementById("teacherBadge");
-const tabsEl = document.getElementById("tabs");
-const contentEl = document.getElementById("content");
-
-async function init() {
-  const savedTheme = localStorage.getItem("cls_theme") || "gaming";
-  if (localStorage.getItem("cls_teacher_owner")) { isTeacher = true; }
-  document.body.className = "theme-" + savedTheme;
-  await loadData();
-  const savedHash = localStorage.getItem("cls_current");
-  const sessionStart = parseInt(localStorage.getItem("cls_session_start") || "0");
-  if (savedHash) {
-    if (Date.now() - sessionStart > SESSION_TIMEOUT_MS) {
-      localStorage.removeItem("cls_current"); localStorage.removeItem("cls_session_start");
-      authMsg.innerHTML = '<div class="msg warn">⏰ نشست قبلی منقضی شده. دوباره وارد شو.</div>';
-    } else {
-      const u = DB_DATA.users.find(x => x.phoneHash === savedHash);
-      if (u && !u.isBanned) { currentUser = u; isTeacher = (localStorage.getItem("cls_teacher_owner") === u.phoneHash); showApp(); }
-      else if (u && u.isBanned) { alert("حساب شما مسدود شده است."); localStorage.removeItem("cls_current"); }
-    }
-  }
-  loginCaptchaAnswer = generateCaptcha("loginCaptchaBox");
-}
-init();
-</script>
-</body>
-</html>
+      <button class="${currentTheme==='ocean'?'success':'ghost'}" style="height:80px;" onclick="changeTheme('ocean')">
