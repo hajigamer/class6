@@ -6,31 +6,73 @@
 <title>کلاس خانم افضلی</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, sans-serif; }
-  body { background: linear-gradient(-45deg, #1e3c72, #2a5298, #6a11cb, #2575fc); background-size: 400% 400%; animation: gradientBG 15s ease infinite; background-attachment: fixed; min-height: 100vh; padding: 20px; color: #333; }
-  @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+  
+  /* پس زمینه خفن با گرادیانت متحرک */
+  body { 
+    background: linear-gradient(-45deg, #1e3c72, #2a5298, #6a11cb, #2575fc);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    background-attachment: fixed;
+    min-height: 100vh; 
+    padding: 20px; 
+    color: #333; 
+  }
+  
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
   .container { max-width: 900px; margin: 0 auto; }
-  .card { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 20px; padding: 24px; margin-bottom: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); }
-  h1 { text-align: center; color: #fff; text-shadow: 0 4px 15px rgba(0,0,0,0.5); margin-bottom: 24px; font-size: 36px; font-weight: bold; }
+  
+  /* افکت شیشه ای برای کارت ها */
+  .card { 
+    background: rgba(255, 255, 255, 0.85); 
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px; 
+    padding: 24px; 
+    margin-bottom: 20px; 
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2); 
+  }
+  
+  h1 { 
+    text-align: center; 
+    color: #fff; 
+    text-shadow: 0 4px 15px rgba(0,0,0,0.5); 
+    margin-bottom: 24px; 
+    font-size: 36px; 
+    font-weight: bold;
+  }
+  
   h2 { color: #4a148c; margin-bottom: 16px; font-size: 20px; }
   h3 { color: #4a148c; margin: 16px 0 8px; font-size: 16px; }
+  
   input, textarea, button, select { font-family: Tahoma; }
   input, textarea, select { width: 100%; padding: 12px; border: 2px solid rgba(0,0,0,0.1); border-radius: 10px; margin-bottom: 12px; font-size: 14px; background: rgba(255,255,255,0.9); }
   input:focus, textarea:focus, select:focus { outline: none; border-color: #764ba2; }
+  
   button { background: linear-gradient(135deg, #764ba2, #667eea); color: white; border: none; padding: 12px 24px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: bold; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 15px rgba(118,75,162,0.4); }
   button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(118,75,162,0.6); }
   button.small { padding: 6px 12px; font-size: 12px; }
   button.danger { background: linear-gradient(135deg, #e74c3c, #c0392b); box-shadow: 0 4px 15px rgba(231,76,60,0.4); }
   button.success { background: linear-gradient(135deg, #27ae60, #2ecc71); box-shadow: 0 4px 15px rgba(39,174,96,0.4); }
   button.ghost { background: #eee; color: #333; box-shadow: none; }
+  
   .hidden { display: none; }
   .tab-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
   .tab-bar button { flex: 1; min-width: 90px; background: rgba(255,255,255,0.7); color: #4a148c; box-shadow: none; }
   .tab-bar button.active { background: #4a148c; color: white; }
+  
   .msg { padding: 10px; border-radius: 8px; margin-bottom: 12px; font-size: 14px; }
   .msg.ok { background: #d4edda; color: #155724; }
   .msg.err { background: #f8d7da; color: #721c24; }
+  
   .list-item { padding: 12px; border-bottom: 1px solid rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
   .list-item:last-child { border-bottom: none; }
+  
   .chat-box { height: 320px; overflow-y: auto; background: rgba(255,255,255,0.5); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
   .chat-msg { padding: 8px 12px; border-radius: 10px; margin-bottom: 8px; max-width: 85%; }
   .chat-msg.mine { background: linear-gradient(135deg, #764ba2, #667eea); color: white; margin-right: auto; margin-left: 0; }
@@ -39,6 +81,7 @@
   .chat-msg .time { font-size: 10px; opacity: 0.7; margin-top: 4px; text-align: left; }
   .chat-msg.answer { background: #d4edda; border-right: 4px solid #27ae60; }
   .chat-msg.question { background: #fff3cd; border-right: 4px solid #f39c12; }
+  
   .badge { background: #4a148c; color: white; padding: 3px 10px; border-radius: 20px; font-size: 12px; }
   .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .row > input { margin-bottom: 0; flex: 1; min-width: 120px; }
@@ -47,11 +90,11 @@
   .group-item.active { background: #4a148c; color: white; }
   .section-title { font-weight: bold; margin: 16px 0 8px; color: #4a148c; }
   
-  /* استایل جدید برای آزمون ها */
-  .exam-btn { display: block; width: 100%; text-align: right; margin-bottom: 10px; background: linear-gradient(135deg, #f39c12, #e67e22); }
+  /* استایل کارت های آزمون */
+  .exam-btn { display: block; width: 100%; text-align: right; margin-bottom: 10px; background: linear-gradient(135deg, #f39c12, #e67e22); font-size: 16px; padding: 15px; }
   .exam-card { background: white; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-right: 8px solid #f39c12; margin-bottom: 15px; }
   .exam-title { font-size: 22px; font-weight: bold; color: #d35400; margin-bottom: 15px; }
-  .exam-score { font-size: 36px; font-weight: bold; color: #27ae60; margin-bottom: 10px; }
+  .exam-score { font-size: 40px; font-weight: bold; color: #27ae60; margin-bottom: 10px; }
   .exam-note { background: #fdf2e9; padding: 15px; border-radius: 8px; color: #555; font-style: italic; text-align: right; border-right: 4px solid #e67e22; }
 </style>
 </head>
@@ -87,14 +130,13 @@ const API_KEY = "$2a$10$0WKosutM/4lfu2pjh36h9eM3sXw0wiSnFpoAS4hp8sGTUeX7PhDoC";
 const API_URL = "https://api.jsonbin.io/v3/b/" + BIN_ID;
 
 const TEACHER_CODE = "3242353#$@389234ٌٍ،4قث";
-
 let currentUser = null;
 let isTeacher = false;
 let activeTab = "news";
 let activeChat = "public";
 let DB_DATA = { users: [], news: {}, chat: [], support: [], exams: [], groups: [], attendance: {} };
 let selectedDate = "1405/07/01"; 
-let viewingExamId = null; // برای اینکه بفهمیم دانش آموز روی کدوم آزمون کلیک کرده
+let viewingExamId = null; // برای دیدن نمره آزمون توسط دانش آموز
 
 async function loadData() {
   document.getElementById("authMsg").innerHTML = '<div class="msg ok">در حال دریافت اطلاعات...</div>';
@@ -177,7 +219,7 @@ function renderTabs() {
 }
 function switchTab(id) { 
   activeTab = id; 
-  if(id !== "grades") viewingExamId = null; // اگه از تب نمرات خارج شد، برگرده به حالت لیست
+  if(id !== "grades") viewingExamId = null; // وقتی از تب نمرات خارج میشیم برگرده به لیست
   renderTabs(); renderContent(); 
 }
 
@@ -267,7 +309,6 @@ function renderGrades() {
     // ===== دیدگاه معلم =====
     let html = `<h3>مدیریت آزمون‌ها</h3>`;
     
-    // فرم ساخت آزمون جدید
     html += `<div style="background: rgba(255,255,255,0.7); padding: 15px; border-radius: 10px; margin-bottom: 20px;">
       <b>➕ ساخت آزمون جدید:</b>
       <div class="row" style="margin-top:10px;">
@@ -276,7 +317,6 @@ function renderGrades() {
       </div>
     </div>`;
 
-    // لیست آزمون‌ها و ثبت نمره/یادداشت برای هر دانش‌آموز
     if (exams.length === 0) {
       html += "<p>هنوز آزمونی ساخته نشده است.</p>";
     } else {
@@ -287,7 +327,6 @@ function renderGrades() {
             <button class="small danger" onclick="deleteExam(${exam.id})">حذف آزمون</button>
           </div>`;
           
-        // برای هر دانش آموز یک ردیف برای ثبت نمره و یادداشت
         DB_DATA.users.forEach(u => {
           const result = exam.results.find(r => r.phone === u.phone) || { score: "", note: "" };
           html += `<div style="border-top:1px solid #eee; padding-top:10px; margin-top:10px;">
@@ -420,6 +459,7 @@ function renderChat() {
   </div>`;
   const box = document.getElementById("chatBox"); if (box) box.scrollTop = box.scrollHeight;
 }
+
 function renderMsg(m) {
   const mine = m.from === currentUser.phone;
   const from = DB_DATA.users.find(u => u.phone === m.from);
@@ -447,14 +487,4 @@ function renderSupport() {
     if (m.type === "q") { const u = DB_DATA.users.find(x => x.phone === m.from); return `<div class="chat-msg question"><div class="name">❓ ${u?u.name:"?"}</div>${m.text}</div>`;
     } else { return `<div class="chat-msg answer"><div class="name">✅ پاسخ پشتیبان</div>${m.text}</div>`; }
   }).join("") || "<p style='color:#888'>هنوز سؤالی پرسیده نشده</p>";
-  contentEl.innerHTML = `<div class="card"><h2>🆘 پشتیبانی</h2><p style="font-size:13px;color:#888;margin-bottom:8px">${isSupporter ? "✅ شما پشتیبان هستید" : "سؤالت را بپرس"}</p><div class="chat-box" id="supportBox">${html}</div><div class="row"><input id="supportInput" placeholder="سؤالت..." style="margin:0"><button onclick="sendSupport()">ارسال سؤال</button></div></div>`;
-}
-async function sendSupport() {
-  const t = supportInput.value.trim(); if (!t) return;
-  DB_DATA.support.push({ type: "q", from: currentUser.phone, text: t, time: Date.now() });
-  await saveData(); renderSupport();
-}
-
-function renderProfile() {
-  const me = DB_DATA.users.find(u => u.phone === currentUser.phone);
-  contentEl.innerHTML = `<div class="card"><h2>👤 پروفایل من</h2><p style="margin-bottom:8px"><b>نام:</b> ${me.name} ${me.family}</p><p style="margin-bottom:12px"><b
+  contentEl.innerHTML = `<div class="card"><h2>🆘 پشتیبانی</h2><p style="font-size:13px;color:#888;margin-bottom:8px">${isSupporter ? "✅ شما پشتیبان هستید" : "سؤالت را بپرس"}</p><div class="chat-box" id="supportBox">${html}</div><div class="row"><input id="supportInput" placeholder="سؤالت..." style="margin:0"><button
