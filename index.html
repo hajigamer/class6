@@ -114,10 +114,7 @@
   .captcha-box { background: rgba(0,0,0,0.3); border: 2px dashed rgba(118,75,162,0.5); border-radius: 10px; padding: 15px; text-align: center; margin-bottom: 12px; font-size: 18px; font-weight: bold; color: #a78bfa; letter-spacing: 3px; user-select: none; }
   .strength-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.1); margin-bottom: 12px; overflow: hidden; }
   .strength-fill { height: 100%; width: 0%; transition: all 0.3s; border-radius: 3px; }
-  
-  @media (max-width: 600px) {
-    .chat-layout { grid-template-columns: 1fr !important; }
-  }
+  @media (max-width: 600px) { .chat-layout { grid-template-columns: 1fr !important; } }
 </style>
 </head>
 <body>
@@ -212,7 +209,7 @@ let viewingExamId = null;
 let banCheckInterval = null;
 let sessionTimer = null;
 let lastMessageTime = 0;
-let autoUpdateInterval = null; // <-- متغیر برای آپدیت خودکار
+let autoUpdateInterval = null;
 
 let regTemp = { name: "", family: "", fatherName: "", phone: "", passwordHash: "" };
 let regOtpCode = "";
@@ -244,12 +241,8 @@ function validatePassword(pw) {
   return { ok: true };
 }
 
-function getLoginAttempts(phone) {
-  try { const data = JSON.parse(localStorage.getItem("cls_login_attempts") || "{}"); return data[phone] || { count: 0, lockedUntil: 0 }; } catch { return { count: 0, lockedUntil: 0 }; }
-}
-function setLoginAttempts(phone, count, lockedUntil) {
-  try { const data = JSON.parse(localStorage.getItem("cls_login_attempts") || "{}"); data[phone] = { count, lockedUntil }; localStorage.setItem("cls_login_attempts", JSON.stringify(data)); } catch {}
-}
+function getLoginAttempts(phone) { try { const data = JSON.parse(localStorage.getItem("cls_login_attempts") || "{}"); return data[phone] || { count: 0, lockedUntil: 0 }; } catch { return { count: 0, lockedUntil: 0 }; } }
+function setLoginAttempts(phone, count, lockedUntil) { try { const data = JSON.parse(localStorage.getItem("cls_login_attempts") || "{}"); data[phone] = { count, lockedUntil }; localStorage.setItem("cls_login_attempts", JSON.stringify(data)); } catch {} }
 function resetLoginAttempts(phone) { try { const data = JSON.parse(localStorage.getItem("cls_login_attempts") || "{}"); delete data[phone]; localStorage.setItem("cls_login_attempts", JSON.stringify(data)); } catch {} }
 
 function generateCaptcha(boxId) {
@@ -575,7 +568,6 @@ async function loadData(silent = false) {
     const res = await fetch(API_URL + "/latest", { headers: { "X-Master-Key": API_KEY } });
     const data = await res.json();
     if (data.record && data.record.users) { 
-      // ادغام اطلاعات سرور با اطلاعات محلی برای جلوگیری از پاک شدن کاربران جدید
       if (silent) {
         data.record.users.forEach(u => {
           if (!DB_DATA.users.find(x => x.phoneHash === u.phoneHash)) DB_DATA.users.push(u);
@@ -644,16 +636,11 @@ async function showApp() {
     }, 10000);
   }
 
-  // سیستم آپدیت خودکار و لحظه‌ای کل سایت (هر ۴ ثانیه)
   autoUpdateInterval = setInterval(async () => {
     await loadData(true);
-    if (activeTab === "chat") {
-        renderChat(); // فقط چت را آپدیت کن تا تایپ کردن خراب نشود
-    } else if (activeTab === "attendance") {
-        renderAttendance();
-    } else if (activeTab === "teacher") {
-        renderTeacherPanel();
-    }
+    if (activeTab === "chat") renderChat();
+    else if (activeTab === "attendance") renderAttendance();
+    else if (activeTab === "teacher") renderTeacherPanel();
   }, 4000);
 }
 
