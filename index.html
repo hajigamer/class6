@@ -130,6 +130,9 @@ async function loadData() {
       if(!DB_DATA.attendance) DB_DATA.attendance = {};
       if(!DB_DATA.news) DB_DATA.news = {};
       if(!DB_DATA.grades) DB_DATA.grades = [];
+      if(!DB_DATA.chat) DB_DATA.chat = [];
+      if(!DB_DATA.support) DB_DATA.support = [];
+      if(!DB_DATA.groups) DB_DATA.groups = [];
     }
     document.getElementById("authMsg").innerHTML = '';
   } catch (e) {
@@ -282,7 +285,6 @@ function renderGrades() {
   let html = "";
   
   if (isTeacher) {
-    // دیدگاه معلم: همه دانش آموزان و همه درس ها
     html = `<h3>کارنامه کل کلاس:</h3>` + DB_DATA.users.map(u => {
       const g = grades.filter(x => x.phone === u.phone);
       let scoresHtml = g.map(x=>`${x.subject}: <b style="color:#27ae60">${x.score}</b>`).join(" | ");
@@ -292,15 +294,12 @@ function renderGrades() {
               </div>`;
     }).join("");
   } else {
-    // دیدگاه دانش آموز: کارت برای همه درس ها
     const my = grades.filter(x => x.phone === currentUser.phone);
     html = `<h3>کارنامه من:</h3><div class="grades-grid">`;
-    
     SUBJECTS.forEach(sub => {
       const gradeObj = my.find(x => x.subject === sub);
       let icon = ICONS[sub] || "📝";
       let scoreHtml = gradeObj ? `<div class="grade-score">${gradeObj.score}</div>` : `<div class="grade-score empty">ثبت نشده</div>`;
-      
       html += `<div class="grade-card">
           <div class="grade-icon">${icon}</div>
           <div class="grade-subject">${sub}</div>
@@ -408,13 +407,11 @@ function renderTeacherPanel() {
   
   const dayNews = (DB_DATA.news || {})[selectedDate] || {};
   
-  // ساخت لیست دانش‌آموزان
   let studentOptions = `<option value="">-- یک دانش‌آموز انتخاب کنید --</option>`;
   DB_DATA.users.forEach(u => {
     studentOptions += `<option value="${u.phone}">${u.name} ${u.family}</option>`;
   });
 
-  // ساخت لیست درس‌ها
   let subjectOptions = "";
   SUBJECTS.forEach(s => {
     subjectOptions += `<option value="${s}">${s}</option>`;
@@ -463,5 +460,16 @@ async function addGrade() {
   if (!phone) return alert("لطفاً یک دانش‌آموز را انتخاب کنید.");
   if (!score) return alert("لطفاً نمره را وارد کنید.");
 
-  // بررسی اینکه آیا قبلا برای این درس نمره ثبت شده یا نه
   const existingIndex = DB_DATA.grades.findIndex(x => x.phone === phone && x.subject === subject);
+  
+  if (existingIndex !== -1) {
+    DB_DATA.grades[existingIndex].score = Number(score);
+  } else {
+    DB_DATA.grades.push({ phone, subject, score: Number(score) });
+  }
+  
+  await saveData(); alert("✅ نمره با موفقیت ثبت/ویرایش شد!"); renderContent();
+}
+
+const authPage = document.getElementById("authPage");
+const app = document.getElementById
