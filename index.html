@@ -6,10 +6,31 @@
 <title>سایت کلاس ششم</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, sans-serif; }
-  body { background: linear-gradient(135deg, #667eea, #764ba2); min-height: 100vh; padding: 20px; color: #333; }
+  
+  /* ====== اینجا پس زمینه عکس دار شد ====== */
+  body { 
+    background-image: url('https://w.wallhaven.cc/full/we/wallhaven-wevdz7.jpg'); 
+    background-size: cover; 
+    background-position: center; 
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    min-height: 100vh; 
+    padding: 20px; 
+    color: #333; 
+  }
   .container { max-width: 900px; margin: 0 auto; }
-  .card { background: white; border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
-  h1 { text-align: center; color: white; margin-bottom: 24px; font-size: 28px; }
+  
+  /* کارت‌ها کمی شفاف شدن تا پس زمینه دیده بشه */
+  .card { 
+    background: rgba(255, 255, 255, 0.95); 
+    backdrop-filter: blur(5px);
+    border-radius: 16px; 
+    padding: 24px; 
+    margin-bottom: 20px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
+  }
+  
+  h1 { text-align: center; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); margin-bottom: 24px; font-size: 32px; }
   h2 { color: #764ba2; margin-bottom: 16px; font-size: 20px; }
   h3 { color: #764ba2; margin: 16px 0 8px; font-size: 16px; }
   input, textarea, button, select { font-family: Tahoma; }
@@ -22,7 +43,7 @@
   button.success { background: #27ae60; }
   .hidden { display: none; }
   .tab-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
-  .tab-bar button { flex: 1; min-width: 90px; background: white; color: #764ba2; }
+  .tab-bar button { flex: 1; min-width: 90px; background: rgba(255,255,255,0.9); color: #764ba2; }
   .tab-bar button.active { background: #764ba2; color: white; }
   .msg { padding: 10px; border-radius: 8px; margin-bottom: 12px; font-size: 14px; }
   .msg.ok { background: #d4edda; color: #155724; }
@@ -31,7 +52,7 @@
   .chat-box { height: 320px; overflow-y: auto; background: #f7f7f7; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
   .chat-msg { padding: 8px 12px; border-radius: 8px; margin-bottom: 8px; max-width: 85%; }
   .chat-msg.mine { background: #764ba2; color: white; margin-right: auto; margin-left: 0; }
-  .chat-msg.other { background: white; margin-left: auto; margin-right: 0; }
+  .chat-msg.other { background: white; margin-left: auto; margin-right: 0; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
   .chat-msg .name { font-weight: bold; font-size: 11px; opacity: 0.8; margin-bottom: 4px; }
   .chat-msg.answer { background: #d4edda; border-right: 4px solid #27ae60; }
   .chat-msg.question { background: #fff3cd; border-right: 4px solid #f39c12; }
@@ -71,7 +92,6 @@
 </div>
 
 <script>
-// ===== تنظیمات دیتابیس (JSONBin) =====
 const BIN_ID = "6b0c01329ae09061bb882349";
 const API_KEY = "$2a$10$0WKosutM/4lfu2pjh36h9eM3sXw0wiSnFpoAS4hp8sGTUeX7PhDoC";
 const API_URL = "https://api.jsonbin.io/v3/b/" + BIN_ID;
@@ -83,15 +103,12 @@ let activeTab = "news";
 let activeChat = "public";
 let DB_DATA = { users: [], news: {}, chat: [], support: [], grades: [], groups: [], attendance: {} };
 
-// ===== توابع ارتباط با دیتابیس =====
 async function loadData() {
-  document.getElementById("authMsg").innerHTML = '<div class="msg ok">در حال دریافت اطلاعات از سرور...</div>';
+  document.getElementById("authMsg").innerHTML = '<div class="msg ok">در حال دریافت اطلاعات...</div>';
   try {
     const res = await fetch(API_URL + "/latest", { headers: { "X-Master-Key": API_KEY } });
     const data = await res.json();
-    if (data.record && data.record.users) {
-      DB_DATA = data.record;
-    }
+    if (data.record && data.record.users) { DB_DATA = data.record; }
     document.getElementById("authMsg").innerHTML = '';
   } catch (e) {
     document.getElementById("authMsg").innerHTML = '<div class="msg err">خطا در ارتباط با سرور! اینترنت را چک کن.</div>';
@@ -108,12 +125,10 @@ async function saveData() {
   } catch (e) { console.log("خطا در ذخیره"); }
 }
 
-// ===== ثبت‌نام و ورود =====
 async function register() {
   const name = regName.value.trim(), family = regFamily.value.trim(), phone = regPhone.value.trim();
   if (!name || !family || !phone) return authMsg.innerHTML = '<div class="msg err">همه فیلدها را پر کن!</div>';
   if (DB_DATA.users.find(u => u.phone === phone)) return authMsg.innerHTML = '<div class="msg err">این شماره قبلاً ثبت‌نام کرده!</div>';
-  
   DB_DATA.users.push({ name, family, phone, id: Date.now(), bio: "" });
   await saveData();
   authMsg.innerHTML = '<div class="msg ok">ثبت‌نام موفق! حالا وارد شو.</div>';
@@ -141,11 +156,10 @@ async function showApp() {
   authPage.classList.add("hidden"); app.classList.remove("hidden");
   currentUserEl.textContent = currentUser.name + " " + currentUser.family;
   teacherBadge.classList.toggle("hidden", !isTeacher);
-  await loadData(); // دریافت اطلاعات جدید
+  await loadData();
   renderTabs(); renderContent();
 }
 
-// ===== تب‌ها =====
 function renderTabs() {
   const tabs = [
     { id: "news", label: "📰 اخبار" },
@@ -163,9 +177,8 @@ function renderTabs() {
 function switchTab(id) { activeTab = id; renderTabs(); renderContent(); }
 
 async function renderContent() {
-  contentEl.innerHTML = "<p style='text-align:center;color:white'>در حال بارگذاری...</p>";
-  await loadData(); // هر بار که تب عوض میشه، اطلاعات رو آپدیت کن
-  
+  contentEl.innerHTML = "<p style='text-align:center;color:white;text-shadow:1px 1px 2px black'>در حال بارگذاری...</p>";
+  await loadData();
   contentEl.innerHTML = "";
   switch(activeTab) {
     case "news": renderNews(); break;
@@ -178,7 +191,6 @@ async function renderContent() {
   }
 }
 
-// ===== اخبار =====
 function renderNews() {
   const news = DB_DATA.news || {};
   contentEl.innerHTML = `<div class="card">
@@ -189,7 +201,6 @@ function renderNews() {
   </div>`;
 }
 
-// ===== حضور و غیاب =====
 function renderAttendance() {
   const att = DB_DATA.attendance || {};
   const users = DB_DATA.users;
@@ -207,7 +218,6 @@ async function setAtt(phone, val) {
   await saveData(); renderContent();
 }
 
-// ===== نمرات =====
 function renderGrades() {
   const grades = DB_DATA.grades || [];
   let rows;
@@ -223,7 +233,6 @@ function renderGrades() {
   contentEl.innerHTML = `<div class="card"><h2>📊 نمرات</h2>${rows}</div>`;
 }
 
-// ===== چت =====
 function renderChat() {
   const users = DB_DATA.users;
   const groups = DB_DATA.groups || [];
@@ -283,7 +292,6 @@ async function sendChat() {
   const msg = { from: currentUser.phone, text: t, time: Date.now() };
   if (activeChat.startsWith("pv:")) msg.to = activeChat.slice(3);
   else if (activeChat.startsWith("group:")) msg.group = activeChat.slice(6);
-  
   DB_DATA.chat.push(msg);
   await saveData(); renderChat();
 }
@@ -293,7 +301,6 @@ async function createGroup() {
   await saveData(); renderChat();
 }
 
-// ===== پشتیبانی =====
 function renderSupport() {
   const msgs = DB_DATA.support || [];
   const owner = localStorage.getItem("cls_teacher_owner");
@@ -319,7 +326,6 @@ async function sendSupport() {
   await saveData(); renderSupport();
 }
 
-// ===== پروفایل =====
 function renderProfile() {
   const me = DB_DATA.users.find(u => u.phone === currentUser.phone);
   contentEl.innerHTML = `<div class="card"><h2>👤 پروفایل من</h2>
@@ -333,7 +339,6 @@ async function saveBio() {
   me.bio = bioInput.value; await saveData(); alert("✅ ذخیره شد!");
 }
 
-// ===== پنل معلم =====
 function renderTeacherPanel() {
   if (!isTeacher) {
     contentEl.innerHTML = `<div class="card"><h2>🔐 ورود معلم</h2>
@@ -377,7 +382,6 @@ async function addGrade() {
   await saveData(); alert("✅ نمره ثبت شد!"); renderContent();
 }
 
-// ===== شروع =====
 const authPage = document.getElementById("authPage");
 const app = document.getElementById("app");
 const authMsg = document.getElementById("authMsg");
