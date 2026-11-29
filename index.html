@@ -7,7 +7,7 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, sans-serif; }
   
-  /* ====== پس زمینه میز گیمینگ مشکی با خطوط نئونی ====== */
+  /* پس زمینه میز گیمینگ مشکی با خطوط نئونی */
   body { 
     background-color: #0d0d12;
     background-image: 
@@ -17,22 +17,16 @@
       linear-gradient(-45deg, #0d0d12 0%, #1a1a24 100%);
     background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
     background-attachment: fixed;
-    min-height: 100vh; 
-    padding: 20px; 
-    color: #333; 
+    min-height: 100vh; padding: 20px; color: #333; 
   }
+  @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
 
   .container { max-width: 900px; margin: 0 auto; }
   
-  /* افکت شیشه ای تیره برای کارت ها */
   .card { 
-    background: rgba(25, 25, 35, 0.75); 
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    border: 1px solid rgba(118, 75, 162, 0.3);
-    border-radius: 20px; 
-    padding: 24px; 
-    margin-bottom: 20px; 
+    background: rgba(25, 25, 35, 0.75); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(118, 75, 162, 0.3); border-radius: 20px; 
+    padding: 24px; margin-bottom: 20px; 
     box-shadow: 0 15px 35px rgba(0,0,0,0.6), inset 0 0 20px rgba(118, 75, 162, 0.1); 
     color: #e0e0e0;
   }
@@ -41,14 +35,12 @@
   h2 { color: #a78bfa; margin-bottom: 16px; font-size: 20px; text-shadow: 0 0 5px rgba(167, 139, 250, 0.5); }
   h3 { color: #a78bfa; margin: 16px 0 8px; font-size: 16px; }
   
-  /* استایل اینپوت ها در حالت تاریک */
   input, textarea, button, select { font-family: Tahoma; }
   input, textarea, select { width: 100%; padding: 12px; border: 2px solid rgba(118, 75, 162, 0.4); border-radius: 10px; margin-bottom: 12px; font-size: 14px; background: rgba(0,0,0,0.5); color: #fff; }
   input:focus, textarea:focus, select:focus { outline: none; border-color: #a78bfa; box-shadow: 0 0 10px rgba(167, 139, 250, 0.5); }
   input::placeholder, textarea::placeholder { color: #888; }
   select option { background: #1a1a24; color: #fff; }
   
-  /* دکمه ها */
   button { background: linear-gradient(135deg, #764ba2, #667eea); color: white; border: none; padding: 12px 24px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: bold; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 15px rgba(118,75,162,0.4); }
   button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(118,75,162,0.8); }
   button.small { padding: 6px 12px; font-size: 12px; }
@@ -57,39 +49,30 @@
   button.ghost { background: rgba(255,255,255,0.1); color: #ccc; border: 1px solid rgba(255,255,255,0.2); box-shadow: none; }
   button.ghost:hover { background: rgba(255,255,255,0.2); }
 
-  /* منوها (نئونی) */
   .hidden { display: none; }
-  .tab-bar { 
-    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 25px; 
-    background: rgba(0, 0, 0, 0.6); padding: 10px; border-radius: 15px; 
-    backdrop-filter: blur(10px); border: 1px solid rgba(118, 75, 162, 0.3);
-  }
-  .tab-bar button { 
-    flex: 1; min-width: 100px; background: transparent; color: #a78bfa; 
-    box-shadow: none; border: 1px solid rgba(118, 75, 162, 0.2); border-radius: 10px; padding: 10px; font-size: 14px; 
-  }
+  .tab-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 25px; background: rgba(0, 0, 0, 0.6); padding: 10px; border-radius: 15px; backdrop-filter: blur(10px); border: 1px solid rgba(118, 75, 162, 0.3); }
+  .tab-bar button { flex: 1; min-width: 100px; background: transparent; color: #a78bfa; box-shadow: none; border: 1px solid rgba(118, 75, 162, 0.2); border-radius: 10px; padding: 10px; font-size: 14px; }
   .tab-bar button:hover { background: rgba(118, 75, 162, 0.2); transform: scale(1.05); }
-  .tab-bar button.active { 
-    background: #764ba2; color: white; font-weight: bold; 
-    box-shadow: 0 0 15px rgba(118, 75, 162, 0.8); transform: scale(1.05);
-  }
+  .tab-bar button.active { background: #764ba2; color: white; font-weight: bold; box-shadow: 0 0 15px rgba(118, 75, 162, 0.8); transform: scale(1.05); }
 
   .msg { padding: 10px; border-radius: 8px; margin-bottom: 12px; font-size: 14px; }
   .msg.ok { background: rgba(39, 174, 96, 0.2); color: #2ecc71; border: 1px solid #2ecc71; }
   .msg.err { background: rgba(231, 76, 60, 0.2); color: #e74c3c; border: 1px solid #e74c3c; }
-  
   .list-item { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; color: #ccc; }
   .list-item:last-child { border-bottom: none; }
   
-  .chat-box { height: 320px; overflow-y: auto; background: rgba(0,0,0,0.4); border-radius: 10px; padding: 12px; margin-bottom: 12px; border: 1px solid rgba(118, 75, 162, 0.2); }
-  .chat-msg { padding: 8px 12px; border-radius: 10px; margin-bottom: 8px; max-width: 85%; }
+  .chat-box { height: 350px; overflow-y: auto; background: rgba(0,0,0,0.4); border-radius: 10px; padding: 15px; margin-bottom: 12px; border: 1px solid rgba(118, 75, 162, 0.2); display: flex; flex-direction: column; }
+  .chat-msg { padding: 10px 15px; border-radius: 10px; margin-bottom: 10px; max-width: 85%; position: relative; }
   .chat-msg.mine { background: linear-gradient(135deg, #764ba2, #667eea); color: white; margin-right: auto; margin-left: 0; }
   .chat-msg.other { background: rgba(255,255,255,0.1); color: #ddd; margin-left: auto; margin-right: 0; border: 1px solid rgba(255,255,255,0.1); }
-  .chat-msg .name { font-weight: bold; font-size: 11px; opacity: 0.8; margin-bottom: 4px; color: #a78bfa; }
-  .chat-msg .time { font-size: 10px; opacity: 0.7; margin-top: 4px; text-align: left; }
+  .chat-msg .name { font-weight: bold; font-size: 11px; opacity: 0.8; margin-bottom: 5px; color: #a78bfa; }
+  .chat-msg .time { font-size: 10px; opacity: 0.7; margin-top: 5px; text-align: left; }
   .chat-msg.answer { background: rgba(39, 174, 96, 0.15); border-right: 4px solid #2ecc71; color: #ddd; }
   .chat-msg.question { background: rgba(243, 156, 18, 0.15); border-right: 4px solid #f39c12; color: #ddd; }
   
+  .del-btn { position: absolute; top: 5px; left: 5px; background: #e74c3c; color: white; border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+  .del-btn:hover { background: #c0392b; transform: scale(1.1); }
+
   .badge { background: #764ba2; color: white; padding: 3px 10px; border-radius: 20px; font-size: 12px; box-shadow: 0 0 10px rgba(118,75,162,0.6); }
   .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .row > input { margin-bottom: 0; flex: 1; min-width: 120px; }
@@ -98,20 +81,11 @@
   .group-item.active { background: #764ba2; color: white; }
   .section-title { font-weight: bold; margin: 16px 0 8px; color: #a78bfa; }
   
-  /* کارت های آزمون و نمره */
   .exam-btn { display: block; width: 100%; text-align: right; margin-bottom: 10px; background: linear-gradient(135deg, #f39c12, #e67e22); font-size: 16px; padding: 15px; border: 1px solid #f39c12; box-shadow: 0 0 15px rgba(243, 156, 18, 0.4); }
   .exam-card { background: rgba(0,0,0,0.5); border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.5); border-right: 8px solid #f39c12; margin-bottom: 15px; border-top: 1px solid rgba(255,255,255,0.1); }
   .exam-title { font-size: 22px; font-weight: bold; color: #f39c12; margin-bottom: 15px; text-shadow: 0 0 10px rgba(243, 156, 18, 0.5); }
   .exam-score { font-size: 40px; font-weight: bold; color: #2ecc71; margin-bottom: 10px; text-shadow: 0 0 15px rgba(46, 204, 113, 0.5); }
   .exam-note { background: rgba(243, 156, 18, 0.1); padding: 15px; border-radius: 8px; color: #ccc; font-style: italic; text-align: right; border-right: 4px solid #e67e22; }
-  
-  .grades-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; margin-top: 15px; }
-  .grade-card { background: rgba(0,0,0,0.5); border-radius: 12px; padding: 15px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3); border-top: 3px solid #764ba2; transition: 0.3s; color: #fff; }
-  .grade-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(118, 75, 162, 0.4); }
-  .grade-icon { font-size: 30px; margin-bottom: 10px; }
-  .grade-subject { font-weight: bold; color: #a78bfa; margin-bottom: 5px; font-size: 16px; }
-  .grade-score { font-size: 24px; font-weight: bold; color: #2ecc71; }
-  .grade-score.empty { color: #666; font-size: 16px; margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -135,9 +109,7 @@
       <span>👋 خوش آمدی، <b id="currentUser"></b> <span id="teacherBadge" class="badge hidden">معلم</span></span>
       <button onclick="logout()" class="danger small">خروج</button>
     </div>
-    
     <div class="tab-bar" id="tabs"></div>
-    
     <div id="content"></div>
   </div>
 </div>
@@ -326,7 +298,6 @@ async function setAtt(phone, val) {
 
 function renderGrades() {
   const exams = DB_DATA.exams || [];
-  
   if (isTeacher) {
     let html = `<h3>مدیریت آزمون‌ها</h3>`;
     html += `<div style="background: rgba(0,0,0,0.4); padding: 15px; border-radius: 10px; margin-bottom: 20px;">
@@ -398,15 +369,13 @@ async function createExam() {
   const title = document.getElementById("newExamTitle").value.trim();
   if (!title) return alert("اسم آزمون را بنویسید.");
   DB_DATA.exams.push({ id: Date.now(), title: title, results: [] });
-  await saveData();
-  renderGrades();
+  await saveData(); renderGrades();
 }
 
 async function deleteExam(id) {
   if (!confirm("مطمئنی می‌خوای این آزمون حذف بشه؟")) return;
   DB_DATA.exams = DB_DATA.exams.filter(e => e.id !== id);
-  await saveData();
-  renderGrades();
+  await saveData(); renderGrades();
 }
 
 async function saveExamResult(examId, phone) {
@@ -488,40 +457,68 @@ async function createGroup() {
   await saveData(); renderChat();
 }
 
+// ===== بخش پشتیبانی (خصوصی و با قابلیت حذف) =====
 function renderSupport() {
   const msgs = DB_DATA.support || [];
   const owner = localStorage.getItem("cls_teacher_owner"); 
   const isSupporter = owner && owner === currentUser.phone;
   
   let html = "";
-  if (msgs.length === 0) {
-    html = `<div style="text-align:center; padding:20px; color:#888;">
-      <h3>👋 سلام!</h3>
-      <p>چه کمکی می‌تونم بکنم؟ در سریع‌ترین زمان پاسخ می‌دم.</p>
-    </div>`;
-  } else {
-    html = msgs.map(m => {
-      if (m.type === "q") { 
-        const u = DB_DATA.users.find(x => x.phone === m.from); 
-        let ansHtml = "";
-        if (isSupporter) {
-          ansHtml = `<div class="row" style="margin-top:8px;">
-            <input id="ans_${m.id}" placeholder="پاسخ شما..." style="margin:0; padding:6px; font-size:12px;">
-            <button class="small success" onclick="answerSupport(${m.id})">ارسال پاسخ</button>
+  
+  if (isSupporter) {
+    // معلم همه پیام ها را می بیند
+    if (msgs.length === 0) {
+      html = `<div style="text-align:center; padding:20px; color:#888;"><h3>👋 سلام!</h3><p>هنوز کسی پیامی نفرستاده است.</p></div>`;
+    } else {
+      html = msgs.map(m => {
+        if (m.type === "q") { 
+          const u = DB_DATA.users.find(x => x.phone === m.from); 
+          return `<div class="chat-msg question">
+            <button class="del-btn" onclick="deleteSupportMsg(${m.id})">×</button>
+            <div class="name">❓ سوال از: ${u?u.name:"?"}</div>
+            ${m.text}
+            <div class="row" style="margin-top:8px;">
+              <input id="ans_${m.id}" placeholder="پاسخ شما..." style="margin:0; padding:6px; font-size:12px;">
+              <button class="small success" onclick="answerSupport(${m.id})">ارسال پاسخ</button>
+            </div>
           </div>`;
+        } else { 
+          return `<div class="chat-msg answer" style="margin-right:20px;">
+            <button class="del-btn" onclick="deleteSupportMsg(${m.id})">×</button>
+            <div class="name">✅ پاسخ پشتیبان:</div>
+            ${m.text}
+          </div>`; 
         }
-        return `<div class="chat-msg question">
-          <div class="name">❓ سوال از: ${u?u.name:"?"}</div>
-          ${m.text}
-          ${ansHtml}
-        </div>`;
-      } else { 
-        return `<div class="chat-msg answer" style="margin-right:20px;">
-          <div class="name">✅ پاسخ پشتیبان:</div>
-          ${m.text}
-        </div>`; 
-      }
-    }).join("");
+      }).join("");
+    }
+  } else {
+    // دانش آموز فقط پیام های خودش را می بیند
+    const myMsgs = msgs.filter(m => m.from === currentUser.phone || msgs.some(q => q.id === m.replyTo && q.from === currentUser.phone));
+    const myQuestions = msgs.filter(m => m.type === "q" && m.from === currentUser.phone);
+    
+    if (myQuestions.length === 0) {
+      html = `<div style="text-align:center; padding:20px; color:#888;">
+        <h3>👋 سلام!</h3>
+        <p>چه کمکی می‌تونم بکنم؟ در سریع‌ترین زمان پاسخ می‌دم.</p>
+      </div>`;
+    } else {
+      html = msgs.filter(m => 
+        (m.type === "q" && m.from === currentUser.phone) || 
+        (m.type === "a" && msgs.find(q => q.id === m.replyTo && q.from === currentUser.phone))
+      ).map(m => {
+        if (m.type === "q") { 
+          return `<div class="chat-msg question">
+            <div class="name">❓ سوال شما:</div>
+            ${m.text}
+          </div>`;
+        } else { 
+          return `<div class="chat-msg answer" style="margin-right:20px;">
+            <div class="name">✅ پاسخ پشتیبان:</div>
+            ${m.text}
+          </div>`; 
+        }
+      }).join("");
+    }
   }
 
   let inputHtml = "";
@@ -536,7 +533,7 @@ function renderSupport() {
 
   contentEl.innerHTML = `<div class="card">
     <h2>🆘 پشتیبانی</h2>
-    <div class="chat-box" id="supportBox" style="display:flex; flex-direction:column;">${html}</div>
+    <div class="chat-box" id="supportBox">${html}</div>
     ${inputHtml}
   </div>`;
   
@@ -555,6 +552,13 @@ async function answerSupport(qid) {
   DB_DATA.support.push({ id: Date.now(), type: "a", replyTo: qid, from: currentUser.phone, text: t, time: Date.now() });
   await saveData(); renderSupport();
 }
+
+async function deleteSupportMsg(id) {
+  if (!confirm("مطمئنی می‌خوای این پیام حذف بشه؟")) return;
+  DB_DATA.support = DB_DATA.support.filter(m => m.id !== id);
+  await saveData(); renderSupport();
+}
+// ==========================================
 
 function renderProfile() {
   const me = DB_DATA.users.find(u => u.phone === currentUser.phone);
