@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -115,6 +114,11 @@
   .captcha-box { background: rgba(0,0,0,0.3); border: 2px dashed rgba(118,75,162,0.5); border-radius: 10px; padding: 15px; text-align: center; margin-bottom: 12px; font-size: 18px; font-weight: bold; color: #a78bfa; letter-spacing: 3px; user-select: none; }
   .strength-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.1); margin-bottom: 12px; overflow: hidden; }
   .strength-fill { height: 100%; width: 0%; transition: all 0.3s; border-radius: 3px; }
+  
+  /* اصلاح چت در موبایل */
+  @media (max-width: 600px) {
+    .chat-layout { grid-template-columns: 1fr !important; }
+  }
 </style>
 </head>
 <body>
@@ -870,7 +874,10 @@ async function deleteExam(id) { if (!confirm("مطمئنی می‌خوای ای�
 async function saveExamResult(examId, phoneHash) { const exam = DB_DATA.exams.find(e => e.id === examId); if (!exam) return; const scoreVal = document.getElementById(`score_${examId}_${phoneHash}`).value.trim(); const noteVal = sanitize(document.getElementById(`note_${examId}_${phoneHash}`).value.trim()); let resultIndex = exam.results.findIndex(r => r.phoneHash === phoneHash); const oldResult = resultIndex !== -1 ? { ...exam.results[resultIndex] } : null; if (resultIndex !== -1) { exam.results[resultIndex].score = scoreVal; exam.results[resultIndex].note = noteVal; } else { exam.results.push({ phoneHash: phoneHash, score: scoreVal, note: noteVal }); } const ok = await saveData(); if (!ok) { if (oldResult) exam.results[resultIndex] = oldResult; else exam.results = exam.results.filter(r => r.phoneHash !== phoneHash); return; } alert("✅ نمره و یادداشت ذخیره شد."); }
 
 function renderChat() { 
-  const users = DB_DATA.users; const groups = DB_DATA.groups || []; const others = users.filter(u => u.phoneHash !== currentUser.phoneHash);
+  const users = DB_DATA.users; 
+  const groups = DB_DATA.groups || []; 
+  const others = users.filter(u => u.phoneHash !== currentUser.phoneHash);
+  
   let convList = `<div class="group-item ${activeChat==='public'?'active':''}" onclick="openChat('public')"><span>🌐 چت عمومی</span></div>`;
   convList += `<div class="section-title">👥 گروه‌ها</div>`;
   convList += groups.map(g => `<div class="group-item ${activeChat==='group:'+g.id?'active':''}" onclick="openChat('group:${g.id}')"><span>👥 ${g.name}</span></div>`).join("") || "<p style='font-size:13px;'>گروهی نیست</p>";
@@ -880,9 +887,19 @@ function renderChat() {
   
   let msgsHtml = ""; let title = ""; const allMsgs = DB_DATA.chat || [];
   
-  if (activeChat === "public") { title = "🌐 چت عمومی"; msgsHtml = allMsgs.filter(m => !m.to && !m.group).map(m => renderMsg(m)).join(""); } 
-  else if (activeChat.startsWith("pv:")) { const other = activeChat.slice(3); const otherUser = users.find(x => x.phoneHash === other); title = "💬 چت خصوصی با " + (otherUser ? otherUser.name : "?"); msgsHtml = allMsgs.filter(m => (m.from === currentUser.phoneHash && m.to === other) || (m.from === other && m.to === currentUser.phoneHash)).map(m => renderMsg(m)).join(""); } 
-  else if (activeChat.startsWith("group:")) { const gid = activeChat.slice(6); const g = groups.find(x => x.id == gid); if (g) { title = "👥 " + g.name; msgsHtml = allMsgs.filter(m => m.group == g.id).map(m => renderMsg(m)).join(""); } }
+  if (activeChat === "public") { 
+    title = "🌐 چت عمومی"; 
+    msgsHtml = allMsgs.filter(m => !m.to && !m.group).map(m => renderMsg(m)).join(""); 
+  } else if (activeChat.startsWith("pv:")) { 
+    const other = activeChat.slice(3); 
+    const otherUser = users.find(x => x.phoneHash === other); 
+    title = "💬 چت خصوصی با " + (otherUser ? otherUser.name + " " + otherUser.family : "ناشناس"); 
+    msgsHtml = allMsgs.filter(m => (m.from === currentUser.phoneHash && m.to === other) || (m.from === other && m.to === currentUser.phoneHash)).map(m => renderMsg(m)).join(""); 
+  } else if (activeChat.startsWith("group:")) { 
+    const gid = activeChat.slice(6); 
+    const g = groups.find(x => x.id == gid); 
+    if (g) { title = "👥 " + g.name; msgsHtml = allMsgs.filter(m => m.group == g.id).map(m => renderMsg(m)).join(""); } 
+  }
   if (!msgsHtml) msgsHtml = "<p style='text-align:center'>هنوز پیامی نیست</p>";
 
   let inputHtml = "";
@@ -892,7 +909,17 @@ function renderChat() {
     inputHtml = `<div class="row"><input id="chatInput" placeholder="پیامت..." style="margin:0" onkeypress="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">ارسال</button></div>`;
   }
 
-  contentEl.innerHTML = `<div class="card"><h2>💬 چت</h2><div style="display:grid;grid-template-columns:1fr 2fr;gap:12px" class="chat-layout"><div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:8px;max-height:420px;overflow-y:auto">${convList}</div><div><h3>${title}</h3><div class="chat-box" id="chatBox">${msgsHtml}</div>${inputHtml}</div></div></div>`;
+  contentEl.innerHTML = `<div class="card"><h2>💬 چت</h2>
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:12px;min-width:0;" class="chat-layout">
+      <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:8px;max-height:420px;overflow-y:auto;min-width:0;">${convList}</div>
+      <div style="min-width:0; overflow:hidden;">
+        <h3>${title}</h3>
+        <div class="chat-box" id="chatBox">${msgsHtml}</div>
+        ${inputHtml}
+      </div>
+    </div>
+  </div>`;
+  
   const box = document.getElementById("chatBox"); if (box) box.scrollTop = box.scrollHeight;
 }
 
@@ -1012,4 +1039,3 @@ init();
 </script>
 </body>
 </html>
-```
