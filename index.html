@@ -6,37 +6,10 @@
 <title>کلاس خانم افضلی</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, sans-serif; }
-  
-  /* پس زمینه گرادیانت رنگی و شاد */
-  body { 
-    background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
-    background-attachment: fixed;
-    min-height: 100vh; 
-    padding: 20px; 
-    color: #333; 
-  }
-  
+  body { background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); background-attachment: fixed; min-height: 100vh; padding: 20px; color: #333; }
   .container { max-width: 900px; margin: 0 auto; }
-  
-  .card { 
-    background: rgba(255, 255, 255, 0.95); 
-    backdrop-filter: blur(10px);
-    border-radius: 16px; 
-    padding: 24px; 
-    margin-bottom: 20px; 
-    box-shadow: 0 10px 30px rgba(0,0,0,0.15); 
-  }
-  
-  /* استایل تیتر اصلی */
-  h1 { 
-    text-align: center; 
-    color: #4a148c; 
-    text-shadow: 2px 2px 4px rgba(255,255,255,0.8); 
-    margin-bottom: 24px; 
-    font-size: 36px; 
-    font-weight: bold;
-  }
-  
+  .card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+  h1 { text-align: center; color: #4a148c; text-shadow: 2px 2px 4px rgba(255,255,255,0.8); margin-bottom: 24px; font-size: 36px; font-weight: bold; }
   h2 { color: #764ba2; margin-bottom: 16px; font-size: 20px; }
   h3 { color: #764ba2; margin: 16px 0 8px; font-size: 16px; }
   input, textarea, button, select { font-family: Tahoma; }
@@ -108,13 +81,17 @@ let isTeacher = false;
 let activeTab = "news";
 let activeChat = "public";
 let DB_DATA = { users: [], news: {}, chat: [], support: [], grades: [], groups: [], attendance: {} };
+let selectedDate = new Date().toLocaleDateString('fa-IR'); // تاریخ امروز به شمسی
 
 async function loadData() {
   document.getElementById("authMsg").innerHTML = '<div class="msg ok">در حال دریافت اطلاعات...</div>';
   try {
     const res = await fetch(API_URL + "/latest", { headers: { "X-Master-Key": API_KEY } });
     const data = await res.json();
-    if (data.record && data.record.users) { DB_DATA = data.record; }
+    if (data.record && data.record.users) { 
+      DB_DATA = data.record; 
+      if(!DB_DATA.attendance) DB_DATA.attendance = {};
+    }
     document.getElementById("authMsg").innerHTML = '';
   } catch (e) {
     document.getElementById("authMsg").innerHTML = '<div class="msg err">خطا در ارتباط با سرور! اینترنت را چک کن.</div>';
@@ -207,21 +184,49 @@ function renderNews() {
   </div>`;
 }
 
+// ===== حضور و غیاب با قابلیت تاریخ =====
 function renderAttendance() {
+  // ساخت لیست تاریخ‌های موجود
   const att = DB_DATA.attendance || {};
+  const dates = Object.keys(att).sort().reverse(); // مرتب سازی نزولی
+  
+  let dateSelector = `
+    <div class="row" style="margin-bottom: 16px; background: #f0f0f0; padding: 10px; border-radius: 8px;">
+      <label style="font-weight:bold; color:#764ba2;">📅 انتخاب تاریخ:</label>
+      <input type="text" id="attDate" value="${selectedDate}" placeholder="مثلاً 1402/08/01" style="margin:0; flex:2; text-align:center;">
+      ${isTeacher ? `<button class="small" onclick="changeDate()">برو به این تاریخ</button>` : ''}
+    </div>`;
+    
+  if (dates.length > 0) {
+    dateSelector += `<div style="margin-bottom:16px; font-size:13px;">تاریخ‌های ثبت شده: ` + dates.map(d => `<span class="badge" style="cursor:pointer; margin:2px;" onclick="setDate('${d}')">${d}</span>`).join("") + `</div>`;
+  }
+
   const users = DB_DATA.users;
+  const dayAtt = att[selectedDate] || {};
+  
   const rows = users.map(u => {
-    const s = att[u.phone];
+    const s = dayAtt[u.phone];
     const label = s === true ? "✅ حاضر" : s === false ? "❌ غایب" : "⏳ نامشخص";
     const btns = isTeacher ? `<button class="small success" onclick="setAtt('${u.phone}',true)">حاضر</button> <button class="small danger" onclick="setAtt('${u.phone}',false)">غایب</button>` : "";
     return `<div class="list-item"><span>${u.name} ${u.family}</span><span class="row"><span>${label}</span>${btns}</span></div>`;
   }).join("");
-  contentEl.innerHTML = `<div class="card"><h2>📋 حضور و غیاب</h2>${rows || "<p>کسی نیست</p>"}</div>`;
+
+  contentEl.innerHTML = `<div class="card"><h2>📋 حضور و غیاب</h2>${dateSelector}<hr style="border:0; border-top:1px dashed #ccc; margin-bottom:16px;">${rows || "<p>کسی نیست</p>"}</div>`;
 }
+
+function changeDate() {
+  const newDate = document.getElementById("attDate").value.trim();
+  if(newDate) { selectedDate = newDate; renderAttendance(); }
+}
+function setDate(d) { selectedDate = d; renderAttendance(); }
+
 async function setAtt(phone, val) {
   if (!isTeacher) return alert("فقط معلم!");
-  DB_DATA.attendance[phone] = val; 
-  await saveData(); renderContent();
+  if (!DB_DATA.attendance) DB_DATA.attendance = {};
+  if (!DB_DATA.attendance[selectedDate]) DB_DATA.attendance[selectedDate] = {};
+  
+  DB_DATA.attendance[selectedDate][phone] = val; 
+  await saveData(); renderAttendance();
 }
 
 function renderGrades() {
