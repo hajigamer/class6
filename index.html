@@ -574,16 +574,7 @@ async function loadData(silent = false) {
         });
         if (data.record.chat.length >= DB_DATA.chat.length) DB_DATA.chat = data.record.chat;
       } else {
-        if (data.record && data.record.users) {
-  DB_DATA.users = data.record.users;
-  DB_DATA.news = data.record.news || {};
-  DB_DATA.chat = data.record.chat || [];
-  DB_DATA.support = data.record.support || [];
-  DB_DATA.exams = data.record.exams || [];
-  DB_DATA.groups = data.record.groups || [];
-  DB_DATA.attendance = data.record.attendance || {};
-  DB_DATA.creatorBio = data.record.creatorBio || "";
-} 
+        DB_DATA = data.record; 
       }
       if(!DB_DATA.attendance) DB_DATA.attendance = {};
       if(!DB_DATA.news) DB_DATA.news = {};
@@ -1024,6 +1015,7 @@ const contentEl = document.getElementById("content");
 
 async function init() {
   const savedTheme = localStorage.getItem("cls_theme") || "gaming";
+  if (localStorage.getItem("cls_teacher_owner")) { isTeacher = true; }
   document.body.className = "theme-" + savedTheme;
   await loadData();
   const savedHash = localStorage.getItem("cls_current");
