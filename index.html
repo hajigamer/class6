@@ -6,10 +6,9 @@
 <title>کلاس خانم افضلی</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, sans-serif; }
-  
   body { 
     background-color: #0d0d12;
-    background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px), radial-gradient(circle at 50% 0%, rgba(118, 75, 162, 0.4) 0%, transparent 60%), linear-gradient(-45deg, #0d0d12 0%, #1a1a24 100%);
+    background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px), radial-gradient(circle at 50% 0%, rgba(118,75,162,0.4) 0%, transparent 60%), linear-gradient(-45deg, #0d0d12 0%, #1a1a24 100%);
     background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
     background-attachment: fixed;
     min-height: 100vh; padding: 20px; color: #333; transition: all 0.5s ease;
@@ -18,11 +17,9 @@
   body.theme-sunset { background: linear-gradient(-45deg, #ff7e5f, #feb47b, #ff6a88, #ff99cc); background-size: 400% 400%; animation: gradientBG 15s ease infinite; }
   body.theme-light { background: #f0f2f5; background-image: none; }
   @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-
   .container { max-width: 900px; margin: 0 auto; }
-  .card { background: rgba(25, 25, 35, 0.75); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(118, 75, 162, 0.3); border-radius: 20px; padding: 24px; margin-bottom: 20px; color: #e0e0e0; box-shadow: 0 15px 35px rgba(0,0,0,0.6), inset 0 0 20px rgba(118, 75, 162, 0.1); transition: all 0.5s ease; }
-  
-  body.theme-light .card { background: #ffffff; border: 1px solid #ddd; box-shadow: 0 10px 30px rgba(0,0,0,0.1); color: #333; }
+  .card { background: rgba(25,25,35,0.75); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(118,75,162,0.3); border-radius: 20px; padding: 24px; margin-bottom: 20px; color: #e0e0e0; box-shadow: 0 15px 35px rgba(0,0,0,0.6), inset 0 0 20px rgba(118,75,162,0.1); transition: all 0.5s ease; }
+  body.theme-light .card { background: #fff; border: 1px solid #ddd; box-shadow: 0 10px 30px rgba(0,0,0,0.1); color: #333; }
   body.theme-light h1 { color: #4a148c; text-shadow: none; }
   body.theme-light h2, body.theme-light h3 { color: #4a148c; text-shadow: none; }
   body.theme-light .list-item { color: #333; border-bottom: 1px solid #eee; }
@@ -36,17 +33,14 @@
   body.theme-light .tab-bar { background: rgba(255,255,255,0.8); border: 1px solid #ddd; }
   body.theme-light .tab-bar button { color: #4a148c; border: 1px solid #ddd; }
   body.theme-light .tab-bar button.active { background: #4a148c; color: white; }
-
-  h1 { text-align: center; color: #fff; text-shadow: 0 0 10px rgba(118, 75, 162, 0.8), 0 0 20px rgba(118, 75, 162, 0.4); margin-bottom: 24px; font-size: 36px; font-weight: bold; transition: all 0.5s ease; }
-  h2 { color: #a78bfa; margin-bottom: 16px; font-size: 20px; text-shadow: 0 0 5px rgba(167, 139, 250, 0.5); transition: all 0.5s ease; }
+  h1 { text-align: center; color: #fff; text-shadow: 0 0 10px rgba(118,75,162,0.8), 0 0 20px rgba(118,75,162,0.4); margin-bottom: 24px; font-size: 36px; font-weight: bold; transition: all 0.5s ease; }
+  h2 { color: #a78bfa; margin-bottom: 16px; font-size: 20px; text-shadow: 0 0 5px rgba(167,139,250,0.5); transition: all 0.5s ease; }
   h3 { color: #a78bfa; margin: 16px 0 8px; font-size: 16px; transition: all 0.5s ease; }
-  
   input, textarea, button, select { font-family: Tahoma; }
-  input, textarea, select { width: 100%; padding: 12px; border: 2px solid rgba(118, 75, 162, 0.4); border-radius: 10px; margin-bottom: 12px; font-size: 14px; background: rgba(0,0,0,0.5); color: #fff; transition: all 0.5s ease; }
-  input:focus, textarea:focus, select:focus { outline: none; border-color: #a78bfa; box-shadow: 0 0 10px rgba(167, 139, 250, 0.5); }
+  input, textarea, select { width: 100%; padding: 12px; border: 2px solid rgba(118,75,162,0.4); border-radius: 10px; margin-bottom: 12px; font-size: 14px; background: rgba(0,0,0,0.5); color: #fff; transition: all 0.5s ease; }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: #a78bfa; box-shadow: 0 0 10px rgba(167,139,250,0.5); }
   input::placeholder, textarea::placeholder { color: #888; }
   select option { background: #1a1a24; color: #fff; }
-  
   button { background: linear-gradient(135deg, #764ba2, #667eea); color: white; border: none; padding: 12px 24px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: bold; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 15px rgba(118,75,162,0.4); }
   button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(118,75,162,0.8); }
   button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
@@ -57,20 +51,17 @@
   button.ghost { background: rgba(255,255,255,0.1); color: #ccc; border: 1px solid rgba(255,255,255,0.2); box-shadow: none; transition: all 0.5s ease; }
   button.ghost:hover { background: rgba(255,255,255,0.2); }
   body.theme-light button.ghost { background: #eee; color: #333; border: 1px solid #ccc; }
-
   .hidden { display: none; }
-  .tab-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 25px; background: rgba(0, 0, 0, 0.6); padding: 10px; border-radius: 15px; backdrop-filter: blur(10px); border: 1px solid rgba(118, 75, 162, 0.3); transition: all 0.5s ease; }
-  .tab-bar button { flex: 1; min-width: 100px; background: transparent; color: #a78bfa; box-shadow: none; border: 1px solid rgba(118, 75, 162, 0.2); border-radius: 10px; padding: 10px; font-size: 14px; }
-  .tab-bar button:hover { background: rgba(118, 75, 162, 0.2); transform: scale(1.05); }
-  .tab-bar button.active { background: #764ba2; color: white; font-weight: bold; box-shadow: 0 0 15px rgba(118, 75, 162, 0.8); transform: scale(1.05); }
-
+  .tab-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 25px; background: rgba(0,0,0,0.6); padding: 10px; border-radius: 15px; backdrop-filter: blur(10px); border: 1px solid rgba(118,75,162,0.3); transition: all 0.5s ease; }
+  .tab-bar button { flex: 1; min-width: 100px; background: transparent; color: #a78bfa; box-shadow: none; border: 1px solid rgba(118,75,162,0.2); border-radius: 10px; padding: 10px; font-size: 14px; }
+  .tab-bar button:hover { background: rgba(118,75,162,0.2); transform: scale(1.05); }
+  .tab-bar button.active { background: #764ba2; color: white; font-weight: bold; box-shadow: 0 0 15px rgba(118,75,162,0.8); transform: scale(1.05); }
   .msg { padding: 10px; border-radius: 8px; margin-bottom: 12px; font-size: 14px; }
-  .msg.ok { background: rgba(39, 174, 96, 0.2); color: #2ecc71; border: 1px solid #2ecc71; }
-  .msg.err { background: rgba(231, 76, 60, 0.2); color: #e74c3c; border: 1px solid #e74c3c; }
-  .msg.warn { background: rgba(243, 156, 18, 0.2); color: #f39c12; border: 1px solid #f39c12; }
+  .msg.ok { background: rgba(39,174,96,0.2); color: #2ecc71; border: 1px solid #2ecc71; }
+  .msg.err { background: rgba(231,76,60,0.2); color: #e74c3c; border: 1px solid #e74c3c; }
+  .msg.warn { background: rgba(243,156,18,0.2); color: #f39c12; border: 1px solid #f39c12; }
   .list-item { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; color: #ccc; transition: all 0.5s ease; }
-  
-  .chat-box { height: 350px; overflow-y: auto; background: rgba(0,0,0,0.4); border-radius: 10px; padding: 15px; margin-bottom: 12px; border: 1px solid rgba(118, 75, 162, 0.2); display: flex; flex-direction: column; transition: all 0.5s ease; }
+  .chat-box { height: 350px; overflow-y: auto; background: rgba(0,0,0,0.4); border-radius: 10px; padding: 15px; margin-bottom: 12px; border: 1px solid rgba(118,75,162,0.2); display: flex; flex-direction: column; transition: all 0.5s ease; }
   .chat-msg { padding: 10px 15px; border-radius: 10px; margin-bottom: 10px; max-width: 85%; position: relative; cursor: pointer; transition: 0.2s; }
   .chat-msg:hover { transform: scale(1.01); box-shadow: 0 0 10px rgba(255,255,255,0.2); }
   .chat-msg.mine { background: linear-gradient(135deg, #764ba2, #667eea); color: white; margin-right: auto; margin-left: 0; }
@@ -79,30 +70,25 @@
   .chat-msg .chat-avatar { width: 25px; height: 25px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; }
   .chat-msg .name { font-weight: bold; font-size: 12px; color: #a78bfa; }
   .chat-msg .time { font-size: 10px; opacity: 0.7; margin-top: 5px; text-align: left; }
-  
   .del-btn { position: absolute; top: 5px; left: 5px; background: #e74c3c; color: white; border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
   .del-btn:hover { background: #c0392b; transform: scale(1.1); }
-
   .badge { background: #764ba2; color: white; padding: 3px 10px; border-radius: 20px; font-size: 12px; box-shadow: 0 0 10px rgba(118,75,162,0.6); }
   .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .row > input { margin-bottom: 0; flex: 1; min-width: 120px; }
   .group-item { padding: 10px; background: rgba(255,255,255,0.05); border-radius: 8px; margin-bottom: 8px; cursor: pointer; display: flex; justify-content: space-between; transition: 0.2s; color: #ccc; }
-  .group-item:hover { background: rgba(118, 75, 162, 0.2); transform: scale(1.02); }
+  .group-item:hover { background: rgba(118,75,162,0.2); transform: scale(1.02); }
   .group-item.active { background: #764ba2; color: white; }
   .section-title { font-weight: bold; margin: 16px 0 8px; color: #a78bfa; transition: all 0.5s ease; }
-  
-  .exam-btn { display: block; width: 100%; text-align: right; margin-bottom: 10px; background: linear-gradient(135deg, #f39c12, #e67e22); font-size: 16px; padding: 15px; border: 1px solid #f39c12; box-shadow: 0 0 15px rgba(243, 156, 18, 0.4); }
+  .exam-btn { display: block; width: 100%; text-align: right; margin-bottom: 10px; background: linear-gradient(135deg, #f39c12, #e67e22); font-size: 16px; padding: 15px; border: 1px solid #f39c12; box-shadow: 0 0 15px rgba(243,156,18,0.4); }
   .exam-card { background: rgba(0,0,0,0.5); border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.5); border-right: 8px solid #f39c12; margin-bottom: 15px; border-top: 1px solid rgba(255,255,255,0.1); transition: all 0.5s ease; }
-  .exam-title { font-size: 22px; font-weight: bold; color: #f39c12; margin-bottom: 15px; text-shadow: 0 0 10px rgba(243, 156, 18, 0.5); }
-  .exam-score { font-size: 40px; font-weight: bold; color: #2ecc71; margin-bottom: 10px; text-shadow: 0 0 15px rgba(46, 204, 113, 0.5); }
-  .exam-note { background: rgba(243, 156, 18, 0.1); padding: 15px; border-radius: 8px; color: #ccc; font-style: italic; text-align: right; border-right: 4px solid #e67e22; transition: all 0.5s ease; }
-
+  .exam-title { font-size: 22px; font-weight: bold; color: #f39c12; margin-bottom: 15px; text-shadow: 0 0 10px rgba(243,156,18,0.5); }
+  .exam-score { font-size: 40px; font-weight: bold; color: #2ecc71; margin-bottom: 10px; text-shadow: 0 0 15px rgba(46,204,113,0.5); }
+  .exam-note { background: rgba(243,156,18,0.1); padding: 15px; border-radius: 8px; color: #ccc; font-style: italic; text-align: right; border-right: 4px solid #e67e22; transition: all 0.5s ease; }
   .avatar-display { width: 100px; height: 100px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; margin: 0 auto 15px auto; box-shadow: 0 0 15px rgba(0,0,0,0.5); border: 3px solid #fff; }
   .avatar-grid { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; }
   .avatar-option { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; border: 2px solid transparent; transition: 0.2s; }
   .avatar-option:hover { transform: scale(1.1); border-color: #fff; }
   .avatar-option.selected { border-color: #27ae60; box-shadow: 0 0 10px #27ae60; transform: scale(1.1); }
-  
   .bg-default { background: #555; color: #fff; }
   .bg-1 { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%); }
   .bg-2 { background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); }
@@ -112,19 +98,15 @@
   .bg-6 { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); }
   .bg-7 { background: linear-gradient(135deg, #5ee7df 0%, #b490ca 100%); }
   .bg-8 { background: linear-gradient(135deg, #ff0844 0%, #ffb199 100%); }
-
-  /* مودال اسم پدر */
   .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 9999; backdrop-filter: blur(8px); }
-  .modal-box { background: rgba(25, 25, 35, 0.95); border: 2px solid rgba(118, 75, 162, 0.6); border-radius: 20px; padding: 30px; max-width: 450px; width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,0.8), inset 0 0 30px rgba(118, 75, 162, 0.2); text-align: center; animation: modalIn 0.4s ease; }
+  .modal-box { background: rgba(25,25,35,0.95); border: 2px solid rgba(118,75,162,0.6); border-radius: 20px; padding: 30px; max-width: 450px; width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,0.8), inset 0 0 30px rgba(118,75,162,0.2); text-align: center; animation: modalIn 0.4s ease; }
   @keyframes modalIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-  .modal-box h2 { color: #a78bfa; margin-bottom: 15px; font-size: 22px; text-shadow: 0 0 10px rgba(167, 139, 250, 0.6); }
+  .modal-box h2 { color: #a78bfa; margin-bottom: 15px; font-size: 22px; text-shadow: 0 0 10px rgba(167,139,250,0.6); }
   .modal-box p { color: #ccc; margin-bottom: 20px; line-height: 1.8; font-size: 15px; }
   .modal-box input { text-align: center; font-size: 16px; }
   .modal-box button { width: 100%; padding: 14px; font-size: 16px; }
   body.theme-light .modal-box { background: #fff; color: #333; }
   body.theme-light .modal-box p { color: #555; }
-
-  /* استپر ثبت‌نام */
   .stepper { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
   .step-dot { width: 35px; height: 35px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; color: #888; border: 2px solid rgba(118,75,162,0.3); transition: all 0.3s; }
   .step-dot.active { background: #764ba2; color: white; border-color: #a78bfa; box-shadow: 0 0 15px rgba(118,75,162,0.6); }
@@ -142,23 +124,21 @@
     <h2>🔐 ثبت‌نام / ورود امن</h2>
     <div id="authMsg"></div>
 
-    <!-- تب‌های ورود/ثبت‌نام -->
     <div style="display:flex; gap:10px; margin-bottom:20px;">
       <button id="tabLoginBtn" class="success" style="flex:1;" onclick="switchAuthTab('login')">ورود</button>
       <button id="tabRegisterBtn" class="ghost" style="flex:1;" onclick="switchAuthTab('register')">ثبت‌نام</button>
     </div>
 
-    <!-- بخش ورود -->
     <div id="loginSection">
       <input id="loginPhone" placeholder="شماره تماس" type="tel" inputmode="numeric" maxlength="11">
       <input id="loginPassword" placeholder="رمز عبور" type="password">
       <div class="captcha-box" id="loginCaptchaBox"></div>
       <input id="loginCaptcha" placeholder="حاصل جمع را وارد کنید" type="number" inputmode="numeric">
       <button onclick="login()" class="success" id="loginBtn">ورود به سایت</button>
+      <button onclick="showForgotPassword()" class="ghost small" style="width:100%; margin-top:8px;">🔑 رمزمو یادم رفت</button>
       <p style="margin-top:12px; font-size:12px; color:#888; text-align:center;">🔒 ورود امن با رمز عبور و کپچا</p>
     </div>
 
-    <!-- بخش ثبت‌نام -->
     <div id="registerSection" class="hidden">
       <div class="stepper">
         <div class="step-dot active" id="dot1">۱</div>
@@ -166,18 +146,15 @@
         <div class="step-dot" id="dot3">۳</div>
       </div>
 
-      <!-- مرحله ۱: اطلاعات هویتی -->
       <div id="regStep1">
         <h3>📝 مرحله ۱: اطلاعات هویتی</h3>
         <input id="regName" placeholder="نام" maxlength="30">
         <input id="regFamily" placeholder="نام خانوادگی" maxlength="30">
         <input id="regFather" placeholder="نام پدر" maxlength="30">
-        <input id="regNationalId" placeholder="کد ملی (۱۰ رقم)" type="tel" inputmode="numeric" maxlength="10">
         <input id="regPhone" placeholder="شماره تماس (۱۱ رقم)" type="tel" inputmode="numeric" maxlength="11">
         <button onclick="goToRegStep2()">مرحله بعد ➡️</button>
       </div>
 
-      <!-- مرحله ۲: رمز عبور -->
       <div id="regStep2" class="hidden">
         <h3>🔑 مرحله ۲: رمز عبور</h3>
         <input id="regPassword" placeholder="رمز عبور (حداقل ۸ کاراکتر، حرف + عدد)" type="password" oninput="checkPasswordStrength()">
@@ -188,7 +165,6 @@
         <button class="ghost small" onclick="goToRegStep1()" style="margin-top:8px;">🔙 بازگشت</button>
       </div>
 
-      <!-- مرحله ۳: تأیید نهایی + کپچا -->
       <div id="regStep3" class="hidden">
         <h3>✅ مرحله ۳: تأیید نهایی</h3>
         <div class="msg warn">📱 کد تأیید ۶ رقمی به شماره شما "ارسال" شد (شبیه‌سازی). کد را وارد کنید.</div>
@@ -218,10 +194,10 @@ const API_KEY = "$2a$10$0WKosutM/4lfu2pjh36h9eM3sXw0wiSnFpoAS4hp8sGTUeX7PhDoC";
 const API_URL = "https://api.jsonbin.io/v3/b/" + BIN_ID;
 
 const TEACHER_CODE = "3242353#$@389234ٌٍ،4قث";
-const SESSION_TIMEOUT_MS = 2 * 60 * 60 * 1000; // ۲ ساعت
+const SESSION_TIMEOUT_MS = 2 * 60 * 60 * 1000;
 const MAX_LOGIN_ATTEMPTS = 5;
-const LOCK_DURATION_MS = 15 * 60 * 1000; // ۱۵ دقیقه
-const RATE_LIMIT_MS = 1500; // حداقل فاصله بین دو پیام
+const LOCK_DURATION_MS = 15 * 60 * 1000;
+const RATE_LIMIT_MS = 1500;
 
 let currentUser = null;
 let isTeacher = false;
@@ -234,8 +210,7 @@ let banCheckInterval = null;
 let sessionTimer = null;
 let lastMessageTime = 0;
 
-// اطلاعات موقت ثبت‌نام
-let regTemp = { name: "", family: "", fatherName: "", nationalId: "", phone: "", passwordHash: "" };
+let regTemp = { name: "", family: "", fatherName: "", phone: "", passwordHash: "" };
 let regOtpCode = "";
 let loginCaptchaAnswer = 0;
 let regCaptchaAnswer = 0;
@@ -245,7 +220,6 @@ const AVATARS = [
   { bg: 'bg-5', icon: '🦉' }, { bg: 'bg-6', icon: '🦁' }, { bg: 'bg-7', icon: '🐨' }, { bg: 'bg-8', icon: '🦄' }
 ];
 
-// ===== ابزارهای امنیتی =====
 async function sha256(text) {
   const enc = new TextEncoder().encode(text);
   const hash = await crypto.subtle.digest("SHA-256", enc);
@@ -257,16 +231,6 @@ function sanitize(str) {
   return str.replace(/[<>"'&]/g, c => ({ "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;", "&": "&amp;" }[c]));
 }
 
-function validateNationalId(id) {
-  if (!/^\d{10}$/.test(id)) return false;
-  if (/^(\d)\1{9}$/.test(id)) return false; // همه ارقام یکسان نباشن
-  const check = parseInt(id[9]);
-  let sum = 0;
-  for (let i = 0; i < 9; i++) sum += parseInt(id[i]) * (10 - i);
-  const rem = sum % 11;
-  return (rem < 2 && check === rem) || (rem >= 2 && check === 11 - rem);
-}
-
 function validatePhone(phone) { return /^09\d{9}$/.test(phone); }
 
 function validatePassword(pw) {
@@ -276,7 +240,6 @@ function validatePassword(pw) {
   return { ok: true };
 }
 
-// ===== قفل ورود (ضد Brute Force) =====
 function getLoginAttempts(phone) {
   try { const data = JSON.parse(localStorage.getItem("cls_login_attempts") || "{}"); return data[phone] || { count: 0, lockedUntil: 0 }; } catch { return { count: 0, lockedUntil: 0 }; }
 }
@@ -285,7 +248,6 @@ function setLoginAttempts(phone, count, lockedUntil) {
 }
 function resetLoginAttempts(phone) { try { const data = JSON.parse(localStorage.getItem("cls_login_attempts") || "{}"); delete data[phone]; localStorage.setItem("cls_login_attempts", JSON.stringify(data)); } catch {} }
 
-// ===== کپچا =====
 function generateCaptcha(boxId) {
   const a = Math.floor(Math.random() * 9) + 1;
   const b = Math.floor(Math.random() * 9) + 1;
@@ -293,14 +255,12 @@ function generateCaptcha(boxId) {
   return a + b;
 }
 
-// ===== OTP =====
 function generateOTP(boxId) {
   const code = Math.floor(100000 + Math.random() * 900000).toString();
   document.getElementById(boxId).textContent = `کد تأیید: ${code}`;
   return code;
 }
 
-// ===== سوییچ تب ورود/ثبت‌نام =====
 function switchAuthTab(tab) {
   const loginSec = document.getElementById("loginSection");
   const regSec = document.getElementById("registerSection");
@@ -318,7 +278,6 @@ function switchAuthTab(tab) {
   document.getElementById("authMsg").innerHTML = "";
 }
 
-// ===== استپر ثبت‌نام =====
 function setStep(n) {
   for (let i = 1; i <= 3; i++) {
     const dot = document.getElementById("dot" + i);
@@ -331,16 +290,14 @@ function goToRegStep2() {
   const name = document.getElementById("regName").value.trim();
   const family = document.getElementById("regFamily").value.trim();
   const father = document.getElementById("regFather").value.trim();
-  const nid = document.getElementById("regNationalId").value.trim();
   const phone = document.getElementById("regPhone").value.trim();
-  if (!name || !family || !father || !nid || !phone) return authMsg.innerHTML = '<div class="msg err">همه فیلدها را پر کن!</div>';
-  if (!validateNationalId(nid)) return authMsg.innerHTML = '<div class="msg err">کد ملی معتبر نیست!</div>';
+  if (!name || !family || !father || !phone) return authMsg.innerHTML = '<div class="msg err">همه فیلدها را پر کن!</div>';
   if (!validatePhone(phone)) return authMsg.innerHTML = '<div class="msg err">شماره باید با ۰۹ شروع شده و ۱۱ رقم باشد!</div>';
-  if (DB_DATA.users.find(u => u.phoneHash && u.phoneHash === "pending") ) {}
-  // چک تکراری بودن شماره (با هش)
   sha256(phone).then(hash => {
-    if (DB_DATA.users.find(u => u.phoneHash === hash)) { authMsg.innerHTML = '<div class="msg err">این شماره قبلاً ثبت‌نام کرده!</div>'; return; }
-    regTemp = { name, family, fatherName: father, nationalId: nid, phone, passwordHash: "" };
+    if (DB_DATA.users.find(u => u.phoneHash === hash)) { authMsg.innerHTML = '<div class="msg err">این شماره قبلاً ثبت‌نام کرده! از تب «ورود» وارد شوید.</div>'; return; }
+    const oldUser = DB_DATA.users.find(u => u.phone === phone);
+    if (oldUser) { DB_DATA.users = DB_DATA.users.filter(u => u.phone !== phone); }
+    regTemp = { name, family, fatherName: father, phone, passwordHash: "" };
     authMsg.innerHTML = "";
     setStep(2);
   });
@@ -377,7 +334,6 @@ function checkPasswordStrength() {
   txt.style.color = colors[score];
 }
 
-// ===== ثبت‌نام نهایی =====
 async function register() {
   const otp = document.getElementById("regOtp").value.trim();
   const captcha = parseInt(document.getElementById("regCaptcha").value);
@@ -392,7 +348,6 @@ async function register() {
     name: sanitize(regTemp.name),
     family: sanitize(regTemp.family),
     fatherName: sanitize(regTemp.fatherName),
-    nationalId: regTemp.nationalId,
     phoneHash: phoneHash,
     passwordHash: regTemp.passwordHash,
     id: Date.now(),
@@ -407,7 +362,6 @@ async function register() {
   switchAuthTab("login");
 }
 
-// ===== ورود =====
 async function login() {
   const phone = document.getElementById("loginPhone").value.trim();
   const pw = document.getElementById("loginPassword").value;
@@ -422,15 +376,41 @@ async function login() {
   }
 
   const phoneHash = await sha256(phone);
-  const u = DB_DATA.users.find(x => x.phoneHash === phoneHash);
+  let u = DB_DATA.users.find(x => x.phoneHash === phoneHash);
+
   if (!u) {
+    const oldUser = DB_DATA.users.find(x => x.phone === phone);
+    if (oldUser) {
+      if (oldUser.isBanned) return authMsg.innerHTML = '<div class="msg err">شما توسط مدیریت سایت مسدود شده‌اید.</div>';
+      oldUser.phoneHash = phoneHash;
+      delete oldUser.phone;
+      await saveData();
+      resetLoginAttempts(phone);
+      currentUser = oldUser;
+      isTeacher = (localStorage.getItem("cls_teacher_owner") === phoneHash);
+      localStorage.setItem("cls_current", phoneHash);
+      localStorage.setItem("cls_session_start", Date.now().toString());
+      showApp();
+      return;
+    }
     const newCount = att.count + 1;
     const lockedUntil = newCount >= MAX_LOGIN_ATTEMPTS ? Date.now() + LOCK_DURATION_MS : 0;
     setLoginAttempts(phone, lockedUntil ? 0 : newCount, lockedUntil);
     loginCaptchaAnswer = generateCaptcha("loginCaptchaBox"); document.getElementById("loginCaptcha").value = "";
     return authMsg.innerHTML = '<div class="msg err">شماره یا رمز اشتباه است!</div>';
   }
+
   if (u.isBanned) return authMsg.innerHTML = '<div class="msg err">شما توسط مدیریت سایت مسدود شده‌اید.</div>';
+
+  if (!u.passwordHash) {
+    resetLoginAttempts(phone);
+    currentUser = u;
+    isTeacher = (localStorage.getItem("cls_teacher_owner") === phoneHash);
+    localStorage.setItem("cls_current", phoneHash);
+    localStorage.setItem("cls_session_start", Date.now().toString());
+    showApp();
+    return;
+  }
 
   const pwHash = await sha256(pw);
   if (pwHash !== u.passwordHash) {
@@ -448,6 +428,72 @@ async function login() {
   localStorage.setItem("cls_current", phoneHash);
   localStorage.setItem("cls_session_start", Date.now().toString());
   showApp();
+}
+
+// ===== رمزمو یادم رفت =====
+function showForgotPassword() {
+  const overlay = document.createElement("div");
+  overlay.className = "modal-overlay";
+  overlay.id = "forgotModal";
+  overlay.innerHTML = `
+    <div class="modal-box">
+      <div style="font-size:50px; margin-bottom:10px;">🔑</div>
+      <h2>بازیابی رمز عبور</h2>
+      <p>شماره تلفن و نام پدر خود را وارد کنید تا رمز جدید برایتان تنظیم شود.</p>
+      <input id="forgotPhone" placeholder="شماره تماس" type="tel" inputmode="numeric" maxlength="11">
+      <input id="forgotFather" placeholder="نام پدر" maxlength="30">
+      <input id="forgotNewPass" placeholder="رمز جدید (حداقل ۸ کاراکتر، حرف + عدد)" type="password">
+      <div class="captcha-box" id="forgotCaptchaBox"></div>
+      <input id="forgotCaptcha" placeholder="حاصل جمع را وارد کنید" type="number" inputmode="numeric">
+      <button class="success" onclick="resetPassword()">✅ تنظیم رمز جدید</button>
+      <button class="ghost small" style="margin-top:8px;" onclick="closeForgotPassword()">🔙 انصراف</button>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  window._forgotCaptchaAnswer = generateCaptcha("forgotCaptchaBox");
+}
+
+function closeForgotPassword() {
+  const m = document.getElementById("forgotModal");
+  if (m) m.remove();
+}
+
+async function resetPassword() {
+  const phone = document.getElementById("forgotPhone").value.trim();
+  const father = document.getElementById("forgotFather").value.trim();
+  const newPass = document.getElementById("forgotNewPass").value;
+  const captcha = parseInt(document.getElementById("forgotCaptcha").value);
+  
+  if (!validatePhone(phone)) return alert("شماره معتبر نیست!");
+  if (!father) return alert("نام پدر را وارد کنید!");
+  const v = validatePassword(newPass);
+  if (!v.ok) return alert(v.msg);
+  if (captcha !== window._forgotCaptchaAnswer) {
+    window._forgotCaptchaAnswer = generateCaptcha("forgotCaptchaBox");
+    document.getElementById("forgotCaptcha").value = "";
+    return alert("کپچا اشتباه است! دوباره تلاش کن.");
+  }
+  
+  const phoneHash = await sha256(phone);
+  let u = DB_DATA.users.find(x => x.phoneHash === phoneHash);
+  if (!u) u = DB_DATA.users.find(x => x.phone === phone);
+  if (!u) return alert("کاربری با این شماره پیدا نشد!");
+  
+  if (!u.fatherName || u.fatherName.trim() !== father.trim()) {
+    return alert("نام پدر مطابقت ندارد! اگر نام پدر را وارد نکرده‌اید، از پشتیبانی کمک بگیرید.");
+  }
+  
+  u.passwordHash = await sha256(newPass);
+  u.phoneHash = phoneHash;
+  delete u.phone;
+  
+  const ok = await saveData();
+  if (!ok) return alert("ذخیره نشد! دوباره تلاش کن.");
+  
+  closeForgotPassword();
+  alert("✅ رمز جدید تنظیم شد! حالا با رمز جدید وارد شوید.");
+  document.getElementById("loginPhone").value = phone;
+  document.getElementById("loginPassword").value = "";
 }
 
 function logout() {
@@ -474,7 +520,6 @@ function startSessionTimer() {
 function getAvatar(user) { return user.avatar || { bg: 'bg-default', icon: '👤' }; }
 function maskPhone(phone) { if (!phone || phone.length < 7) return "***"; return phone.substring(0, 4) + "***" + phone.substring(phone.length - 3); }
 
-// ===== مودال اسم پدر =====
 function showFatherNameModal() {
   const overlay = document.createElement("div");
   overlay.className = "modal-overlay";
@@ -630,7 +675,7 @@ function viewOtherProfile(phoneHash) {
     <h2>👤 پروفایل کاربر</h2>
     <div class="avatar-display ${getAvatar(u).bg}">${getAvatar(u).icon}</div>
     <p style="text-align:center; margin-bottom:5px;"><b>${u.name} ${u.family}</b></p>
-    <p style="text-align:center; font-size:13px; margin-bottom:5px; color:#888;">نام پدر: ${u.fatherName || "نامشخص"}</p>
+    <p style="text-align:center; font-size:13px; margin-bottom:20px; color:#888;">نام پدر: ${u.fatherName || "نامشخص"}</p>
     <h3>درباره من:</h3>
     <p style="background:rgba(0,0,0,0.2); padding:10px; border-radius:8px; font-style:italic;">${u.bio || "این کاربر چیزی درباره خودش ننوشته است."}</p>
   </div>`;
@@ -646,8 +691,7 @@ function renderProfile() {
     <h2>👤 پروفایل من</h2>
     <div class="avatar-display ${getAvatar(me).bg}">${getAvatar(me).icon}</div>
     <p style="text-align:center; margin-bottom:5px;"><b>${me.name} ${me.family}</b></p>
-    <p style="text-align:center; font-size:13px; margin-bottom:5px;">نام پدر: ${me.fatherName || "نامشخص"}</p>
-    <p style="text-align:center; font-size:13px; margin-bottom:5px;">کد ملی: ${me.nationalId ? me.nationalId.substring(0,3) + "****" + me.nationalId.substring(7) : "نامشخص"}</p>
+    <p style="text-align:center; font-size:13px; margin-bottom:20px;">نام پدر: ${me.fatherName || "نامشخص"}</p>
     <h3>آواتار خود را انتخاب کنید:</h3>
     <div class="avatar-grid">${avatarsHtml}</div>
     <h3>درباره من:</h3>
@@ -693,7 +737,7 @@ function renderTeacherPanel() {
     if (u.phoneHash === currentUser.phoneHash) return "";
     let status = u.isBanned ? "<span style='color:#e74c3c'>(مسدود)</span>" : (u.isMuted ? "<span style='color:#f39c12'>(سکوت)</span>" : "<span style='color:#2ecc71'>(فعال)</span>");
     return `<div class="list-item">
-      <span>${u.name} ${u.family} ${status}<br><small style="color:#888;">نام پدر: ${u.fatherName || "نامشخص"} | کد ملی: ${u.nationalId ? u.nationalId.substring(0,3) + "****" + u.nationalId.substring(7) : "?"}</small></span>
+      <span>${u.name} ${u.family} ${status}<br><small style="color:#888;">نام پدر: ${u.fatherName || "نامشخص"}</small></span>
       <div class="row">
         <button class="small warning" onclick="toggleMute('${u.phoneHash}')">${u.isMuted ? 'آن‌میوت' : 'سکوت'}</button>
         <button class="small danger" onclick="toggleBan('${u.phoneHash}')">${u.isBanned ? 'آن‌بن' : 'بن'}</button>
