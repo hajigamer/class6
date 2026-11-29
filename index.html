@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -235,7 +236,7 @@ function validatePhone(phone) { return /^09\d{9}$/.test(phone); }
 
 function validatePassword(pw) {
   if (pw.length < 8) return { ok: false, msg: "رمز باید حداقل ۸ کاراکتر باشد." };
-  if (!/[a-zA-Z]/.test(pw)) return { ok: false, msg: "رمز باید حداقل یک حرف داشته باشد." };
+  if (!/[a-zA-Z\u0600-\u06FF]/.test(pw)) return { ok: false, msg: "رمز باید حداقل یک حرف داشته باشد." };
   if (!/\d/.test(pw)) return { ok: false, msg: "رمز باید حداقل یک عدد داشته باشد." };
   return { ok: true };
 }
@@ -303,8 +304,8 @@ function goToRegStep2() {
   });
 }
 function goToRegStep3() {
-  const pw = document.getElementById("regPassword").value;
-  const pw2 = document.getElementById("regPassword2").value;
+  const pw = document.getElementById("regPassword").value.trim();
+  const pw2 = document.getElementById("regPassword2").value.trim();
   const v = validatePassword(pw);
   if (!v.ok) return authMsg.innerHTML = `<div class="msg err">${v.msg}</div>`;
   if (pw !== pw2) return authMsg.innerHTML = '<div class="msg err">رمزها یکسان نیستند!</div>';
@@ -364,7 +365,7 @@ async function register() {
 
 async function login() {
   const phone = document.getElementById("loginPhone").value.trim();
-  const pw = document.getElementById("loginPassword").value;
+  const pw = document.getElementById("loginPassword").value.trim();
   const captcha = parseInt(document.getElementById("loginCaptcha").value);
   if (!validatePhone(phone)) return authMsg.innerHTML = '<div class="msg err">شماره معتبر نیست!</div>';
   if (captcha !== loginCaptchaAnswer) { loginCaptchaAnswer = generateCaptcha("loginCaptchaBox"); document.getElementById("loginCaptcha").value = ""; return authMsg.innerHTML = '<div class="msg err">کپچا اشتباه است! دوباره تلاش کن.</div>'; }
@@ -430,7 +431,6 @@ async function login() {
   showApp();
 }
 
-// ===== رمزمو یادم رفت =====
 function showForgotPassword() {
   const overlay = document.createElement("div");
   overlay.className = "modal-overlay";
@@ -461,7 +461,7 @@ function closeForgotPassword() {
 async function resetPassword() {
   const phone = document.getElementById("forgotPhone").value.trim();
   const father = document.getElementById("forgotFather").value.trim();
-  const newPass = document.getElementById("forgotNewPass").value;
+  const newPass = document.getElementById("forgotNewPass").value.trim();
   const captcha = parseInt(document.getElementById("forgotCaptcha").value);
   
   if (!validatePhone(phone)) return alert("شماره معتبر نیست!");
@@ -674,8 +674,7 @@ function viewOtherProfile(phoneHash) {
     <button class="small ghost" style="margin-bottom:15px;" onclick="renderChat();">🔙 بازگشت به چت</button>
     <h2>👤 پروفایل کاربر</h2>
     <div class="avatar-display ${getAvatar(u).bg}">${getAvatar(u).icon}</div>
-    <p style="text-align:center; margin-bottom:5px;"><b>${u.name} ${u.family}</b></p>
-    <p style="text-align:center; font-size:13px; margin-bottom:20px; color:#888;">نام پدر: ${u.fatherName || "نامشخص"}</p>
+    <p style="text-align:center; margin-bottom:20px;"><b>${u.name} ${u.family}</b></p>
     <h3>درباره من:</h3>
     <p style="background:rgba(0,0,0,0.2); padding:10px; border-radius:8px; font-style:italic;">${u.bio || "این کاربر چیزی درباره خودش ننوشته است."}</p>
   </div>`;
@@ -690,8 +689,7 @@ function renderProfile() {
   contentEl.innerHTML = `<div class="card">
     <h2>👤 پروفایل من</h2>
     <div class="avatar-display ${getAvatar(me).bg}">${getAvatar(me).icon}</div>
-    <p style="text-align:center; margin-bottom:5px;"><b>${me.name} ${me.family}</b></p>
-    <p style="text-align:center; font-size:13px; margin-bottom:20px;">نام پدر: ${me.fatherName || "نامشخص"}</p>
+    <p style="text-align:center; margin-bottom:20px;"><b>${me.name} ${me.family}</b></p>
     <h3>آواتار خود را انتخاب کنید:</h3>
     <div class="avatar-grid">${avatarsHtml}</div>
     <h3>درباره من:</h3>
@@ -1014,3 +1012,4 @@ init();
 </script>
 </body>
 </html>
+```
