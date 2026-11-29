@@ -21,6 +21,7 @@
   button.small { padding: 6px 12px; font-size: 12px; }
   button.danger { background: linear-gradient(135deg, #e74c3c, #c0392b); box-shadow: 0 4px 15px rgba(231,76,60,0.4); }
   button.success { background: linear-gradient(135deg, #27ae60, #2ecc71); box-shadow: 0 4px 15px rgba(39,174,96,0.4); }
+  button.ghost { background: #eee; color: #333; box-shadow: none; }
   .hidden { display: none; }
   .tab-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
   .tab-bar button { flex: 1; min-width: 90px; background: rgba(255,255,255,0.7); color: #4a148c; box-shadow: none; }
@@ -46,14 +47,12 @@
   .group-item.active { background: #4a148c; color: white; }
   .section-title { font-weight: bold; margin: 16px 0 8px; color: #4a148c; }
   
-  /* استایل کارت های نمرات */
-  .grades-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; margin-top: 15px; }
-  .grade-card { background: white; border-radius: 12px; padding: 15px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid #764ba2; transition: 0.3s; }
-  .grade-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
-  .grade-icon { font-size: 30px; margin-bottom: 10px; }
-  .grade-subject { font-weight: bold; color: #4a148c; margin-bottom: 5px; font-size: 16px; }
-  .grade-score { font-size: 24px; font-weight: bold; color: #27ae60; }
-  .grade-score.empty { color: #ccc; font-size: 16px; margin-top: 8px; }
+  /* استایل جدید برای آزمون ها */
+  .exam-btn { display: block; width: 100%; text-align: right; margin-bottom: 10px; background: linear-gradient(135deg, #f39c12, #e67e22); }
+  .exam-card { background: white; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-right: 8px solid #f39c12; margin-bottom: 15px; }
+  .exam-title { font-size: 22px; font-weight: bold; color: #d35400; margin-bottom: 15px; }
+  .exam-score { font-size: 36px; font-weight: bold; color: #27ae60; margin-bottom: 10px; }
+  .exam-note { background: #fdf2e9; padding: 15px; border-radius: 8px; color: #555; font-style: italic; text-align: right; border-right: 4px solid #e67e22; }
 </style>
 </head>
 <body>
@@ -88,15 +87,14 @@ const API_KEY = "$2a$10$0WKosutM/4lfu2pjh36h9eM3sXw0wiSnFpoAS4hp8sGTUeX7PhDoC";
 const API_URL = "https://api.jsonbin.io/v3/b/" + BIN_ID;
 
 const TEACHER_CODE = "3242353#$@389234ٌٍ،4قث";
-const SUBJECTS = ["ریاضی", "علوم", "فارسی", "مطالعات اجتماعی", "قرآن", "نگارش", "ورزش", "انگلیسی"];
-const ICONS = { "ریاضی": "➗", "علوم": "🔬", "فارسی": "📖", "مطالعات اجتماعی": "🗺️", "قرآن": "🕌", "نگارش": "✍️", "ورزش": "⚽", "انگلیسی": "🇬🇧" };
 
 let currentUser = null;
 let isTeacher = false;
 let activeTab = "news";
 let activeChat = "public";
-let DB_DATA = { users: [], news: {}, chat: [], support: [], grades: [], groups: [], attendance: {} };
+let DB_DATA = { users: [], news: {}, chat: [], support: [], exams: [], groups: [], attendance: {} };
 let selectedDate = "1405/07/01"; 
+let viewingExamId = null; // برای اینکه بفهمیم دانش آموز روی کدوم آزمون کلیک کرده
 
 async function loadData() {
   document.getElementById("authMsg").innerHTML = '<div class="msg ok">در حال دریافت اطلاعات...</div>';
@@ -107,7 +105,7 @@ async function loadData() {
       DB_DATA = data.record; 
       if(!DB_DATA.attendance) DB_DATA.attendance = {};
       if(!DB_DATA.news) DB_DATA.news = {};
-      if(!DB_DATA.grades) DB_DATA.grades = [];
+      if(!DB_DATA.exams) DB_DATA.exams = [];
       if(!DB_DATA.chat) DB_DATA.chat = [];
       if(!DB_DATA.support) DB_DATA.support = [];
       if(!DB_DATA.groups) DB_DATA.groups = [];
@@ -150,7 +148,7 @@ function login() {
 }
 
 function logout() {
-  currentUser = null; isTeacher = false; activeTab = "news"; activeChat = "public";
+  currentUser = null; isTeacher = false; activeTab = "news"; activeChat = "public"; viewingExamId = null;
   localStorage.removeItem("cls_current");
   app.classList.add("hidden"); authPage.classList.remove("hidden");
 }
@@ -167,7 +165,7 @@ function renderTabs() {
   const tabs = [
     { id: "news", label: "📰 اخبار" },
     { id: "attendance", label: "📋 حضور" },
-    { id: "grades", label: "📊 نمرات" },
+    { id: "grades", label: "📝 نمرات" },
     { id: "chat", label: "💬 چت" },
     { id: "support", label: "🆘 پشتیبانی" },
     { id: "profile", label: "👤 پروفایل" },
@@ -177,7 +175,11 @@ function renderTabs() {
     `<button onclick="switchTab('${t.id}')" class="${activeTab===t.id?'active':''}">${t.label}</button>`
   ).join("");
 }
-function switchTab(id) { activeTab = id; renderTabs(); renderContent(); }
+function switchTab(id) { 
+  activeTab = id; 
+  if(id !== "grades") viewingExamId = null; // اگه از تب نمرات خارج شد، برگرده به حالت لیست
+  renderTabs(); renderContent(); 
+}
 
 async function renderContent() {
   contentEl.innerHTML = "<p style='text-align:center;color:white;font-weight:bold'>در حال بارگذاری...</p>";
@@ -257,36 +259,123 @@ async function setAtt(phone, val) {
   await saveData(); renderAttendance();
 }
 
-// ===== تغییر یافته: نمرات =====
+// ===== بخش جدید: سیستم آزمون ها =====
 function renderGrades() {
-  const grades = DB_DATA.grades || [];
-  let html = "";
+  const exams = DB_DATA.exams || [];
   
   if (isTeacher) {
-    html = `<h3>نمرات کل کلاس:</h3>` + DB_DATA.users.map(u => {
-      const g = grades.filter(x => x.phone === u.phone);
-      return `<div class="list-item" style="background:rgba(255,255,255,0.5); margin-bottom:5px; border-radius:8px; flex-direction:column; align-items:flex-start;">
-                <b style="color:#4a148c; margin-bottom:5px;">${u.name} ${u.family}</b>
-                <span style="font-size:13px;">${g.map(x=>`${x.subject}: <b style="color:#27ae60">${x.score}</b>`).join(" | ") || "بدون نمره"}</span>
-              </div>`;
-    }).join("");
+    // ===== دیدگاه معلم =====
+    let html = `<h3>مدیریت آزمون‌ها</h3>`;
+    
+    // فرم ساخت آزمون جدید
+    html += `<div style="background: rgba(255,255,255,0.7); padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+      <b>➕ ساخت آزمون جدید:</b>
+      <div class="row" style="margin-top:10px;">
+        <input id="newExamTitle" placeholder="مثلاً: امتحان ریاضی آبان" style="margin:0; flex:2;">
+        <button class="small success" onclick="createExam()">ساخت آزمون</button>
+      </div>
+    </div>`;
+
+    // لیست آزمون‌ها و ثبت نمره/یادداشت برای هر دانش‌آموز
+    if (exams.length === 0) {
+      html += "<p>هنوز آزمونی ساخته نشده است.</p>";
+    } else {
+      exams.forEach(exam => {
+        html += `<div style="background:white; border-radius:12px; padding:15px; margin-bottom:15px; border-right:5px solid #f39c12;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <b style="color:#d35400; font-size:18px;">${exam.title}</b>
+            <button class="small danger" onclick="deleteExam(${exam.id})">حذف آزمون</button>
+          </div>`;
+          
+        // برای هر دانش آموز یک ردیف برای ثبت نمره و یادداشت
+        DB_DATA.users.forEach(u => {
+          const result = exam.results.find(r => r.phone === u.phone) || { score: "", note: "" };
+          html += `<div style="border-top:1px solid #eee; padding-top:10px; margin-top:10px;">
+            <b>${u.name} ${u.family}:</b>
+            <div class="row" style="margin-top:5px;">
+              <input id="score_${exam.id}_${u.phone}" value="${result.score}" placeholder="نمره" type="number" style="width:80px; margin:0;">
+              <input id="note_${exam.id}_${u.phone}" value="${result.note}" placeholder="یادداشت معلم..." style="margin:0; flex:1;">
+              <button class="small" onclick="saveExamResult(${exam.id}, '${u.phone}')">💾 ثبت</button>
+            </div>
+          </div>`;
+        });
+        html += `</div>`;
+      });
+    }
+    contentEl.innerHTML = `<div class="card"><h2>📝 نمرات و آزمون‌ها</h2>${html}</div>`;
+  
   } else {
-    const my = grades.filter(x => x.phone === currentUser.phone);
-    html = `<h3>کارنامه من:</h3><div class="grades-grid">`;
-    // ایجاد کارت برای همه درس ها (حتی اونایی که نمره ندارن)
-    SUBJECTS.forEach(sub => {
-      const gradeObj = my.find(x => x.subject === sub);
-      let icon = ICONS[sub] || "📝";
-      let scoreHtml = gradeObj ? `<div class="grade-score">${gradeObj.score}</div>` : `<div class="grade-score empty">ثبت نشده</div>`;
-      html += `<div class="grade-card">
-          <div class="grade-icon">${icon}</div>
-          <div class="grade-subject">${sub}</div>
-          ${scoreHtml}
-        </div>`;
-    });
-    html += `</div>`;
+    // ===== دیدگاه دانش‌آموز =====
+    if (viewingExamId !== null) {
+      // نمایش کارت نمره یک آزمون خاص
+      const exam = exams.find(e => e.id === viewingExamId);
+      if (!exam) { viewingExamId = null; renderGrades(); return; }
+      
+      const result = exam.results.find(r => r.phone === currentUser.phone) || { score: "ثبت نشده", note: "یادداشتی ثبت نشده است." };
+      
+      contentEl.innerHTML = `<div class="card">
+        <button class="small ghost" style="margin-bottom:15px;" onclick="viewingExamId=null; renderGrades();">🔙 بازگشت به لیست</button>
+        <div class="exam-card">
+          <div class="exam-title">${exam.title}</div>
+          <div style="color:#888; font-size:13px; margin-bottom:10px;">نمره شما در این آزمون:</div>
+          <div class="exam-score">${result.score}</div>
+          <div style="color:#888; font-size:13px; margin-top:15px; margin-bottom:10px;">یادداشت معلم:</div>
+          <div class="exam-note">${result.note || "معلم برای این آزمون یادداشتی ننوشته است."}</div>
+        </div>
+      </div>`;
+    } else {
+      // نمایش لیست آزمون‌ها به صورت دکمه
+      let html = `<h3>لیست آزمون‌ها:</h3><p style="font-size:13px; color:#666; margin-bottom:15px;">برای دیدن نمره و یادداشت، روی هر آزمون کلیک کنید.</p>`;
+      
+      const myExams = exams.filter(exam => exam.results.some(r => r.phone === currentUser.phone && r.score !== ""));
+      
+      if (myExams.length === 0) {
+        html += "<p style='text-align:center; color:#888'>هنوز نمره‌ای برای شما ثبت نشده است.</p>";
+      } else {
+        myExams.forEach(exam => {
+          html += `<button class="exam-btn" onclick="viewingExamId=${exam.id}; renderGrades();">
+            📄 ${exam.title}
+          </button>`;
+        });
+      }
+      contentEl.innerHTML = `<div class="card"><h2>📊 کارنامه من</h2>${html}</div>`;
+    }
   }
-  contentEl.innerHTML = `<div class="card"><h2>📊 نمرات</h2>${html}</div>`;
+}
+
+// توابع مربوط به آزمون
+async function createExam() {
+  const title = document.getElementById("newExamTitle").value.trim();
+  if (!title) return alert("اسم آزمون را بنویسید.");
+  DB_DATA.exams.push({ id: Date.now(), title: title, results: [] });
+  await saveData();
+  renderGrades();
+}
+
+async function deleteExam(id) {
+  if (!confirm("مطمئنی می‌خوای این آزمون حذف بشه؟")) return;
+  DB_DATA.exams = DB_DATA.exams.filter(e => e.id !== id);
+  await saveData();
+  renderGrades();
+}
+
+async function saveExamResult(examId, phone) {
+  const exam = DB_DATA.exams.find(e => e.id === examId);
+  if (!exam) return;
+  
+  const scoreVal = document.getElementById(`score_${examId}_${phone}`).value.trim();
+  const noteVal = document.getElementById(`note_${examId}_${phone}`).value.trim();
+  
+  let resultIndex = exam.results.findIndex(r => r.phone === phone);
+  if (resultIndex !== -1) {
+    exam.results[resultIndex].score = scoreVal;
+    exam.results[resultIndex].note = noteVal;
+  } else {
+    exam.results.push({ phone: phone, score: scoreVal, note: noteVal });
+  }
+  
+  await saveData();
+  alert("✅ نمره و یادداشت ذخیره شد.");
 }
 
 // ===== چت =====
@@ -331,7 +420,6 @@ function renderChat() {
   </div>`;
   const box = document.getElementById("chatBox"); if (box) box.scrollTop = box.scrollHeight;
 }
-
 function renderMsg(m) {
   const mine = m.from === currentUser.phone;
   const from = DB_DATA.users.find(u => u.phone === m.from);
@@ -369,70 +457,4 @@ async function sendSupport() {
 
 function renderProfile() {
   const me = DB_DATA.users.find(u => u.phone === currentUser.phone);
-  contentEl.innerHTML = `<div class="card"><h2>👤 پروفایل من</h2><p style="margin-bottom:8px"><b>نام:</b> ${me.name} ${me.family}</p><p style="margin-bottom:12px"><b>شماره:</b> ${me.phone}</p><b>درباره من:</b><textarea id="bioInput" rows="4" style="margin-top:8px">${me.bio || ""}</textarea><button onclick="saveBio()">💾 ذخیره</button></div>`;
-}
-async function saveBio() {
-  const me = DB_DATA.users.find(u => u.phone === currentUser.phone);
-  me.bio = bioInput.value; await saveData(); alert("✅ ذخیره شد!");
-}
-
-function renderTeacherPanel() {
-  if (!isTeacher) {
-    contentEl.innerHTML = `<div class="card"><h2>🔐 ورود معلم</h2><p style="margin-bottom:12px;color:#888">کد مخصوص را وارد کن:</p><input id="codeInput" placeholder="کد ورود" type="password"><button onclick="checkCode()">ورود</button></div>`;
-    return;
-  }
-  const dayNews = (DB_DATA.news || {})[selectedDate] || {};
-  contentEl.innerHTML = `<div class="card"><h2>🔐 پنل معلم</h2><div class="msg ok">✅ شما معلم/پشتیبان هستید</div>
-    <h3>📰 ویرایش اخبار</h3>
-    <div class="row" style="margin-bottom: 12px;"><label style="font-weight:bold;">📅 تاریخ:</label><select id="tDate" onchange="changeTeacherDate()" style="margin:0; font-weight:bold;">${getDateOptions()}</select></div>
-    <label>درس‌های امروز:</label><textarea id="tLessons" rows="2">${dayNews.lessons||""}</textarea>
-    <label>تکالیف امروز:</label><textarea id="tHomework" rows="2">${dayNews.homework||""}</textarea>
-    <label>وسایل فردا:</label><textarea id="tSupplies" rows="2">${dayNews.supplies||""}</textarea>
-    <button onclick="saveNews()">💾 ذخیره اخبار این روز</button>
-
-    <h3>📊 ثبت نمره</h3>
-    <input id="gPhone" placeholder="شماره دانش‌آموز">
-    <input id="gSubject" placeholder="اسم درس (مثلاً ریاضی، علوم)">
-    <input id="gScore" placeholder="نمره" type="number">
-    <button onclick="addGrade()">افزودن نمره</button>
-  </div>`;
-}
-function changeTeacherDate() { selectedDate = document.getElementById("tDate").value; renderTeacherPanel(); }
-function checkCode() {
-  if (codeInput.value === TEACHER_CODE) {
-    if (!localStorage.getItem("cls_teacher_owner")) localStorage.setItem("cls_teacher_owner", currentUser.phone);
-    isTeacher = true; teacherBadge.classList.remove("hidden"); renderContent();
-  } else alert("❌ کد اشتباه!");
-}
-async function saveNews() {
-  if (!DB_DATA.news) DB_DATA.news = {};
-  DB_DATA.news[selectedDate] = { lessons: tLessons.value, homework: tHomework.value, supplies: tSupplies.value };
-  await saveData(); alert("✅ اخبار ذخیره شد!"); renderContent();
-}
-async function addGrade() {
-  const phone = gPhone.value.trim(), subject = gSubject.value.trim(), score = gScore.value.trim();
-  if (!phone || !subject || !score) return alert("همه فیلدها را پر کن");
-  DB_DATA.grades.push({ phone, subject, score: Number(score) });
-  await saveData(); alert("✅ نمره ثبت شد!"); renderContent();
-}
-
-const authPage = document.getElementById("authPage");
-const app = document.getElementById("app");
-const authMsg = document.getElementById("authMsg");
-const currentUserEl = document.getElementById("currentUser");
-const teacherBadge = document.getElementById("teacherBadge");
-const tabsEl = document.getElementById("tabs");
-const contentEl = document.getElementById("content");
-
-async function init() {
-  await loadData();
-  const saved = localStorage.getItem("cls_current");
-  if (saved) {
-    const u = DB_DATA.users.find(x => x.phone === saved);
-    if (u) { currentUser = u; isTeacher = (localStorage.getItem("cls_teacher_owner") === u.phone); showApp(); }
-  }
-}
-init();
-</script>
-</body>
-</html>
+  contentEl.innerHTML = `<div class="card"><h2>👤 پروفایل من</h2><p style="margin-bottom:8px"><b>نام:</b> ${me.name} ${me.family}</p><p style="margin-bottom:12px"><b
