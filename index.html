@@ -110,6 +110,17 @@
   .bg-6 { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); }
   .bg-7 { background: linear-gradient(135deg, #5ee7df 0%, #b490ca 100%); }
   .bg-8 { background: linear-gradient(135deg, #ff0844 0%, #ffb199 100%); }
+
+  /* مودال اسم پدر */
+  .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 9999; backdrop-filter: blur(8px); }
+  .modal-box { background: rgba(25, 25, 35, 0.95); border: 2px solid rgba(118, 75, 162, 0.6); border-radius: 20px; padding: 30px; max-width: 450px; width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,0.8), inset 0 0 30px rgba(118, 75, 162, 0.2); text-align: center; animation: modalIn 0.4s ease; }
+  @keyframes modalIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal-box h2 { color: #a78bfa; margin-bottom: 15px; font-size: 22px; text-shadow: 0 0 10px rgba(167, 139, 250, 0.6); }
+  .modal-box p { color: #ccc; margin-bottom: 20px; line-height: 1.8; font-size: 15px; }
+  .modal-box input { text-align: center; font-size: 16px; }
+  .modal-box button { width: 100%; padding: 14px; font-size: 16px; }
+  body.theme-light .modal-box { background: #fff; color: #333; }
+  body.theme-light .modal-box p { color: #555; }
 </style>
 </head>
 <body>
@@ -121,6 +132,7 @@
     <div id="authMsg"></div>
     <input id="regName" placeholder="نام">
     <input id="regFamily" placeholder="نام خانوادگی">
+    <input id="regFather" placeholder="نام پدر" required>
     <input id="regPhone" placeholder="شماره تماس" type="tel">
     <button onclick="register()">ثبت‌نام</button>
     <p style="margin-top:16px; font-size:13px; color:#888;">قبلاً ثبت‌نام کردی؟ با شماره‌ات وارد شو:</p>
@@ -160,6 +172,48 @@ const AVATARS = [
 
 function getAvatar(user) { return user.avatar || { bg: 'bg-default', icon: '👤' }; }
 function maskPhone(phone) { if (!phone || phone.length < 7) return "***"; return phone.substring(0, 4) + "***" + phone.substring(phone.length - 3); }
+
+// ===== مودال اسم پدر =====
+function showFatherNameModal() {
+  const overlay = document.createElement("div");
+  overlay.className = "modal-overlay";
+  overlay.id = "fatherModal";
+  overlay.innerHTML = `
+    <div class="modal-box">
+      <div style="font-size:50px; margin-bottom:10px;">👨</div>
+      <h2>لطفاً نام پدر خود را وارد کنید</h2>
+      <p>برای ادامه استفاده از سایت، باید نام پدر خود را بنویسید. این اطلاعات فقط یک بار پرسیده می‌شود.</p>
+      <input id="fatherNameInput" placeholder="نام پدر..." maxlength="30">
+      <button class="success" onclick="submitFatherName()">✅ تأیید و ادامه</button>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  setTimeout(() => { const inp = document.getElementById("fatherNameInput"); if (inp) inp.focus(); }, 100);
+  document.getElementById("fatherNameInput").addEventListener("keypress", function(e) { if (e.key === "Enter") submitFatherName(); });
+}
+
+async function submitFatherName() {
+  const val = document.getElementById("fatherNameInput").value.trim();
+  if (!val) return alert("لطفاً نام پدر را وارد کنید!");
+  const me = DB_DATA.users.find(u => u.phone === currentUser.phone);
+  if (!me) return;
+  me.fatherName = val;
+  const ok = await saveData();
+  if (!ok) return;
+  currentUser.fatherName = val;
+  const modal = document.getElementById("fatherModal");
+  if (modal) modal.remove();
+  alert("✅ نام پدر ثبت شد. خوش آمدید!");
+}
+
+function checkFatherName() {
+  if (!currentUser) return;
+  const me = DB_DATA.users.find(u => u.phone === currentUser.phone);
+  if (!me) return;
+  if (!me.fatherName || me.fatherName.trim() === "") {
+    showFatherNameModal();
+  }
+}
 
 function changeTheme(themeName) {
   document.body.className = "theme-" + themeName;
@@ -205,15 +259,15 @@ async function saveData() {
 }
 
 async function register() {
-  const name = regName.value.trim(), family = regFamily.value.trim(), phone = regPhone.value.trim();
-  if (!name || !family || !phone) return authMsg.innerHTML = '<div class="msg err">همه فیلدها را پر کن!</div>';
+  const name = regName.value.trim(), family = regFamily.value.trim(), phone = regPhone.value.trim(), fatherName = regFather.value.trim();
+  if (!name || !family || !phone || !fatherName) return authMsg.innerHTML = '<div class="msg err">همه فیلدها را پر کن!</div>';
   if (DB_DATA.users.find(u => u.phone === phone)) return authMsg.innerHTML = '<div class="msg err">این شماره قبلاً ثبت‌نام کرده!</div>';
-  DB_DATA.users.push({ name, family, phone, id: Date.now(), bio: "", avatar: null, isBanned: false, isMuted: false });
+  DB_DATA.users.push({ name, family, fatherName, phone, id: Date.now(), bio: "", avatar: null, isBanned: false, isMuted: false });
   const ok = await saveData();
   if (!ok) return authMsg.innerHTML = '<div class="msg err">ثبت‌نام ذخیره نشد! دوباره تلاش کن.</div>';
   authMsg.innerHTML = '<div class="msg ok">ثبت‌نام موفق! حالا وارد شو.</div>';
   loginPhone.value = phone;
-  regName.value = regFamily.value = regPhone.value = "";
+  regName.value = regFamily.value = regPhone.value = regFather.value = "";
 }
 
 function login() {
@@ -230,6 +284,8 @@ function login() {
 
 function logout() {
   if (banCheckInterval) { clearInterval(banCheckInterval); banCheckInterval = null; }
+  const modal = document.getElementById("fatherModal");
+  if (modal) modal.remove();
   currentUser = null; isTeacher = false; activeTab = "news"; activeChat = "public"; viewingExamId = null;
   localStorage.removeItem("cls_current");
   app.classList.add("hidden"); authPage.classList.remove("hidden");
@@ -243,6 +299,9 @@ async function showApp() {
   const fresh = DB_DATA.users.find(x => x.phone === currentUser.phone);
   if (fresh) currentUser = fresh;
   renderTabs(); renderContent();
+
+  // چک اسم پدر — اگر ننوشته باشه، مودال میاد
+  checkFatherName();
 
   if (banCheckInterval) { clearInterval(banCheckInterval); banCheckInterval = null; }
   if (!isTeacher) {
@@ -312,6 +371,7 @@ function viewOtherProfile(phone) {
     <h2>👤 پروفایل کاربر</h2>
     <div class="avatar-display ${getAvatar(u).bg}">${getAvatar(u).icon}</div>
     <p style="text-align:center; margin-bottom:5px;"><b>${u.name} ${u.family}</b></p>
+    <p style="text-align:center; font-size:13px; margin-bottom:5px; color:#888;">نام پدر: ${u.fatherName || "نامشخص"}</p>
     <p style="text-align:center; font-size:13px; margin-bottom:20px; color:#888;">شماره تماس: ${maskPhone(u.phone)}</p>
     <h3>درباره من:</h3>
     <p style="background:rgba(0,0,0,0.2); padding:10px; border-radius:8px; font-style:italic;">${u.bio || "این کاربر چیزی درباره خودش ننوشته است."}</p>
@@ -329,6 +389,7 @@ function renderProfile() {
     <h2>👤 پروفایل من</h2>
     <div class="avatar-display ${getAvatar(me).bg}">${getAvatar(me).icon}</div>
     <p style="text-align:center; margin-bottom:5px;"><b>${me.name} ${me.family}</b></p>
+    <p style="text-align:center; font-size:13px; margin-bottom:5px;">نام پدر: ${me.fatherName || "نامشخص"}</p>
     <p style="text-align:center; font-size:13px; margin-bottom:20px;">${me.phone}</p>
     
     <h3>آواتار خود را انتخاب کنید:</h3>
@@ -378,7 +439,7 @@ function renderTeacherPanel() {
     if (u.phone === currentUser.phone) return "";
     let status = u.isBanned ? "<span style='color:#e74c3c'>(مسدود)</span>" : (u.isMuted ? "<span style='color:#f39c12'>(سکوت)</span>" : "<span style='color:#2ecc71'>(فعال)</span>");
     return `<div class="list-item">
-      <span>${u.name} ${u.family} ${status}</span>
+      <span>${u.name} ${u.family} ${status}<br><small style="color:#888;">نام پدر: ${u.fatherName || "نامشخص"}</small></span>
       <div class="row">
         <button class="small warning" onclick="toggleMute('${u.phone}')">${u.isMuted ? 'آن‌میوت' : 'سکوت'}</button>
         <button class="small danger" onclick="toggleBan('${u.phone}')">${u.isBanned ? 'آن‌بن' : 'بن'}</button>
