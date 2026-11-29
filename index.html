@@ -115,7 +115,6 @@
   .strength-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.1); margin-bottom: 12px; overflow: hidden; }
   .strength-fill { height: 100%; width: 0%; transition: all 0.3s; border-radius: 3px; }
   
-  /* اصلاح چت در موبایل */
   @media (max-width: 600px) {
     .chat-layout { grid-template-columns: 1fr !important; }
   }
@@ -141,7 +140,6 @@
       <input id="loginCaptcha" placeholder="حاصل جمع را وارد کنید" type="number" inputmode="numeric">
       <button onclick="login()" class="success" id="loginBtn">ورود به سایت</button>
       <button onclick="showForgotPassword()" class="ghost small" style="width:100%; margin-top:8px;">🔑 رمزمو یادم رفت</button>
-      <p style="margin-top:12px; font-size:12px; color:#888; text-align:center;">🔒 ورود امن با رمز عبور و کپچا</p>
     </div>
 
     <div id="registerSection" class="hidden">
@@ -214,6 +212,7 @@ let viewingExamId = null;
 let banCheckInterval = null;
 let sessionTimer = null;
 let lastMessageTime = 0;
+let autoUpdateInterval = null; // <-- متغیر برای آپدیت خودکار
 
 let regTemp = { name: "", family: "", fatherName: "", phone: "", passwordHash: "" };
 let regOtpCode = "";
@@ -503,6 +502,7 @@ async function resetPassword() {
 function logout() {
   if (banCheckInterval) { clearInterval(banCheckInterval); banCheckInterval = null; }
   if (sessionTimer) { clearTimeout(sessionTimer); sessionTimer = null; }
+  if (autoUpdateInterval) { clearInterval(autoUpdateInterval); autoUpdateInterval = null; }
   const modal = document.getElementById("fatherModal");
   if (modal) modal.remove();
   currentUser = null; isTeacher = false; activeTab = "news"; activeChat = "public"; viewingExamId = null;
@@ -569,13 +569,21 @@ function changeTheme(themeName) {
   renderContent(); 
 }
 
-async function loadData() {
-  document.getElementById("authMsg").innerHTML = '<div class="msg ok">در حال دریافت اطلاعات...</div>';
+async function loadData(silent = false) {
+  if (!silent) document.getElementById("authMsg").innerHTML = '<div class="msg ok">در حال دریافت اطلاعات...</div>';
   try {
     const res = await fetch(API_URL + "/latest", { headers: { "X-Master-Key": API_KEY } });
     const data = await res.json();
     if (data.record && data.record.users) { 
-      DB_DATA = data.record; 
+      // ادغام اطلاعات سرور با اطلاعات محلی برای جلوگیری از پاک شدن کاربران جدید
+      if (silent) {
+        data.record.users.forEach(u => {
+          if (!DB_DATA.users.find(x => x.phoneHash === u.phoneHash)) DB_DATA.users.push(u);
+        });
+        if (data.record.chat.length >= DB_DATA.chat.length) DB_DATA.chat = data.record.chat;
+      } else {
+        DB_DATA = data.record; 
+      }
       if(!DB_DATA.attendance) DB_DATA.attendance = {};
       if(!DB_DATA.news) DB_DATA.news = {};
       if(!DB_DATA.exams) DB_DATA.exams = [];
@@ -584,9 +592,9 @@ async function loadData() {
       if(!DB_DATA.groups) DB_DATA.groups = [];
       if(!DB_DATA.creatorBio) DB_DATA.creatorBio = "";
     }
-    document.getElementById("authMsg").innerHTML = '';
+    if (!silent) document.getElementById("authMsg").innerHTML = '';
   } catch (e) {
-    document.getElementById("authMsg").innerHTML = '<div class="msg err">خطا در ارتباط با سرور! اینترنت را چک کن.</div>';
+    if (!silent) document.getElementById("authMsg").innerHTML = '<div class="msg err">خطا در ارتباط با سرور! اینترنت را چک کن.</div>';
   }
 }
 
@@ -618,6 +626,8 @@ async function showApp() {
   startSessionTimer();
 
   if (banCheckInterval) { clearInterval(banCheckInterval); banCheckInterval = null; }
+  if (autoUpdateInterval) { clearInterval(autoUpdateInterval); autoUpdateInterval = null; }
+
   if (!isTeacher) {
     banCheckInterval = setInterval(async () => {
       if (!currentUser || isTeacher) return;
@@ -633,6 +643,18 @@ async function showApp() {
       } catch (e) {}
     }, 10000);
   }
+
+  // سیستم آپدیت خودکار و لحظه‌ای کل سایت (هر ۴ ثانیه)
+  autoUpdateInterval = setInterval(async () => {
+    await loadData(true);
+    if (activeTab === "chat") {
+        renderChat(); // فقط چت را آپدیت کن تا تایپ کردن خراب نشود
+    } else if (activeTab === "attendance") {
+        renderAttendance();
+    } else if (activeTab === "teacher") {
+        renderTeacherPanel();
+    }
+  }, 4000);
 }
 
 function renderTabs() {
@@ -874,10 +896,7 @@ async function deleteExam(id) { if (!confirm("مطمئنی می‌خوای ای�
 async function saveExamResult(examId, phoneHash) { const exam = DB_DATA.exams.find(e => e.id === examId); if (!exam) return; const scoreVal = document.getElementById(`score_${examId}_${phoneHash}`).value.trim(); const noteVal = sanitize(document.getElementById(`note_${examId}_${phoneHash}`).value.trim()); let resultIndex = exam.results.findIndex(r => r.phoneHash === phoneHash); const oldResult = resultIndex !== -1 ? { ...exam.results[resultIndex] } : null; if (resultIndex !== -1) { exam.results[resultIndex].score = scoreVal; exam.results[resultIndex].note = noteVal; } else { exam.results.push({ phoneHash: phoneHash, score: scoreVal, note: noteVal }); } const ok = await saveData(); if (!ok) { if (oldResult) exam.results[resultIndex] = oldResult; else exam.results = exam.results.filter(r => r.phoneHash !== phoneHash); return; } alert("✅ نمره و یادداشت ذخیره شد."); }
 
 function renderChat() { 
-  const users = DB_DATA.users; 
-  const groups = DB_DATA.groups || []; 
-  const others = users.filter(u => u.phoneHash !== currentUser.phoneHash);
-  
+  const users = DB_DATA.users; const groups = DB_DATA.groups || []; const others = users.filter(u => u.phoneHash !== currentUser.phoneHash);
   let convList = `<div class="group-item ${activeChat==='public'?'active':''}" onclick="openChat('public')"><span>🌐 چت عمومی</span></div>`;
   convList += `<div class="section-title">👥 گروه‌ها</div>`;
   convList += groups.map(g => `<div class="group-item ${activeChat==='group:'+g.id?'active':''}" onclick="openChat('group:${g.id}')"><span>👥 ${g.name}</span></div>`).join("") || "<p style='font-size:13px;'>گروهی نیست</p>";
@@ -887,19 +906,9 @@ function renderChat() {
   
   let msgsHtml = ""; let title = ""; const allMsgs = DB_DATA.chat || [];
   
-  if (activeChat === "public") { 
-    title = "🌐 چت عمومی"; 
-    msgsHtml = allMsgs.filter(m => !m.to && !m.group).map(m => renderMsg(m)).join(""); 
-  } else if (activeChat.startsWith("pv:")) { 
-    const other = activeChat.slice(3); 
-    const otherUser = users.find(x => x.phoneHash === other); 
-    title = "💬 چت خصوصی با " + (otherUser ? otherUser.name + " " + otherUser.family : "ناشناس"); 
-    msgsHtml = allMsgs.filter(m => (m.from === currentUser.phoneHash && m.to === other) || (m.from === other && m.to === currentUser.phoneHash)).map(m => renderMsg(m)).join(""); 
-  } else if (activeChat.startsWith("group:")) { 
-    const gid = activeChat.slice(6); 
-    const g = groups.find(x => x.id == gid); 
-    if (g) { title = "👥 " + g.name; msgsHtml = allMsgs.filter(m => m.group == g.id).map(m => renderMsg(m)).join(""); } 
-  }
+  if (activeChat === "public") { title = "🌐 چت عمومی"; msgsHtml = allMsgs.filter(m => !m.to && !m.group).map(m => renderMsg(m)).join(""); } 
+  else if (activeChat.startsWith("pv:")) { const other = activeChat.slice(3); const otherUser = users.find(x => x.phoneHash === other); title = "💬 چت خصوصی با " + (otherUser ? otherUser.name : "ناشناس"); msgsHtml = allMsgs.filter(m => (m.from === currentUser.phoneHash && m.to === other) || (m.from === other && m.to === currentUser.phoneHash)).map(m => renderMsg(m)).join(""); } 
+  else if (activeChat.startsWith("group:")) { const gid = activeChat.slice(6); const g = groups.find(x => x.id == gid); if (g) { title = "👥 " + g.name; msgsHtml = allMsgs.filter(m => m.group == g.id).map(m => renderMsg(m)).join(""); } }
   if (!msgsHtml) msgsHtml = "<p style='text-align:center'>هنوز پیامی نیست</p>";
 
   let inputHtml = "";
