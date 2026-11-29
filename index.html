@@ -81,7 +81,7 @@ let isTeacher = false;
 let activeTab = "news";
 let activeChat = "public";
 let DB_DATA = { users: [], news: {}, chat: [], support: [], grades: [], groups: [], attendance: {} };
-let selectedDate = new Date().toLocaleDateString('fa-IR'); // تاریخ امروز به شمسی
+let selectedDate = "1405/07/01"; // شروع سال تحصیلی
 
 async function loadData() {
   document.getElementById("authMsg").innerHTML = '<div class="msg ok">در حال دریافت اطلاعات...</div>';
@@ -184,21 +184,49 @@ function renderNews() {
   </div>`;
 }
 
-// ===== حضور و غیاب با قابلیت تاریخ =====
+// ===== حضور و غیاب =====
 function renderAttendance() {
-  // ساخت لیست تاریخ‌های موجود
   const att = DB_DATA.attendance || {};
-  const dates = Object.keys(att).sort().reverse(); // مرتب سازی نزولی
   
+  // ساخت لیست تاریخ‌های سال تحصیلی 1405-1406 (مهر تا اردیبهشت)
+  const months = [
+    { name: "مهر", days: 30 },
+    { name: "آبان", days: 30 },
+    { name: "آذر", days: 30 },
+    { name: "دی", days: 30 },
+    { name: "بهمن", days: 30 },
+    { name: "اسفند", days: 29 },
+    { name: "فروردین", days: 31 },
+    { name: "اردیبهشت", days: 31 }
+  ];
+  
+  let optionsHtml = "";
+  let monthCounter = 7; // مهر = ماه 7
+  
+  months.forEach(m => {
+    for(let d = 1; d <= m.days; d++) {
+       let mStr = monthCounter.toString().padStart(2, '0');
+       let dStr = d.toString().padStart(2, '0');
+       let dateStr = `1405/${mStr}/${dStr}`;
+       let label = `${d} ${m.name}`;
+       optionsHtml += `<option value="${dateStr}" ${selectedDate === dateStr ? 'selected' : ''}>${label}</option>`;
+    }
+    monthCounter++;
+    if(monthCounter === 13) monthCounter = 1; // سال جدید شمسی
+  });
+
   let dateSelector = `
     <div class="row" style="margin-bottom: 16px; background: #f0f0f0; padding: 10px; border-radius: 8px;">
-      <label style="font-weight:bold; color:#764ba2;">📅 انتخاب تاریخ:</label>
-      <input type="text" id="attDate" value="${selectedDate}" placeholder="مثلاً 1402/08/01" style="margin:0; flex:2; text-align:center;">
-      ${isTeacher ? `<button class="small" onclick="changeDate()">برو به این تاریخ</button>` : ''}
+      <label style="font-weight:bold; color:#764ba2;">📅 تاریخ را انتخاب کنید:</label>
+      <select id="attDate" onchange="changeDate()" style="margin:0; flex:1; font-weight:bold; cursor:pointer;">
+        ${optionsHtml}
+      </select>
     </div>`;
     
-  if (dates.length > 0) {
-    dateSelector += `<div style="margin-bottom:16px; font-size:13px;">تاریخ‌های ثبت شده: ` + dates.map(d => `<span class="badge" style="cursor:pointer; margin:2px;" onclick="setDate('${d}')">${d}</span>`).join("") + `</div>`;
+  // نشان دادن تاریخ‌های ثبت شده
+  const savedDates = Object.keys(att).sort().reverse();
+  if (savedDates.length > 0) {
+    dateSelector += `<div style="margin-bottom:16px; font-size:13px;">تاریخ‌های ثبت شده (برای دیدن کلیک کنید): <br> ` + savedDates.map(d => `<span class="badge" style="cursor:pointer; margin:4px; display:inline-block;" onclick="setDate('${d}')">${d}</span>`).join("") + `</div>`;
   }
 
   const users = DB_DATA.users;
@@ -215,7 +243,7 @@ function renderAttendance() {
 }
 
 function changeDate() {
-  const newDate = document.getElementById("attDate").value.trim();
+  const newDate = document.getElementById("attDate").value;
   if(newDate) { selectedDate = newDate; renderAttendance(); }
 }
 function setDate(d) { selectedDate = d; renderAttendance(); }
