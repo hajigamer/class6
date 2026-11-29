@@ -6,72 +6,30 @@
 <title>کلاس خانم افضلی</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, sans-serif; }
-  
-  /* پس زمینه خفن با گرادیانت متحرک */
-  body { 
-    background: linear-gradient(-45deg, #1e3c72, #2a5298, #6a11cb, #2575fc);
-    background-size: 400% 400%;
-    animation: gradientBG 15s ease infinite;
-    background-attachment: fixed;
-    min-height: 100vh; 
-    padding: 20px; 
-    color: #333; 
-  }
-  
-  @keyframes gradientBG {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-
+  body { background: linear-gradient(-45deg, #1e3c72, #2a5298, #6a11cb, #2575fc); background-size: 400% 400%; animation: gradientBG 15s ease infinite; background-attachment: fixed; min-height: 100vh; padding: 20px; color: #333; }
+  @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
   .container { max-width: 900px; margin: 0 auto; }
-  
-  /* افکت شیشه ای برای کارت ها */
-  .card { 
-    background: rgba(255, 255, 255, 0.85); 
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 20px; 
-    padding: 24px; 
-    margin-bottom: 20px; 
-    box-shadow: 0 15px 35px rgba(0,0,0,0.2); 
-  }
-  
-  h1 { 
-    text-align: center; 
-    color: #fff; 
-    text-shadow: 0 4px 15px rgba(0,0,0,0.5); 
-    margin-bottom: 24px; 
-    font-size: 36px; 
-    font-weight: bold;
-  }
-  
+  .card { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 20px; padding: 24px; margin-bottom: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); }
+  h1 { text-align: center; color: #fff; text-shadow: 0 4px 15px rgba(0,0,0,0.5); margin-bottom: 24px; font-size: 36px; font-weight: bold; }
   h2 { color: #4a148c; margin-bottom: 16px; font-size: 20px; }
   h3 { color: #4a148c; margin: 16px 0 8px; font-size: 16px; }
-  
   input, textarea, button, select { font-family: Tahoma; }
   input, textarea, select { width: 100%; padding: 12px; border: 2px solid rgba(0,0,0,0.1); border-radius: 10px; margin-bottom: 12px; font-size: 14px; background: rgba(255,255,255,0.9); }
   input:focus, textarea:focus, select:focus { outline: none; border-color: #764ba2; }
-  
   button { background: linear-gradient(135deg, #764ba2, #667eea); color: white; border: none; padding: 12px 24px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: bold; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 15px rgba(118,75,162,0.4); }
   button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(118,75,162,0.6); }
   button.small { padding: 6px 12px; font-size: 12px; }
   button.danger { background: linear-gradient(135deg, #e74c3c, #c0392b); box-shadow: 0 4px 15px rgba(231,76,60,0.4); }
   button.success { background: linear-gradient(135deg, #27ae60, #2ecc71); box-shadow: 0 4px 15px rgba(39,174,96,0.4); }
-  
   .hidden { display: none; }
   .tab-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
   .tab-bar button { flex: 1; min-width: 90px; background: rgba(255,255,255,0.7); color: #4a148c; box-shadow: none; }
   .tab-bar button.active { background: #4a148c; color: white; }
-  
   .msg { padding: 10px; border-radius: 8px; margin-bottom: 12px; font-size: 14px; }
   .msg.ok { background: #d4edda; color: #155724; }
   .msg.err { background: #f8d7da; color: #721c24; }
-  
   .list-item { padding: 12px; border-bottom: 1px solid rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
   .list-item:last-child { border-bottom: none; }
-  
   .chat-box { height: 320px; overflow-y: auto; background: rgba(255,255,255,0.5); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
   .chat-msg { padding: 8px 12px; border-radius: 10px; margin-bottom: 8px; max-width: 85%; }
   .chat-msg.mine { background: linear-gradient(135deg, #764ba2, #667eea); color: white; margin-right: auto; margin-left: 0; }
@@ -80,7 +38,6 @@
   .chat-msg .time { font-size: 10px; opacity: 0.7; margin-top: 4px; text-align: left; }
   .chat-msg.answer { background: #d4edda; border-right: 4px solid #27ae60; }
   .chat-msg.question { background: #fff3cd; border-right: 4px solid #f39c12; }
-  
   .badge { background: #4a148c; color: white; padding: 3px 10px; border-radius: 20px; font-size: 12px; }
   .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .row > input { margin-bottom: 0; flex: 1; min-width: 120px; }
@@ -88,8 +45,6 @@
   .group-item:hover { background: rgba(255,255,255,0.9); transform: scale(1.02); }
   .group-item.active { background: #4a148c; color: white; }
   .section-title { font-weight: bold; margin: 16px 0 8px; color: #4a148c; }
-  
-  /* استایل کارت های نمرات */
   .grades-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; margin-top: 15px; }
   .grade-card { background: white; border-radius: 12px; padding: 15px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid #764ba2; transition: 0.3s; position: relative; }
   .grade-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
@@ -263,23 +218,19 @@ function renderNews() {
     <h2>📰 اخبار و تکالیف روز</h2>
     <div class="row" style="margin-bottom: 16px; background: rgba(255,255,255,0.5); padding: 10px; border-radius: 8px;">
       <label style="font-weight:bold; color:#4a148c;">📅 تاریخ:</label>
-      <select id="newsDate" onchange="changeNewsDate()" style="margin:0; flex:1; font-weight:bold; cursor:pointer;">
-        ${getDateOptions()}
-      </select>
+      <select id="newsDate" onchange="changeNewsDate()" style="margin:0; flex:1; font-weight:bold; cursor:pointer;">${getDateOptions()}</select>
     </div>
     <div style="margin-bottom:12px;"><b>📚 درس‌های امروز:</b><p style="white-space:pre-wrap;color:#555;">${dayNews.lessons || "هنوز ثبت نشده"}</p></div>
     <div style="margin-bottom:12px;"><b>📝 تکالیف امروز:</b><p style="white-space:pre-wrap;color:#555;">${dayNews.homework || "هنوز ثبت نشده"}</p></div>
     <div><b>🎒 وسایل لازم برای فردا:</b><p style="white-space:pre-wrap;color:#555;">${dayNews.supplies || "هنوز ثبت نشده"}</p></div>
   </div>`;
 }
-
 function changeNewsDate() { selectedDate = document.getElementById("newsDate").value; renderNews(); }
 
 function renderAttendance() {
   const att = DB_DATA.attendance || {};
   const savedDates = Object.keys(att).sort().reverse();
-  let dateSelector = `
-    <div class="row" style="margin-bottom: 16px; background: rgba(255,255,255,0.5); padding: 10px; border-radius: 8px;">
+  let dateSelector = `<div class="row" style="margin-bottom: 16px; background: rgba(255,255,255,0.5); padding: 10px; border-radius: 8px;">
       <label style="font-weight:bold; color:#4a148c;">📅 تاریخ:</label>
       <select id="attDate" onchange="changeAttDate()" style="margin:0; flex:1; font-weight:bold; cursor:pointer;">${getDateOptions()}</select>
     </div>`;
@@ -295,7 +246,6 @@ function renderAttendance() {
   }).join("");
   contentEl.innerHTML = `<div class="card"><h2>📋 حضور و غیاب</h2>${dateSelector}<hr style="border:0; border-top:1px dashed #ccc; margin-bottom:16px;">${rows || "<p>کسی نیست</p>"}</div>`;
 }
-
 function changeAttDate() { selectedDate = document.getElementById("attDate").value; renderAttendance(); }
 function setAttDate(d) { selectedDate = d; renderAttendance(); }
 async function setAtt(phone, val) {
@@ -305,7 +255,6 @@ async function setAtt(phone, val) {
   await saveData(); renderAttendance();
 }
 
-// ===== نمرات (کارت های تفکیک شده برای همه درس ها) =====
 function renderGrades() {
   const grades = DB_DATA.grades || [];
   let html = "";
@@ -321,25 +270,21 @@ function renderGrades() {
   } else {
     const my = grades.filter(x => x.phone === currentUser.phone);
     html = `<h3>کارنامه من:</h3><div class="grades-grid">`;
-    
     SUBJECTS.forEach(sub => {
       const gradeObj = my.find(x => x.subject === sub);
       let icon = ICONS[sub] || "📝";
       let scoreHtml = gradeObj ? `<div class="grade-score">${gradeObj.score}</div>` : `<div class="grade-score empty">ثبت نشده</div>`;
-      
       html += `<div class="grade-card">
           <div class="grade-icon">${icon}</div>
           <div class="grade-subject">${sub}</div>
           ${scoreHtml}
         </div>`;
     });
-    
     html += `</div>`;
   }
   contentEl.innerHTML = `<div class="card"><h2>📊 نمرات</h2>${html}</div>`;
 }
 
-// ===== چت =====
 function renderChat() {
   const users = DB_DATA.users;
   const groups = DB_DATA.groups || [];
@@ -385,8 +330,7 @@ function renderChat() {
 function renderMsg(m) {
   const mine = m.from === currentUser.phone;
   const from = DB_DATA.users.find(u => u.phone === m.from);
-  let timeStr = "";
-  if(m.time) { timeStr = new Date(m.time).toLocaleTimeString('fa-IR', {hour: '2-digit', minute:'2-digit'}); }
+  let timeStr = ""; if(m.time) { timeStr = new Date(m.time).toLocaleTimeString('fa-IR', {hour: '2-digit', minute:'2-digit'}); }
   return `<div class="chat-msg ${mine?'mine':'other'}"><div class="name">${from ? from.name : "?"}</div>${m.text}<div class="time">${timeStr}</div></div>`;
 }
 function openChat(c) { activeChat = c; renderChat(); }
@@ -427,7 +371,6 @@ async function saveBio() {
   me.bio = bioInput.value; await saveData(); alert("✅ ذخیره شد!");
 }
 
-// ===== پنل معلم (با انتخاب اسم و درس) =====
 function renderTeacherPanel() {
   if (!isTeacher) {
     contentEl.innerHTML = `<div class="card"><h2>🔐 ورود معلم</h2><p style="margin-bottom:12px;color:#888">کد مخصوص را وارد کن:</p><input id="codeInput" placeholder="کد ورود" type="password"><button onclick="checkCode()">ورود</button></div>`;
@@ -484,4 +427,25 @@ async function addGrade() {
   const subject = document.getElementById("gSubject").value;
   const score = document.getElementById("gScore").value;
 
-  if (!phone) return alert("لطفاً یک دانش‌آموز را انتخاب کنید
+  if (!phone) return alert("لطفاً یک دانش‌آموز را انتخاب کنید.");
+  if (!score) return alert("لطفاً نمره را وارد کنید.");
+
+  const existingIndex = DB_DATA.grades.findIndex(x => x.phone === phone && x.subject === subject);
+  
+  if (existingIndex !== -1) {
+    DB_DATA.grades[existingIndex].score = Number(score);
+  } else {
+    DB_DATA.grades.push({ phone, subject, score: Number(score) });
+  }
+  
+  await saveData(); alert("✅ نمره با موفقیت ثبت/ویرایش شد!"); renderContent();
+}
+
+// ===== راه‌اندازی اولیه =====
+const authPage = document.getElementById("authPage");
+const app = document.getElementById("app");
+const authMsg = document.getElementById("authMsg");
+const currentUserEl = document.getElementById("currentUser");
+const teacherBadge = document.getElementById("teacherBadge");
+const tabsEl = document.getElementById("tabs");
+const content
