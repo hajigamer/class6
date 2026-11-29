@@ -1,1 +1,412 @@
-سلام
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سایت کلاس ششم</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, sans-serif; }
+  body { background: linear-gradient(135deg, #667eea, #764ba2); min-height: 100vh; padding: 20px; color: #333; }
+  .container { max-width: 900px; margin: 0 auto; }
+  .card { background: white; border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  h1 { text-align: center; color: white; margin-bottom: 24px; font-size: 28px; }
+  h2 { color: #764ba2; margin-bottom: 16px; font-size: 20px; }
+  h3 { color: #764ba2; margin: 16px 0 8px; font-size: 16px; }
+  input, textarea, button, select { font-family: Tahoma; }
+  input, textarea, select { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; margin-bottom: 12px; font-size: 14px; }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: #764ba2; }
+  button { background: #764ba2; color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: bold; }
+  button:hover { background: #5a3a7a; }
+  button.small { padding: 6px 12px; font-size: 12px; }
+  button.danger { background: #e74c3c; }
+  button.success { background: #27ae60; }
+  button.ghost { background: #eee; color: #333; }
+  .hidden { display: none; }
+  .tab-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .tab-bar button { flex: 1; min-width: 90px; background: white; color: #764ba2; }
+  .tab-bar button.active { background: #764ba2; color: white; }
+  .msg { padding: 10px; border-radius: 8px; margin-bottom: 12px; font-size: 14px; }
+  .msg.ok { background: #d4edda; color: #155724; }
+  .msg.err { background: #f8d7da; color: #721c24; }
+  .list-item { padding: 12px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .list-item:last-child { border-bottom: none; }
+  .chat-box { height: 320px; overflow-y: auto; background: #f7f7f7; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+  .chat-msg { padding: 8px 12px; border-radius: 8px; margin-bottom: 8px; max-width: 85%; }
+  .chat-msg.mine { background: #764ba2; color: white; margin-right: auto; margin-left: 0; }
+  .chat-msg.other { background: white; margin-left: auto; margin-right: 0; }
+  .chat-msg .name { font-weight: bold; font-size: 11px; opacity: 0.8; margin-bottom: 4px; }
+  .chat-msg .time { font-size: 10px; opacity: 0.6; margin-top: 4px; text-align: left; }
+  .chat-msg.answer { background: #d4edda; border-right: 4px solid #27ae60; }
+  .chat-msg.question { background: #fff3cd; border-right: 4px solid #f39c12; }
+  .badge { background: #764ba2; color: white; padding: 3px 10px; border-radius: 20px; font-size: 12px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .row > input { margin-bottom: 0; flex: 1; min-width: 120px; }
+  .group-item { padding: 10px; background: #f7f7f7; border-radius: 8px; margin-bottom: 8px; cursor: pointer; display: flex; justify-content: space-between; }
+  .group-item:hover { background: #ede4f3; }
+  .group-item.active { background: #764ba2; color: white; }
+  .section-title { font-weight: bold; margin: 16px 0 8px; color: #764ba2; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>📚 سایت کلاس ششم</h1>
+
+  <div id="authPage" class="card">
+    <h2>ثبت‌نام / ورود</h2>
+    <div id="authMsg"></div>
+    <input id="regName" placeholder="نام">
+    <input id="regFamily" placeholder="نام خانوادگی">
+    <input id="regPhone" placeholder="شماره تماس" type="tel">
+    <button onclick="register()">ثبت‌نام</button>
+    <p style="margin-top:16px; font-size:13px; color:#888;">قبلاً ثبت‌نام کردی؟ با شماره‌ات وارد شو:</p>
+    <input id="loginPhone" placeholder="شماره تماس" type="tel">
+    <button onclick="login()" class="success">ورود</button>
+  </div>
+
+  <div id="app" class="hidden">
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <span>👋 خوش آمدی، <b id="currentUser"></b> <span id="teacherBadge" class="badge hidden">معلم</span></span>
+      <button onclick="logout()" class="danger small">خروج</button>
+    </div>
+    <div class="tab-bar" id="tabs"></div>
+    <div id="content"></div>
+  </div>
+</div>
+
+<script>
+const TEACHER_CODE = "3242353#$@389234ٌٍ،4قث";
+const DB = {
+  get(k) { try { return JSON.parse(localStorage.getItem("cls_" + k)) || []; } catch { return []; } },
+  set(k, v) { localStorage.setItem("cls_" + k, JSON.stringify(v)); },
+  getObj(k) { try { return JSON.parse(localStorage.getItem("cls_" + k)) || {}; } catch { return {}; } },
+  setObj(k, v) { localStorage.setItem("cls_" + k, JSON.stringify(v)); }
+};
+let currentUser = null;
+let isTeacher = false;
+let activeTab = "news";
+let activeChat = "public"; // public | pv:{phone} | group:{id}
+
+function esc(s){ return (s||"").replace(/[<>&"]/g, c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c])); }
+function fullName(u){ return u.name + " " + u.family; }
+function getUser(phone){ return DB.get("users").find(u=>u.phone===phone); }
+
+// ===== Auth =====
+function register() {
+  const name = regName.value.trim(), family = regFamily.value.trim(), phone = regPhone.value.trim();
+  if (!name || !family || !phone) return authMsg.innerHTML = '<div class="msg err">همه فیلدها را پر کن!</div>';
+  const users = DB.get("users");
+  if (users.find(u => u.phone === phone)) return authMsg.innerHTML = '<div class="msg err">این شماره قبلاً ثبت‌نام کرده!</div>';
+  users.push({ name, family, phone, id: Date.now(), bio: "" });
+  DB.set("users", users);
+  authMsg.innerHTML = '<div class="msg ok">ثبت‌نام موفق! حالا وارد شو.</div>';
+  loginPhone.value = phone;
+  regName.value = regFamily.value = regPhone.value = "";
+}
+function login() {
+  const phone = loginPhone.value.trim();
+  const u = getUser(phone);
+  if (!u) return authMsg.innerHTML = '<div class="msg err">کاربری با این شماره پیدا نشد!</div>';
+  currentUser = u;
+  localStorage.setItem("cls_current", phone);
+  // اگر این کاربر قبلاً اولین بار کد معلم را زده، معلم بماند
+  const teacherOwner = localStorage.getItem("cls_teacher_owner");
+  isTeacher = (teacherOwner === phone);
+  showApp();
+}
+function logout() {
+  currentUser = null; isTeacher = false; activeTab="news"; activeChat="public";
+  localStorage.removeItem("cls_current");
+  app.classList.add("hidden"); authPage.classList.remove("hidden");
+}
+function showApp() {
+  authPage.classList.add("hidden"); app.classList.remove("hidden");
+  currentUserEl.textContent = fullName(currentUser);
+  teacherBadge.classList.toggle("hidden", !isTeacher);
+  renderTabs(); renderContent();
+}
+
+// ===== Tabs =====
+function renderTabs() {
+  const tabs = [
+    { id: "news", label: "📰 اخبار" },
+    { id: "attendance", label: "📋 حضور" },
+    { id: "grades", label: "📊 نمرات" },
+    { id: "chat", label: "💬 چت" },
+    { id: "support", label: "🆘 پشتیبانی" },
+    { id: "profile", label: "👤 پروفایل" },
+    { id: "teacher", label: "🔐 پنل معلم" }
+  ];
+  tabsEl.innerHTML = tabs.map(t =>
+    `<button onclick="switchTab('${t.id}')" class="${activeTab===t.id?'active':''}">${t.label}</button>`
+  ).join("");
+}
+function switchTab(id) { activeTab = id; renderTabs(); renderContent(); }
+
+function renderContent() {
+  contentEl.innerHTML = "";
+  switch(activeTab) {
+    case "news": renderNews(); break;
+    case "attendance": renderAttendance(); break;
+    case "grades": renderGrades(); break;
+    case "chat": renderChat(); break;
+    case "support": renderSupport(); break;
+    case "profile": renderProfile(); break;
+    case "teacher": renderTeacherPanel(); break;
+  }
+}
+
+// ===== News =====
+function renderNews() {
+  const news = DB.getObj("news");
+  contentEl.innerHTML = `<div class="card">
+    <h2>📰 اخبار روز</h2>
+    <div style="margin-bottom:12px;"><b>📚 درس‌های امروز:</b><p style="white-space:pre-wrap;color:#555;">${esc(news.lessons)||"هنوز ثبت نشده"}</p></div>
+    <div style="margin-bottom:12px;"><b>📝 تکالیف امروز:</b><p style="white-space:pre-wrap;color:#555;">${esc(news.homework)||"هنوز ثبت نشده"}</p></div>
+    <div><b>🎒 وسایل لازم برای فردا:</b><p style="white-space:pre-wrap;color:#555;">${esc(news.supplies)||"هنوز ثبت نشده"}</p></div>
+  </div>`;
+}
+
+// ===== Attendance =====
+function renderAttendance() {
+  const att = DB.getObj("attendance");
+  const users = DB.get("users");
+  if (!users.length) return contentEl.innerHTML = `<div class="card"><h2>📋 حضور و غیاب</h2><p>هنوز کسی ثبت‌نام نکرده</p></div>`;
+  const rows = users.map(u => {
+    const s = att[u.phone];
+    const label = s === true ? "✅ حاضر" : s === false ? "❌ غایب" : "⏳ نامشخص";
+    const btns = isTeacher ? `<button class="small success" onclick="setAtt('${u.phone}',true)">حاضر</button> <button class="small danger" onclick="setAtt('${u.phone}',false)">غایب</button>` : "";
+    return `<div class="list-item"><span>${esc(fullName(u))}</span><span class="row"><span>${label}</span>${btns}</span></div>`;
+  }).join("");
+  contentEl.innerHTML = `<div class="card"><h2>📋 حضور و غیاب</h2>${rows}</div>`;
+}
+function setAtt(phone, val) {
+  if (!isTeacher) return alert("فقط معلم!");
+  const att = DB.getObj("attendance"); att[phone] = val; DB.setObj("attendance", att); renderContent();
+}
+
+// ===== Grades =====
+function renderGrades() {
+  const grades = DB.get("grades");
+  let rows;
+  if (isTeacher) {
+    const users = DB.get("users");
+    rows = users.map(u => {
+      const g = grades.filter(x => x.phone === u.phone);
+      return `<div class="list-item"><span>${esc(fullName(u))}</span><span>${g.map(x=>`${esc(x.subject)}: ${x.score}`).join(" | ") || "بدون نمره"}</span></div>`;
+    }).join("");
+  } else {
+    const my = grades.filter(x => x.phone === currentUser.phone);
+    rows = my.length ? my.map(x => `<div class="list-item"><span>${esc(x.subject)}</span><span class="badge">${x.score}</span></div>`).join("") : "<p>هنوز نمره‌ای نداری</p>";
+  }
+  contentEl.innerHTML = `<div class="card"><h2>📊 نمرات</h2>${rows}</div>`;
+}
+
+// ===== Chat کامل: عمومی + PV + گروه =====
+function renderChat() {
+  const users = DB.get("users");
+  const groups = DB.get("groups");
+  const others = users.filter(u => u.phone !== currentUser.phone);
+
+  // لیست مکالمه‌ها
+  let convList = `<div class="group-item ${activeChat==='public'?'active':''}" onclick="openChat('public')">
+      <span>🌐 چت عمومی</span></div>`;
+  convList += `<div class="section-title">👥 گروه‌ها</div>`;
+  convList += groups.map(g => `<div class="group-item ${activeChat==='group:'+g.id?'active':''}" onclick="openChat('group:${g.id}')"><span>👥 ${esc(g.name)}</span><span class="small">${g.members.length} عضو</span></div>`).join("") || "<p style='font-size:13px;color:#888'>گروهی نیست</p>";
+  convList += `<div class="row" style="margin-top:8px"><input id="newGroupName" placeholder="اسم گروه جدید" style="margin:0"><button class="small" onclick="createGroup()">+ گروه</button></div>`;
+
+  convList += `<div class="section-title">💬 چت خصوصی</div>`;
+  convList += others.map(u => `<div class="group-item ${activeChat==='pv:'+u.phone?'active':''}" onclick="openChat('pv:${u.phone}')"><span>${esc(fullName(u))}</span></div>`).join("") || "<p style='font-size:13px;color:#888'>کسی نیست</p>";
+
+  // پیام‌های مکالمه فعال
+  let msgsHtml = "";
+  let title = "";
+  if (activeChat === "public") {
+    title = "🌐 چت عمومی (همه اعضا)";
+    msgsHtml = DB.get("chat").map(m => renderMsg(m)).join("");
+  } else if (activeChat.startsWith("pv:")) {
+    const other = activeChat.slice(3);
+    const otherUser = getUser(other);
+    title = "💬 چت خصوصی با " + (otherUser ? esc(fullName(otherUser)) : "?");
+    msgsHtml = DB.get("chat").filter(m =>
+      (m.from === currentUser.phone && m.to === other) ||
+      (m.from === other && m.to === currentUser.phone)
+    ).map(m => renderMsg(m)).join("");
+  } else if (activeChat.startsWith("group:")) {
+    const gid = activeChat.slice(6);
+    const g = DB.get("groups").find(x => x.id == gid);
+    if (g) {
+      title = "👥 " + esc(g.name);
+      msgsHtml = DB.get("chat").filter(m => m.group === g.id).map(m => renderMsg(m)).join("");
+    }
+  }
+  if (!msgsHtml) msgsHtml = "<p style='color:#888;text-align:center'>هنوز پیامی نیست</p>";
+
+  contentEl.innerHTML = `<div class="card">
+    <h2>💬 چت</h2>
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:12px" class="chat-layout">
+      <div style="background:#fafafa;padding:8px;border-radius:8px;max-height:420px;overflow-y:auto">${convList}</div>
+      <div>
+        <h3>${title}</h3>
+        <div class="chat-box" id="chatBox">${msgsHtml}</div>
+        <div class="row"><input id="chatInput" placeholder="پیامت..." style="margin:0" onkeypress="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">ارسال</button></div>
+      </div>
+    </div>
+  </div>`;
+  const box = document.getElementById("chatBox");
+  if (box) box.scrollTop = box.scrollHeight;
+}
+function renderMsg(m) {
+  const mine = m.from === currentUser.phone;
+  const from = getUser(m.from);
+  const name = from ? fullName(from) : "?";
+  const t = new Date(m.time).toLocaleTimeString("fa-IR", {hour:"2-digit",minute:"2-digit"});
+  return `<div class="chat-msg ${mine?'mine':'other'}"><div class="name">${esc(name)}</div>${esc(m.text)}<div class="time">${t}</div></div>`;
+}
+function openChat(c) { activeChat = c; renderChat(); }
+function sendChat() {
+  const t = chatInput.value.trim(); if (!t) return;
+  const msg = { from: currentUser.phone, text: t, time: Date.now() };
+  if (activeChat === "public") { /* عمومی */ }
+  else if (activeChat.startsWith("pv:")) msg.to = activeChat.slice(3);
+  else if (activeChat.startsWith("group:")) msg.group = activeChat.slice(6);
+  const msgs = DB.get("chat"); msgs.push(msg); DB.set("chat", msgs);
+  renderChat();
+}
+function createGroup() {
+  const name = newGroupName.value.trim(); if (!name) return alert("اسم گروه را بنویس");
+  const users = DB.get("users");
+  const members = users.map(u => u.phone); // فعلاً همه عضو
+  const groups = DB.get("groups");
+  groups.push({ id: Date.now(), name, members, owner: currentUser.phone });
+  DB.set("groups", groups); renderChat();
+}
+
+// ===== پشتیبانی (سؤال + جواب توسط معلم/پشتیبان) =====
+function renderSupport() {
+  const msgs = DB.get("support");
+  // پشتیبان = اولین نفری که کد معلم را زده (teacher_owner)
+  const owner = localStorage.getItem("cls_teacher_owner");
+  const isSupporter = owner && owner === currentUser.phone;
+  const html = msgs.map(m => {
+    if (m.type === "q") {
+      const u = getUser(m.from);
+      const answered = msgs.some(x => x.type === "a" && x.replyTo === m.id);
+      return `<div class="chat-msg question"><div class="name">❓ ${esc(u?fullName(u):"?")}</div>${esc(m.text)}
+        ${answered ? "" : isSupporter ? `<div class="row" style="margin-top:8px"><input id="ans_${m.id}" placeholder="جواب..." style="margin:0;padding:6px"><button class="small" onclick="answerSupport(${m.id})">پاسخ</button></div>` : `<div class="time">⏳ در انتظار پاسخ</div>`}
+      </div>`;
+    } else {
+      const u = getUser(m.from);
+      return `<div class="chat-msg answer"><div class="name">✅ پاسخ ${esc(u?fullName(u):"پشتیبان")}</div>${esc(m.text)}</div>`;
+    }
+  }).join("") || "<p style='color:#888'>هنوز سؤالی پرسیده نشده</p>";
+
+  contentEl.innerHTML = `<div class="card"><h2>🆘 پشتیبانی</h2>
+    <p style="font-size:13px;color:#888;margin-bottom:8px">${isSupporter ? "✅ شما پشتیبان هستید — می‌توانید به سؤال‌ها پاسخ دهید" : "سؤالت را بپرس، پشتیبان جواب می‌دهد"}</p>
+    <div class="chat-box" id="supportBox">${html}</div>
+    <div class="row"><input id="supportInput" placeholder="سؤالت..." style="margin:0" onkeypress="if(event.key==='Enter')sendSupport()"><button onclick="sendSupport()">ارسال سؤال</button></div>
+  </div>`;
+  const b = document.getElementById("supportBox"); if (b) b.scrollTop = b.scrollHeight;
+}
+function sendSupport() {
+  const t = supportInput.value.trim(); if (!t) return;
+  const msgs = DB.get("support");
+  msgs.push({ id: Date.now(), type: "q", from: currentUser.phone, text: t, time: Date.now() });
+  DB.set("support", msgs); renderSupport();
+}
+function answerSupport(qid) {
+  const inp = document.getElementById("ans_" + qid);
+  const t = inp.value.trim(); if (!t) return;
+  const msgs = DB.get("support");
+  msgs.push({ id: Date.now(), type: "a", replyTo: qid, from: currentUser.phone, text: t, time: Date.now() });
+  DB.set("support", msgs); renderSupport();
+}
+
+// ===== Profile =====
+function renderProfile() {
+  const me = getUser(currentUser.phone);
+  contentEl.innerHTML = `<div class="card"><h2>👤 پروفایل من</h2>
+    <p style="margin-bottom:8px"><b>نام:</b> ${esc(me.name)} ${esc(me.family)}</p>
+    <p style="margin-bottom:12px"><b>شماره:</b> ${esc(me.phone)}</p>
+    <b>درباره من:</b><textarea id="bioInput" rows="4" style="margin-top:8px">${esc(me.bio)}</textarea>
+    <button onclick="saveBio()">💾 ذخیره</button></div>`;
+}
+function saveBio() {
+  const users = DB.get("users");
+  const me = users.find(u => u.phone === currentUser.phone);
+  me.bio = bioInput.value; DB.set("users", users); currentUser = me; alert("✅ ذخیره شد!");
+}
+
+// ===== پنل معلم =====
+function renderTeacherPanel() {
+  if (!isTeacher) {
+    contentEl.innerHTML = `<div class="card"><h2>🔐 ورود معلم</h2>
+      <p style="margin-bottom:12px;color:#888">کد مخصوص را وارد کن:</p>
+      <input id="codeInput" placeholder="کد ورود" type="password">
+      <button onclick="checkCode()">ورود</button></div>`;
+    return;
+  }
+  const news = DB.getObj("news");
+  contentEl.innerHTML = `<div class="card"><h2>🔐 پنل معلم</h2>
+    <div class="msg ok">✅ شما معلم/پشتیبان هستید</div>
+    <h3>📰 ویرایش اخبار</h3>
+    <label>درس‌های امروز:</label><textarea id="tLessons" rows="2">${esc(news.lessons)}</textarea>
+    <label>تکالیف امروز:</label><textarea id="tHomework" rows="2">${esc(news.homework)}</textarea>
+    <label>وسایل فردا:</label><textarea id="tSupplies" rows="2">${esc(news.supplies)}</textarea>
+    <button onclick="saveNews()">💾 ذخیره اخبار</button>
+
+    <h3>📊 ثبت نمره</h3>
+    <input id="gPhone" placeholder="شماره دانش‌آموز">
+    <input id="gSubject" placeholder="درس">
+    <input id="gScore" placeholder="نمره" type="number">
+    <button onclick="addGrade()">افزودن نمره</button>
+  </div>`;
+}
+function checkCode() {
+  if (codeInput.value === TEACHER_CODE) {
+    // فقط اولین نفر مالک می‌شود
+    if (!localStorage.getItem("cls_teacher_owner")) {
+      localStorage.setItem("cls_teacher_owner", currentUser.phone);
+      alert("✅ شما اولین نفر هستید و حالا پشتیبان و معلم شدید!");
+    } else if (localStorage.getItem("cls_teacher_owner") === currentUser.phone) {
+      alert("✅ خوش آمدی معلم!");
+    } else {
+      alert("⚠️ قبلاً یک نفر با این کد وارد شده و پشتیبان است. شما هم دسترسی معلم دارید.");
+      localStorage.setItem("cls_teacher_owner", currentUser.phone);
+    }
+    isTeacher = true; teacherBadge.classList.remove("hidden"); renderContent();
+  } else alert("❌ کد اشتباه!");
+}
+function saveNews() {
+  DB.setObj("news", { lessons: tLessons.value, homework: tHomework.value, supplies: tSupplies.value });
+  alert("✅ اخبار ذخیره شد!"); renderContent();
+}
+function addGrade() {
+  const phone = gPhone.value.trim(), subject = gSubject.value.trim(), score = gScore.value.trim();
+  if (!phone || !subject || !score) return alert("همه فیلدها را پر کن");
+  if (!getUser(phone)) return alert("دانش‌آموزی با این شماره نیست");
+  const grades = DB.get("grades");
+  grades.push({ phone, subject, score: Number(score) }); DB.set("grades", grades);
+  alert("✅ نمره ثبت شد!"); renderContent();
+}
+
+// ===== start =====
+const authPage = document.getElementById("authPage");
+const app = document.getElementById("app");
+const authMsg = document.getElementById("authMsg");
+const currentUserEl = document.getElementById("currentUser");
+const teacherBadge = document.getElementById("teacherBadge");
+const tabsEl = document.getElementById("tabs");
+const contentEl = document.getElementById("content");
+
+const saved = localStorage.getItem("cls_current");
+if (saved) {
+  const u = getUser(saved);
+  if (u) {
+    currentUser = u;
+    isTeacher = (localStorage.getItem("cls_teacher_owner") === u.phone);
+    showApp();
+  }
+}
+</script>
+</body>
+</html>
