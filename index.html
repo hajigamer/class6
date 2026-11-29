@@ -7,46 +7,25 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, sans-serif; }
   
-  /* پس زمینه خفن با گرادیانت متحرک */
+  /* پس زمینه خفن */
   body { 
     background: linear-gradient(-45deg, #1e3c72, #2a5298, #6a11cb, #2575fc);
     background-size: 400% 400%;
     animation: gradientBG 15s ease infinite;
     background-attachment: fixed;
-    min-height: 100vh; 
-    padding: 20px; 
-    color: #333; 
+    min-height: 100vh; padding: 20px; color: #333; 
   }
-  
-  @keyframes gradientBG {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
+  @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
 
   .container { max-width: 900px; margin: 0 auto; }
   
-  /* افکت شیشه ای برای کارت ها */
   .card { 
-    background: rgba(255, 255, 255, 0.85); 
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 20px; 
-    padding: 24px; 
-    margin-bottom: 20px; 
-    box-shadow: 0 15px 35px rgba(0,0,0,0.2); 
+    background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 20px; 
+    padding: 24px; margin-bottom: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); 
   }
   
-  h1 { 
-    text-align: center; 
-    color: #fff; 
-    text-shadow: 0 4px 15px rgba(0,0,0,0.5); 
-    margin-bottom: 24px; 
-    font-size: 36px; 
-    font-weight: bold;
-  }
-  
+  h1 { text-align: center; color: #fff; text-shadow: 0 4px 15px rgba(0,0,0,0.5); margin-bottom: 24px; font-size: 36px; font-weight: bold; }
   h2 { color: #4a148c; margin-bottom: 16px; font-size: 20px; }
   h3 { color: #4a148c; margin: 16px 0 8px; font-size: 16px; }
   
@@ -91,11 +70,12 @@
   
   /* استایل کارت های نمرات */
   .grades-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; margin-top: 15px; }
-  .grade-card { background: white; border-radius: 12px; padding: 15px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid #764ba2; transition: 0.3s; }
+  .grade-card { background: white; border-radius: 12px; padding: 15px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid #764ba2; transition: 0.3s; position: relative; }
   .grade-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
   .grade-icon { font-size: 30px; margin-bottom: 10px; }
   .grade-subject { font-weight: bold; color: #4a148c; margin-bottom: 5px; font-size: 16px; }
   .grade-score { font-size: 24px; font-weight: bold; color: #27ae60; }
+  .grade-score.empty { color: #ccc; font-size: 16px; margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -130,6 +110,9 @@ const API_KEY = "$2a$10$0WKosutM/4lfu2pjh36h9eM3sXw0wiSnFpoAS4hp8sGTUeX7PhDoC";
 const API_URL = "https://api.jsonbin.io/v3/b/" + BIN_ID;
 
 const TEACHER_CODE = "3242353#$@389234ٌٍ،4قث";
+const SUBJECTS = ["ریاضی", "علوم", "فارسی", "مطالعات اجتماعی", "قرآن", "نگارش", "ورزش", "انگلیسی"];
+const ICONS = { "ریاضی": "➗", "علوم": "🔬", "فارسی": "📖", "مطالعات اجتماعی": "🗺️", "قرآن": "🕌", "نگارش": "✍️", "ورزش": "⚽", "انگلیسی": "🇬🇧" };
+
 let currentUser = null;
 let isTeacher = false;
 let activeTab = "news";
@@ -150,7 +133,7 @@ async function loadData() {
     }
     document.getElementById("authMsg").innerHTML = '';
   } catch (e) {
-    document.getElementById("authMsg").innerHTML = '<div class="msg err">خطا در ارتباط با سرور! اینترنت را چک کن.</div>';
+    document.getElementById("authMsg").innerHTML = '<div class="msg err">خطا در ارتباط با سرور!</div>';
   }
 }
 
@@ -256,23 +239,19 @@ function renderNews() {
     <h2>📰 اخبار و تکالیف روز</h2>
     <div class="row" style="margin-bottom: 16px; background: rgba(255,255,255,0.5); padding: 10px; border-radius: 8px;">
       <label style="font-weight:bold; color:#4a148c;">📅 تاریخ:</label>
-      <select id="newsDate" onchange="changeNewsDate()" style="margin:0; flex:1; font-weight:bold; cursor:pointer;">
-        ${getDateOptions()}
-      </select>
+      <select id="newsDate" onchange="changeNewsDate()" style="margin:0; flex:1; font-weight:bold; cursor:pointer;">${getDateOptions()}</select>
     </div>
     <div style="margin-bottom:12px;"><b>📚 درس‌های امروز:</b><p style="white-space:pre-wrap;color:#555;">${dayNews.lessons || "هنوز ثبت نشده"}</p></div>
     <div style="margin-bottom:12px;"><b>📝 تکالیف امروز:</b><p style="white-space:pre-wrap;color:#555;">${dayNews.homework || "هنوز ثبت نشده"}</p></div>
     <div><b>🎒 وسایل لازم برای فردا:</b><p style="white-space:pre-wrap;color:#555;">${dayNews.supplies || "هنوز ثبت نشده"}</p></div>
   </div>`;
 }
-
 function changeNewsDate() { selectedDate = document.getElementById("newsDate").value; renderNews(); }
 
 function renderAttendance() {
   const att = DB_DATA.attendance || {};
   const savedDates = Object.keys(att).sort().reverse();
-  let dateSelector = `
-    <div class="row" style="margin-bottom: 16px; background: rgba(255,255,255,0.5); padding: 10px; border-radius: 8px;">
+  let dateSelector = `<div class="row" style="margin-bottom: 16px; background: rgba(255,255,255,0.5); padding: 10px; border-radius: 8px;">
       <label style="font-weight:bold; color:#4a148c;">📅 تاریخ:</label>
       <select id="attDate" onchange="changeAttDate()" style="margin:0; flex:1; font-weight:bold; cursor:pointer;">${getDateOptions()}</select>
     </div>`;
@@ -288,7 +267,6 @@ function renderAttendance() {
   }).join("");
   contentEl.innerHTML = `<div class="card"><h2>📋 حضور و غیاب</h2>${dateSelector}<hr style="border:0; border-top:1px dashed #ccc; margin-bottom:16px;">${rows || "<p>کسی نیست</p>"}</div>`;
 }
-
 function changeAttDate() { selectedDate = document.getElementById("attDate").value; renderAttendance(); }
 function setAttDate(d) { selectedDate = d; renderAttendance(); }
 async function setAtt(phone, val) {
@@ -298,33 +276,38 @@ async function setAtt(phone, val) {
   await saveData(); renderAttendance();
 }
 
-// ===== نمرات (کارت های تفکیک شده بر اساس درس) =====
+// ===== نمرات =====
 function renderGrades() {
   const grades = DB_DATA.grades || [];
   let html = "";
   
   if (isTeacher) {
-    html = `<h3>نمرات کل کلاس:</h3>` + DB_DATA.users.map(u => {
+    // دیدگاه معلم: همه دانش آموزان و همه درس ها
+    html = `<h3>کارنامه کل کلاس:</h3>` + DB_DATA.users.map(u => {
       const g = grades.filter(x => x.phone === u.phone);
-      return `<div class="list-item" style="background:rgba(255,255,255,0.5); margin-bottom:5px; border-radius:8px;"><span><b>${u.name} ${u.family}</b></span><span>${g.map(x=>`${x.subject}: <b style="color:#27ae60">${x.score}</b>`).join(" | ") || "بدون نمره"}</span></div>`;
+      let scoresHtml = g.map(x=>`${x.subject}: <b style="color:#27ae60">${x.score}</b>`).join(" | ");
+      return `<div class="list-item" style="background:rgba(255,255,255,0.5); margin-bottom:5px; border-radius:8px; flex-direction:column; align-items:flex-start;">
+                <b style="color:#4a148c; margin-bottom:5px;">${u.name} ${u.family}</b>
+                <span style="font-size:13px;">${scoresHtml || "بدون نمره"}</span>
+              </div>`;
     }).join("");
   } else {
+    // دیدگاه دانش آموز: کارت برای همه درس ها
     const my = grades.filter(x => x.phone === currentUser.phone);
-    if (my.length === 0) {
-      html = "<p style='text-align:center; color:#888'>هنوز نمره‌ای برای شما ثبت نشده است.</p>";
-    } else {
-      // آیکون برای هر درس
-      const icons = { "ریاضی": "➗", "علوم": "🔬", "فارسی": "📖", "مطالعات": "🗺️", "قرآن": "🕌", "نگارش": "✍️", "ورزش": "⚽", "انگلیسی": "🇬🇧" };
+    html = `<h3>کارنامه من:</h3><div class="grades-grid">`;
+    
+    SUBJECTS.forEach(sub => {
+      const gradeObj = my.find(x => x.subject === sub);
+      let icon = ICONS[sub] || "📝";
+      let scoreHtml = gradeObj ? `<div class="grade-score">${gradeObj.score}</div>` : `<div class="grade-score empty">ثبت نشده</div>`;
       
-      html = `<h3>کارنامه من:</h3><div class="grades-grid">` + my.map(x => {
-        let icon = icons[x.subject] || "📝";
-        return `<div class="grade-card">
+      html += `<div class="grade-card">
           <div class="grade-icon">${icon}</div>
-          <div class="grade-subject">${x.subject}</div>
-          <div class="grade-score">${x.score}</div>
+          <div class="grade-subject">${sub}</div>
+          ${scoreHtml}
         </div>`;
-      }).join("") + `</div>`;
-    }
+    });
+    html += `</div>`;
   }
   contentEl.innerHTML = `<div class="card"><h2>📊 نمرات</h2>${html}</div>`;
 }
@@ -375,8 +358,7 @@ function renderChat() {
 function renderMsg(m) {
   const mine = m.from === currentUser.phone;
   const from = DB_DATA.users.find(u => u.phone === m.from);
-  let timeStr = "";
-  if(m.time) { timeStr = new Date(m.time).toLocaleTimeString('fa-IR', {hour: '2-digit', minute:'2-digit'}); }
+  let timeStr = ""; if(m.time) { timeStr = new Date(m.time).toLocaleTimeString('fa-IR', {hour: '2-digit', minute:'2-digit'}); }
   return `<div class="chat-msg ${mine?'mine':'other'}"><div class="name">${from ? from.name : "?"}</div>${m.text}<div class="time">${timeStr}</div></div>`;
 }
 function openChat(c) { activeChat = c; renderChat(); }
@@ -417,13 +399,29 @@ async function saveBio() {
   me.bio = bioInput.value; await saveData(); alert("✅ ذخیره شد!");
 }
 
+// ===== پنل معلم =====
 function renderTeacherPanel() {
   if (!isTeacher) {
     contentEl.innerHTML = `<div class="card"><h2>🔐 ورود معلم</h2><p style="margin-bottom:12px;color:#888">کد مخصوص را وارد کن:</p><input id="codeInput" placeholder="کد ورود" type="password"><button onclick="checkCode()">ورود</button></div>`;
     return;
   }
+  
   const dayNews = (DB_DATA.news || {})[selectedDate] || {};
+  
+  // ساخت لیست دانش‌آموزان
+  let studentOptions = `<option value="">-- یک دانش‌آموز انتخاب کنید --</option>`;
+  DB_DATA.users.forEach(u => {
+    studentOptions += `<option value="${u.phone}">${u.name} ${u.family}</option>`;
+  });
+
+  // ساخت لیست درس‌ها
+  let subjectOptions = "";
+  SUBJECTS.forEach(s => {
+    subjectOptions += `<option value="${s}">${s}</option>`;
+  });
+  
   contentEl.innerHTML = `<div class="card"><h2>🔐 پنل معلم</h2><div class="msg ok">✅ شما معلم/پشتیبان هستید</div>
+    
     <h3>📰 ویرایش اخبار</h3>
     <div class="row" style="margin-bottom: 12px;"><label style="font-weight:bold;">📅 تاریخ:</label><select id="tDate" onchange="changeTeacherDate()" style="margin:0; font-weight:bold;">${getDateOptions()}</select></div>
     <label>درس‌های امروز:</label><textarea id="tLessons" rows="2">${dayNews.lessons||""}</textarea>
@@ -431,13 +429,20 @@ function renderTeacherPanel() {
     <label>وسایل فردا:</label><textarea id="tSupplies" rows="2">${dayNews.supplies||""}</textarea>
     <button onclick="saveNews()">💾 ذخیره اخبار این روز</button>
 
-    <h3>📊 ثبت نمره</h3>
-    <input id="gPhone" placeholder="شماره دانش‌آموز">
-    <input id="gSubject" placeholder="اسم درس (مثلاً ریاضی، علوم)">
-    <input id="gScore" placeholder="نمره" type="number">
-    <button onclick="addGrade()">افزودن نمره</button>
+    <h3 style="margin-top:24px;">📊 ثبت نمره</h3>
+    <label>انتخاب دانش‌آموز:</label>
+    <select id="gStudent" style="font-weight:bold;">${studentOptions}</select>
+    
+    <label>انتخاب درس:</label>
+    <select id="gSubject" style="font-weight:bold;">${subjectOptions}</select>
+    
+    <label>نمره:</label>
+    <input id="gScore" placeholder="مثلاً 20" type="number" min="0" max="20">
+    
+    <button onclick="addGrade()">✅ ثبت نمره برای این دانش‌آموز</button>
   </div>`;
 }
+
 function changeTeacherDate() { selectedDate = document.getElementById("tDate").value; renderTeacherPanel(); }
 function checkCode() {
   if (codeInput.value === TEACHER_CODE) {
@@ -451,29 +456,12 @@ async function saveNews() {
   await saveData(); alert("✅ اخبار ذخیره شد!"); renderContent();
 }
 async function addGrade() {
-  const phone = gPhone.value.trim(), subject = gSubject.value.trim(), score = gScore.value.trim();
-  if (!phone || !subject || !score) return alert("همه فیلدها را پر کن");
-  DB_DATA.grades.push({ phone, subject, score: Number(score) });
-  await saveData(); alert("✅ نمره ثبت شد!"); renderContent();
-}
+  const phone = document.getElementById("gStudent").value;
+  const subject = document.getElementById("gSubject").value;
+  const score = document.getElementById("gScore").value;
 
-const authPage = document.getElementById("authPage");
-const app = document.getElementById("app");
-const authMsg = document.getElementById("authMsg");
-const currentUserEl = document.getElementById("currentUser");
-const teacherBadge = document.getElementById("teacherBadge");
-const tabsEl = document.getElementById("tabs");
-const contentEl = document.getElementById("content");
+  if (!phone) return alert("لطفاً یک دانش‌آموز را انتخاب کنید.");
+  if (!score) return alert("لطفاً نمره را وارد کنید.");
 
-async function init() {
-  await loadData();
-  const saved = localStorage.getItem("cls_current");
-  if (saved) {
-    const u = DB_DATA.users.find(x => x.phone === saved);
-    if (u) { currentUser = u; isTeacher = (localStorage.getItem("cls_teacher_owner") === u.phone); showApp(); }
-  }
-}
-init();
-</script>
-</body>
-</html>
+  // بررسی اینکه آیا قبلا برای این درس نمره ثبت شده یا نه
+  const existingIndex = DB_DATA.grades.findIndex(x => x.phone === phone && x.subject === subject);
