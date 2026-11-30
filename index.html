@@ -6,96 +6,115 @@
 <title>کلاس خانم افضلی</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, sans-serif; }
-  
-  /* پس زمینه خفن با گرادیانت متحرک */
   body { 
-    background: linear-gradient(-45deg, #1e3c72, #2a5298, #6a11cb, #2575fc);
-    background-size: 400% 400%;
-    animation: gradientBG 15s ease infinite;
+    background-color: #0d0d12;
+    background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px), radial-gradient(circle at 50% 0%, rgba(118,75,162,0.4) 0%, transparent 60%), linear-gradient(-45deg, #0d0d12 0%, #1a1a24 100%);
+    background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
     background-attachment: fixed;
-    min-height: 100vh; 
-    padding: 20px; 
-    color: #333; 
+    min-height: 100vh; padding: 20px; color: #333; transition: all 0.5s ease;
   }
-  
-  @keyframes gradientBG {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-
+  body.theme-ocean { background: linear-gradient(-45deg, #1e3c72, #2a5298, #6a11cb, #2575fc); background-size: 400% 400%; animation: gradientBG 15s ease infinite; }
+  body.theme-sunset { background: linear-gradient(-45deg, #ff7e5f, #feb47b, #ff6a88, #ff99cc); background-size: 400% 400%; animation: gradientBG 15s ease infinite; }
+  body.theme-light { background: #f0f2f5; background-image: none; }
+  @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
   .container { max-width: 900px; margin: 0 auto; }
-  
-  /* افکت شیشه ای برای کارت ها */
-  .card { 
-    background: rgba(255, 255, 255, 0.85); 
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 20px; 
-    padding: 24px; 
-    margin-bottom: 20px; 
-    box-shadow: 0 15px 35px rgba(0,0,0,0.2); 
-  }
-  
-  h1 { 
-    text-align: center; 
-    color: #fff; 
-    text-shadow: 0 4px 15px rgba(0,0,0,0.5); 
-    margin-bottom: 24px; 
-    font-size: 36px; 
-    font-weight: bold;
-  }
-  
-  h2 { color: #4a148c; margin-bottom: 16px; font-size: 20px; }
-  h3 { color: #4a148c; margin: 16px 0 8px; font-size: 16px; }
-  
+  .card { background: rgba(25,25,35,0.75); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(118,75,162,0.3); border-radius: 20px; padding: 24px; margin-bottom: 20px; color: #e0e0e0; box-shadow: 0 15px 35px rgba(0,0,0,0.6), inset 0 0 20px rgba(118,75,162,0.1); transition: all 0.5s ease; }
+  body.theme-light .card { background: #fff; border: 1px solid #ddd; box-shadow: 0 10px 30px rgba(0,0,0,0.1); color: #333; }
+  body.theme-light h1 { color: #4a148c; text-shadow: none; }
+  body.theme-light h2, body.theme-light h3 { color: #4a148c; text-shadow: none; }
+  body.theme-light .list-item { color: #333; border-bottom: 1px solid #eee; }
+  body.theme-light input, body.theme-light textarea, body.theme-light select { background: #f9f9f9; color: #333; border: 2px solid #ccc; }
+  body.theme-light .chat-box { background: #f5f5f5; border: 1px solid #ddd; }
+  body.theme-light .chat-msg.other { background: #fff; color: #333; border: 1px solid #ddd; }
+  body.theme-light .chat-msg .name { color: #764ba2; }
+  body.theme-light .group-item { color: #333; background: #f5f5f5; border: 1px solid #eee; }
+  body.theme-light .group-item.active { background: #764ba2; color: white; }
+  body.theme-light .section-title { color: #4a148c; }
+  body.theme-light .tab-bar { background: rgba(255,255,255,0.8); border: 1px solid #ddd; }
+  body.theme-light .tab-bar button { color: #4a148c; border: 1px solid #ddd; }
+  body.theme-light .tab-bar button.active { background: #4a148c; color: white; }
+  h1 { text-align: center; color: #fff; text-shadow: 0 0 10px rgba(118,75,162,0.8), 0 0 20px rgba(118,75,162,0.4); margin-bottom: 24px; font-size: 36px; font-weight: bold; transition: all 0.5s ease; }
+  h2 { color: #a78bfa; margin-bottom: 16px; font-size: 20px; text-shadow: 0 0 5px rgba(167,139,250,0.5); transition: all 0.5s ease; }
+  h3 { color: #a78bfa; margin: 16px 0 8px; font-size: 16px; transition: all 0.5s ease; }
   input, textarea, button, select { font-family: Tahoma; }
-  input, textarea, select { width: 100%; padding: 12px; border: 2px solid rgba(0,0,0,0.1); border-radius: 10px; margin-bottom: 12px; font-size: 14px; background: rgba(255,255,255,0.9); }
-  input:focus, textarea:focus, select:focus { outline: none; border-color: #764ba2; }
-  
+  input, textarea, select { width: 100%; padding: 12px; border: 2px solid rgba(118,75,162,0.4); border-radius: 10px; margin-bottom: 12px; font-size: 14px; background: rgba(0,0,0,0.5); color: #fff; transition: all 0.5s ease; }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: #a78bfa; box-shadow: 0 0 10px rgba(167,139,250,0.5); }
+  input::placeholder, textarea::placeholder { color: #888; }
+  select option { background: #1a1a24; color: #fff; }
   button { background: linear-gradient(135deg, #764ba2, #667eea); color: white; border: none; padding: 12px 24px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: bold; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 15px rgba(118,75,162,0.4); }
-  button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(118,75,162,0.6); }
+  button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(118,75,162,0.8); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
   button.small { padding: 6px 12px; font-size: 12px; }
   button.danger { background: linear-gradient(135deg, #e74c3c, #c0392b); box-shadow: 0 4px 15px rgba(231,76,60,0.4); }
   button.success { background: linear-gradient(135deg, #27ae60, #2ecc71); box-shadow: 0 4px 15px rgba(39,174,96,0.4); }
-  
+  button.warning { background: linear-gradient(135deg, #f39c12, #e67e22); box-shadow: 0 4px 15px rgba(243,156,18,0.4); }
+  button.ghost { background: rgba(255,255,255,0.1); color: #ccc; border: 1px solid rgba(255,255,255,0.2); box-shadow: none; transition: all 0.5s ease; }
+  button.ghost:hover { background: rgba(255,255,255,0.2); }
+  body.theme-light button.ghost { background: #eee; color: #333; border: 1px solid #ccc; }
   .hidden { display: none; }
-  .tab-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
-  .tab-bar button { flex: 1; min-width: 90px; background: rgba(255,255,255,0.7); color: #4a148c; box-shadow: none; }
-  .tab-bar button.active { background: #4a148c; color: white; }
-  
+  .tab-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 25px; background: rgba(0,0,0,0.6); padding: 10px; border-radius: 15px; backdrop-filter: blur(10px); border: 1px solid rgba(118,75,162,0.3); transition: all 0.5s ease; }
+  .tab-bar button { flex: 1; min-width: 100px; background: transparent; color: #a78bfa; box-shadow: none; border: 1px solid rgba(118,75,162,0.2); border-radius: 10px; padding: 10px; font-size: 14px; }
+  .tab-bar button:hover { background: rgba(118,75,162,0.2); transform: scale(1.05); }
+  .tab-bar button.active { background: #764ba2; color: white; font-weight: bold; box-shadow: 0 0 15px rgba(118,75,162,0.8); transform: scale(1.05); }
   .msg { padding: 10px; border-radius: 8px; margin-bottom: 12px; font-size: 14px; }
-  .msg.ok { background: #d4edda; color: #155724; }
-  .msg.err { background: #f8d7da; color: #721c24; }
-  
-  .list-item { padding: 12px; border-bottom: 1px solid rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .list-item:last-child { border-bottom: none; }
-  
-  .chat-box { height: 320px; overflow-y: auto; background: rgba(255,255,255,0.5); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
-  .chat-msg { padding: 8px 12px; border-radius: 10px; margin-bottom: 8px; max-width: 85%; }
+  .msg.ok { background: rgba(39,174,96,0.2); color: #2ecc71; border: 1px solid #2ecc71; }
+  .msg.err { background: rgba(231,76,60,0.2); color: #e74c3c; border: 1px solid #e74c3c; }
+  .msg.warn { background: rgba(243,156,18,0.2); color: #f39c12; border: 1px solid #f39c12; }
+  .list-item { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; color: #ccc; transition: all 0.5s ease; }
+  .chat-box { height: 350px; overflow-y: auto; background: rgba(0,0,0,0.4); border-radius: 10px; padding: 15px; margin-bottom: 12px; border: 1px solid rgba(118,75,162,0.2); display: flex; flex-direction: column; transition: all 0.5s ease; }
+  .chat-msg { padding: 10px 15px; border-radius: 10px; margin-bottom: 10px; max-width: 85%; position: relative; cursor: pointer; transition: 0.2s; }
+  .chat-msg:hover { transform: scale(1.01); box-shadow: 0 0 10px rgba(255,255,255,0.2); }
   .chat-msg.mine { background: linear-gradient(135deg, #764ba2, #667eea); color: white; margin-right: auto; margin-left: 0; }
-  .chat-msg.other { background: white; margin-left: auto; margin-right: 0; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-  .chat-msg .name { font-weight: bold; font-size: 11px; opacity: 0.8; margin-bottom: 4px; }
-  .chat-msg .time { font-size: 10px; opacity: 0.7; margin-top: 4px; text-align: left; }
-  .chat-msg.answer { background: #d4edda; border-right: 4px solid #27ae60; }
-  .chat-msg.question { background: #fff3cd; border-right: 4px solid #f39c12; }
-  
-  .badge { background: #4a148c; color: white; padding: 3px 10px; border-radius: 20px; font-size: 12px; }
+  .chat-msg.other { background: rgba(255,255,255,0.1); color: #ddd; margin-left: auto; margin-right: 0; border: 1px solid rgba(255,255,255,0.1); transition: all 0.5s ease; }
+  .chat-msg .chat-header { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+  .chat-msg .chat-avatar { width: 25px; height: 25px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+  .chat-msg .name { font-weight: bold; font-size: 12px; color: #a78bfa; }
+  .chat-msg .time { font-size: 10px; opacity: 0.7; margin-top: 5px; text-align: left; }
+  .del-btn { position: absolute; top: 5px; left: 5px; background: #e74c3c; color: white; border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+  .del-btn:hover { background: #c0392b; transform: scale(1.1); }
+  .badge { background: #764ba2; color: white; padding: 3px 10px; border-radius: 20px; font-size: 12px; box-shadow: 0 0 10px rgba(118,75,162,0.6); }
   .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .row > input { margin-bottom: 0; flex: 1; min-width: 120px; }
-  .group-item { padding: 10px; background: rgba(255,255,255,0.6); border-radius: 8px; margin-bottom: 8px; cursor: pointer; display: flex; justify-content: space-between; transition: 0.2s; }
-  .group-item:hover { background: rgba(255,255,255,0.9); transform: scale(1.02); }
-  .group-item.active { background: #4a148c; color: white; }
-  .section-title { font-weight: bold; margin: 16px 0 8px; color: #4a148c; }
-  
-  /* استایل کارت های نمرات */
-  .grades-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; margin-top: 15px; }
-  .grade-card { background: white; border-radius: 12px; padding: 15px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid #764ba2; transition: 0.3s; }
-  .grade-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
-  .grade-icon { font-size: 30px; margin-bottom: 10px; }
-  .grade-subject { font-weight: bold; color: #4a148c; margin-bottom: 5px; font-size: 16px; }
-  .grade-score { font-size: 24px; font-weight: bold; color: #27ae60; }
+  .group-item { padding: 10px; background: rgba(255,255,255,0.05); border-radius: 8px; margin-bottom: 8px; cursor: pointer; display: flex; justify-content: space-between; transition: 0.2s; color: #ccc; }
+  .group-item:hover { background: rgba(118,75,162,0.2); transform: scale(1.02); }
+  .group-item.active { background: #764ba2; color: white; }
+  .section-title { font-weight: bold; margin: 16px 0 8px; color: #a78bfa; transition: all 0.5s ease; }
+  .exam-btn { display: block; width: 100%; text-align: right; margin-bottom: 10px; background: linear-gradient(135deg, #f39c12, #e67e22); font-size: 16px; padding: 15px; border: 1px solid #f39c12; box-shadow: 0 0 15px rgba(243,156,18,0.4); }
+  .exam-card { background: rgba(0,0,0,0.5); border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.5); border-right: 8px solid #f39c12; margin-bottom: 15px; border-top: 1px solid rgba(255,255,255,0.1); transition: all 0.5s ease; }
+  .exam-title { font-size: 22px; font-weight: bold; color: #f39c12; margin-bottom: 15px; text-shadow: 0 0 10px rgba(243,156,18,0.5); }
+  .exam-score { font-size: 40px; font-weight: bold; color: #2ecc71; margin-bottom: 10px; text-shadow: 0 0 15px rgba(46,204,113,0.5); }
+  .exam-note { background: rgba(243,156,18,0.1); padding: 15px; border-radius: 8px; color: #ccc; font-style: italic; text-align: right; border-right: 4px solid #e67e22; transition: all 0.5s ease; }
+  .avatar-display { width: 100px; height: 100px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; margin: 0 auto 15px auto; box-shadow: 0 0 15px rgba(0,0,0,0.5); border: 3px solid #fff; }
+  .avatar-grid { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; }
+  .avatar-option { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; border: 2px solid transparent; transition: 0.2s; }
+  .avatar-option:hover { transform: scale(1.1); border-color: #fff; }
+  .avatar-option.selected { border-color: #27ae60; box-shadow: 0 0 10px #27ae60; transform: scale(1.1); }
+  .bg-default { background: #555; color: #fff; }
+  .bg-1 { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%); }
+  .bg-2 { background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); }
+  .bg-3 { background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%); }
+  .bg-4 { background: linear-gradient(135deg, #fccb90 0%, #d57eeb 100%); }
+  .bg-5 { background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%); }
+  .bg-6 { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); }
+  .bg-7 { background: linear-gradient(135deg, #5ee7df 0%, #b490ca 100%); }
+  .bg-8 { background: linear-gradient(135deg, #ff0844 0%, #ffb199 100%); }
+  .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 9999; backdrop-filter: blur(8px); }
+  .modal-box { background: rgba(25,25,35,0.95); border: 2px solid rgba(118,75,162,0.6); border-radius: 20px; padding: 30px; max-width: 450px; width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,0.8), inset 0 0 30px rgba(118,75,162,0.2); text-align: center; animation: modalIn 0.4s ease; }
+  @keyframes modalIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal-box h2 { color: #a78bfa; margin-bottom: 15px; font-size: 22px; text-shadow: 0 0 10px rgba(167,139,250,0.6); }
+  .modal-box p { color: #ccc; margin-bottom: 20px; line-height: 1.8; font-size: 15px; }
+  .modal-box input { text-align: center; font-size: 16px; }
+  .modal-box button { width: 100%; padding: 14px; font-size: 16px; }
+  body.theme-light .modal-box { background: #fff; color: #333; }
+  body.theme-light .modal-box p { color: #555; }
+  .stepper { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
+  .step-dot { width: 35px; height: 35px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; color: #888; border: 2px solid rgba(118,75,162,0.3); transition: all 0.3s; }
+  .step-dot.active { background: #764ba2; color: white; border-color: #a78bfa; box-shadow: 0 0 15px rgba(118,75,162,0.6); }
+  .step-dot.done { background: #27ae60; color: white; border-color: #2ecc71; }
+  .captcha-box { background: rgba(0,0,0,0.3); border: 2px dashed rgba(118,75,162,0.5); border-radius: 10px; padding: 15px; text-align: center; margin-bottom: 12px; font-size: 18px; font-weight: bold; color: #a78bfa; letter-spacing: 3px; user-select: none; }
+  .strength-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.1); margin-bottom: 12px; overflow: hidden; }
+  .strength-fill { height: 100%; width: 0%; transition: all 0.3s; border-radius: 3px; }
+  @media (max-width: 600px) { .chat-layout { grid-template-columns: 1fr !important; } }
 </style>
 </head>
 <body>
@@ -103,15 +122,60 @@
   <h1>🏫 کلاس خانم افضلی</h1>
 
   <div id="authPage" class="card">
-    <h2>ثبت‌نام / ورود</h2>
+    <h2>🔐 ثبت‌نام / ورود امن</h2>
     <div id="authMsg"></div>
-    <input id="regName" placeholder="نام">
-    <input id="regFamily" placeholder="نام خانوادگی">
-    <input id="regPhone" placeholder="شماره تماس" type="tel">
-    <button onclick="register()">ثبت‌نام</button>
-    <p style="margin-top:16px; font-size:13px; color:#888;">قبلاً ثبت‌نام کردی؟ با شماره‌ات وارد شو:</p>
-    <input id="loginPhone" placeholder="شماره تماس" type="tel">
-    <button onclick="login()" class="success">ورود</button>
+
+    <div style="display:flex; gap:10px; margin-bottom:20px;">
+      <button id="tabLoginBtn" class="success" style="flex:1;" onclick="switchAuthTab('login')">ورود</button>
+      <button id="tabRegisterBtn" class="ghost" style="flex:1;" onclick="switchAuthTab('register')">ثبت‌نام</button>
+    </div>
+
+    <div id="loginSection">
+      <input id="loginPhone" placeholder="شماره تماس" type="tel" inputmode="numeric" maxlength="11">
+      <input id="loginPassword" placeholder="رمز عبور" type="password">
+      <div class="captcha-box" id="loginCaptchaBox"></div>
+      <input id="loginCaptcha" placeholder="حاصل جمع را وارد کنید" type="number" inputmode="numeric">
+      <button onclick="login()" class="success" id="loginBtn">ورود به سایت</button>
+      <button onclick="showForgotPassword()" class="ghost small" style="width:100%; margin-top:8px;">🔑 رمزمو یادم رفت</button>
+    </div>
+
+    <div id="registerSection" class="hidden">
+      <div class="stepper">
+        <div class="step-dot active" id="dot1">۱</div>
+        <div class="step-dot" id="dot2">۲</div>
+        <div class="step-dot" id="dot3">۳</div>
+      </div>
+
+      <div id="regStep1">
+        <h3>📝 مرحله ۱: اطلاعات هویتی</h3>
+        <input id="regName" placeholder="نام" maxlength="30">
+        <input id="regFamily" placeholder="نام خانوادگی" maxlength="30">
+        <input id="regFather" placeholder="نام پدر" maxlength="30">
+        <input id="regPhone" placeholder="شماره تماس (۱۱ رقم)" type="tel" inputmode="numeric" maxlength="11">
+        <button onclick="goToRegStep2()">مرحله بعد ➡️</button>
+      </div>
+
+      <div id="regStep2" class="hidden">
+        <h3>🔑 مرحله ۲: رمز عبور</h3>
+        <input id="regPassword" placeholder="رمز عبور (حداقل ۸ کاراکتر، حرف + عدد)" type="password" oninput="checkPasswordStrength()">
+        <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+        <p id="strengthText" style="font-size:12px; margin-bottom:12px; color:#888;">قدرت رمز: -</p>
+        <input id="regPassword2" placeholder="تکرار رمز عبور" type="password">
+        <button onclick="goToRegStep3()">مرحله بعد ➡️</button>
+        <button class="ghost small" onclick="goToRegStep1()" style="margin-top:8px;">🔙 بازگشت</button>
+      </div>
+
+      <div id="regStep3" class="hidden">
+        <h3>✅ مرحله ۳: تأیید نهایی</h3>
+        <div class="msg warn">📱 کد تأیید ۶ رقمی به شماره شما "ارسال" شد (شبیه‌سازی). کد را وارد کنید.</div>
+        <div class="captcha-box" id="otpBox"></div>
+        <input id="regOtp" placeholder="کد تأیید ۶ رقمی" type="tel" inputmode="numeric" maxlength="6">
+        <div class="captcha-box" id="regCaptchaBox"></div>
+        <input id="regCaptcha" placeholder="حاصل جمع را وارد کنید" type="number" inputmode="numeric">
+        <button onclick="register()" class="success">✅ ثبت‌نام امن</button>
+        <button class="ghost small" onclick="goToRegStep2()" style="margin-top:8px;">🔙 بازگشت</button>
+      </div>
+    </div>
   </div>
 
   <div id="app" class="hidden">
@@ -125,70 +189,421 @@
 </div>
 
 <script>
-const BIN_ID = "6b0c01329ae09061bb882349";
+const BIN_ID = "654f829354105e766fca5e2d";
 const API_KEY = "$2a$10$0WKosutM/4lfu2pjh36h9eM3sXw0wiSnFpoAS4hp8sGTUeX7PhDoC";
 const API_URL = "https://api.jsonbin.io/v3/b/" + BIN_ID;
 
 const TEACHER_CODE = "3242353#$@389234ٌٍ،4قث";
+const SESSION_TIMEOUT_MS = 2 * 60 * 60 * 1000;
+const MAX_LOGIN_ATTEMPTS = 5;
+const LOCK_DURATION_MS = 15 * 60 * 1000;
+const RATE_LIMIT_MS = 1500;
+
 let currentUser = null;
 let isTeacher = false;
 let activeTab = "news";
 let activeChat = "public";
-let DB_DATA = { users: [], news: {}, chat: [], support: [], grades: [], groups: [], attendance: {} };
+let DB_DATA = { users: [], news: {}, chat: [], support: [], exams: [], groups: [], attendance: {}, creatorBio: "" };
 let selectedDate = "1405/07/01"; 
+let viewingExamId = null;
+let banCheckInterval = null;
+let sessionTimer = null;
+let lastMessageTime = 0;
+let autoUpdateInterval = null;
 
-async function loadData() {
-  document.getElementById("authMsg").innerHTML = '<div class="msg ok">در حال دریافت اطلاعات...</div>';
+let regTemp = { name: "", family: "", fatherName: "", phone: "", passwordHash: "" };
+let regOtpCode = "";
+let loginCaptchaAnswer = 0;
+let regCaptchaAnswer = 0;
+
+const AVATARS = [
+  { bg: 'bg-1', icon: '🦊' }, { bg: 'bg-2', icon: '🐱' }, { bg: 'bg-3', icon: '🐼' }, { bg: 'bg-4', icon: '🐸' },
+  { bg: 'bg-5', icon: '🦉' }, { bg: 'bg-6', icon: '🦁' }, { bg: 'bg-7', icon: '🐨' }, { bg: 'bg-8', icon: '🦄' }
+];
+
+async function sha256(text) {
+  const enc = new TextEncoder().encode(text);
+  const hash = await crypto.subtle.digest("SHA-256", enc);
+  return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function sanitize(str) {
+  if (typeof str !== "string") return "";
+  return str.replace(/[<>"'&]/g, c => ({ "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;", "&": "&amp;" }[c]));
+}
+
+function validatePhone(phone) { return /^09\d{9}$/.test(phone); }
+
+function validatePassword(pw) {
+  if (pw.length < 8) return { ok: false, msg: "رمز باید حداقل ۸ کاراکتر باشد." };
+  if (!/[a-zA-Z\u0600-\u06FF]/.test(pw)) return { ok: false, msg: "رمز باید حداقل یک حرف داشته باشد." };
+  if (!/\d/.test(pw)) return { ok: false, msg: "رمز باید حداقل یک عدد داشته باشد." };
+  return { ok: true };
+}
+
+function getLoginAttempts(phone) { try { const data = JSON.parse(localStorage.getItem("cls_login_attempts") || "{}"); return data[phone] || { count: 0, lockedUntil: 0 }; } catch { return { count: 0, lockedUntil: 0 }; } }
+function setLoginAttempts(phone, count, lockedUntil) { try { const data = JSON.parse(localStorage.getItem("cls_login_attempts") || "{}"); data[phone] = { count, lockedUntil }; localStorage.setItem("cls_login_attempts", JSON.stringify(data)); } catch {} }
+function resetLoginAttempts(phone) { try { const data = JSON.parse(localStorage.getItem("cls_login_attempts") || "{}"); delete data[phone]; localStorage.setItem("cls_login_attempts", JSON.stringify(data)); } catch {} }
+
+function generateCaptcha(boxId) {
+  const a = Math.floor(Math.random() * 9) + 1;
+  const b = Math.floor(Math.random() * 9) + 1;
+  document.getElementById(boxId).textContent = `${a} + ${b} = ?`;
+  return a + b;
+}
+
+function generateOTP(boxId) {
+  const code = Math.floor(100000 + Math.random() * 900000).toString();
+  document.getElementById(boxId).textContent = `کد تأیید: ${code}`;
+  return code;
+}
+
+function switchAuthTab(tab) {
+  const loginSec = document.getElementById("loginSection");
+  const regSec = document.getElementById("registerSection");
+  const loginBtn = document.getElementById("tabLoginBtn");
+  const regBtn = document.getElementById("tabRegisterBtn");
+  if (tab === "login") {
+    loginSec.classList.remove("hidden"); regSec.classList.add("hidden");
+    loginBtn.className = "success"; regBtn.className = "ghost";
+    loginCaptchaAnswer = generateCaptcha("loginCaptchaBox");
+  } else {
+    loginSec.classList.add("hidden"); regSec.classList.remove("hidden");
+    loginBtn.className = "ghost"; regBtn.className = "success";
+    goToRegStep1();
+  }
+  document.getElementById("authMsg").innerHTML = "";
+}
+
+function setStep(n) {
+  for (let i = 1; i <= 3; i++) {
+    const dot = document.getElementById("dot" + i);
+    dot.className = "step-dot" + (i === n ? " active" : (i < n ? " done" : ""));
+    document.getElementById("regStep" + i).classList.toggle("hidden", i !== n);
+  }
+}
+function goToRegStep1() { setStep(1); }
+function goToRegStep2() {
+  const name = document.getElementById("regName").value.trim();
+  const family = document.getElementById("regFamily").value.trim();
+  const father = document.getElementById("regFather").value.trim();
+  const phone = document.getElementById("regPhone").value.trim();
+  if (!name || !family || !father || !phone) return authMsg.innerHTML = '<div class="msg err">همه فیلدها را پر کن!</div>';
+  if (!validatePhone(phone)) return authMsg.innerHTML = '<div class="msg err">شماره باید با ۰۹ شروع شده و ۱۱ رقم باشد!</div>';
+  sha256(phone).then(hash => {
+    if (DB_DATA.users.find(u => u.phoneHash === hash)) { authMsg.innerHTML = '<div class="msg err">این شماره قبلاً ثبت‌نام کرده! از تب «ورود» وارد شوید.</div>'; return; }
+    const oldUser = DB_DATA.users.find(u => u.phone === phone);
+    if (oldUser) { DB_DATA.users = DB_DATA.users.filter(u => u.phone !== phone); }
+    regTemp = { name, family, fatherName: father, phone, passwordHash: "" };
+    authMsg.innerHTML = "";
+    setStep(2);
+  });
+}
+function goToRegStep3() {
+  const pw = document.getElementById("regPassword").value.trim();
+  const pw2 = document.getElementById("regPassword2").value.trim();
+  const v = validatePassword(pw);
+  if (!v.ok) return authMsg.innerHTML = `<div class="msg err">${v.msg}</div>`;
+  if (pw !== pw2) return authMsg.innerHTML = '<div class="msg err">رمزها یکسان نیستند!</div>';
+  sha256(pw).then(hash => {
+    regTemp.passwordHash = hash;
+    regOtpCode = generateOTP("otpBox");
+    regCaptchaAnswer = generateCaptcha("regCaptchaBox");
+    authMsg.innerHTML = "";
+    setStep(3);
+  });
+}
+function checkPasswordStrength() {
+  const pw = document.getElementById("regPassword").value;
+  const fill = document.getElementById("strengthFill");
+  const txt = document.getElementById("strengthText");
+  let score = 0;
+  if (pw.length >= 8) score++;
+  if (pw.length >= 12) score++;
+  if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) score++;
+  if (/\d/.test(pw)) score++;
+  if (/[^a-zA-Z0-9]/.test(pw)) score++;
+  const colors = ["#e74c3c", "#e74c3c", "#f39c12", "#f39c12", "#27ae60", "#27ae60"];
+  const labels = ["خیلی ضعیف", "ضعیف", "متوسط", "متوسط", "قوی", "خیلی قوی"];
+  fill.style.width = (score / 5 * 100) + "%";
+  fill.style.background = colors[score];
+  txt.textContent = "قدرت رمز: " + labels[score];
+  txt.style.color = colors[score];
+}
+
+async function register() {
+  const otp = document.getElementById("regOtp").value.trim();
+  const captcha = parseInt(document.getElementById("regCaptcha").value);
+  if (otp !== regOtpCode) return authMsg.innerHTML = '<div class="msg err">کد تأیید اشتباه است!</div>';
+  if (captcha !== regCaptchaAnswer) { regCaptchaAnswer = generateCaptcha("regCaptchaBox"); document.getElementById("regCaptcha").value = ""; return authMsg.innerHTML = '<div class="msg err">کپچا اشتباه است! دوباره تلاش کن.</div>'; }
+  if (!regTemp.passwordHash) return authMsg.innerHTML = '<div class="msg err">خطا! دوباره تلاش کن.</div>';
+
+  const phoneHash = await sha256(regTemp.phone);
+  if (DB_DATA.users.find(u => u.phoneHash === phoneHash)) return authMsg.innerHTML = '<div class="msg err">این شماره قبلاً ثبت‌نام کرده!</div>';
+
+  DB_DATA.users.push({
+    name: sanitize(regTemp.name),
+    family: sanitize(regTemp.family),
+    fatherName: sanitize(regTemp.fatherName),
+    phoneHash: phoneHash,
+    passwordHash: regTemp.passwordHash,
+    id: Date.now(),
+    bio: "", avatar: null, isBanned: false, isMuted: false,
+    createdAt: Date.now()
+  });
+  const ok = await saveData();
+  if (!ok) return authMsg.innerHTML = '<div class="msg err">ثبت‌نام ذخیره نشد! دوباره تلاش کن.</div>';
+  authMsg.innerHTML = '<div class="msg ok">✅ ثبت‌نام امن موفق! حالا وارد شو.</div>';
+  regTemp = {}; regOtpCode = "";
+  document.getElementById("loginPhone").value = "";
+  switchAuthTab("login");
+}
+
+async function login() {
+  const phone = document.getElementById("loginPhone").value.trim();
+  const pw = document.getElementById("loginPassword").value.trim();
+  const captcha = parseInt(document.getElementById("loginCaptcha").value);
+  if (!validatePhone(phone)) return authMsg.innerHTML = '<div class="msg err">شماره معتبر نیست!</div>';
+  if (captcha !== loginCaptchaAnswer) { loginCaptchaAnswer = generateCaptcha("loginCaptchaBox"); document.getElementById("loginCaptcha").value = ""; return authMsg.innerHTML = '<div class="msg err">کپچا اشتباه است! دوباره تلاش کن.</div>'; }
+
+  const att = getLoginAttempts(phone);
+  if (att.lockedUntil > Date.now()) {
+    const mins = Math.ceil((att.lockedUntil - Date.now()) / 60000);
+    return authMsg.innerHTML = `<div class="msg err">🔒 حساب موقتاً قفل است. ${mins} دقیقه دیگر تلاش کن.</div>`;
+  }
+
+  const phoneHash = await sha256(phone);
+  let u = DB_DATA.users.find(x => x.phoneHash === phoneHash);
+
+  if (!u) {
+    const oldUser = DB_DATA.users.find(x => x.phone === phone);
+    if (oldUser) {
+      if (oldUser.isBanned) return authMsg.innerHTML = '<div class="msg err">شما توسط مدیریت سایت مسدود شده‌اید.</div>';
+      oldUser.phoneHash = phoneHash;
+      delete oldUser.phone;
+      await saveData();
+      resetLoginAttempts(phone);
+      currentUser = oldUser;
+      isTeacher = (localStorage.getItem("cls_teacher_owner") === phoneHash);
+      localStorage.setItem("cls_current", phoneHash);
+      localStorage.setItem("cls_session_start", Date.now().toString());
+      showApp();
+      return;
+    }
+    const newCount = att.count + 1;
+    const lockedUntil = newCount >= MAX_LOGIN_ATTEMPTS ? Date.now() + LOCK_DURATION_MS : 0;
+    setLoginAttempts(phone, lockedUntil ? 0 : newCount, lockedUntil);
+    loginCaptchaAnswer = generateCaptcha("loginCaptchaBox"); document.getElementById("loginCaptcha").value = "";
+    return authMsg.innerHTML = '<div class="msg err">شماره یا رمز اشتباه است!</div>';
+  }
+
+  if (u.isBanned) return authMsg.innerHTML = '<div class="msg err">شما توسط مدیریت سایت مسدود شده‌اید.</div>';
+
+  if (!u.passwordHash) {
+    resetLoginAttempts(phone);
+    currentUser = u;
+    isTeacher = (localStorage.getItem("cls_teacher_owner") === phoneHash);
+    localStorage.setItem("cls_current", phoneHash);
+    localStorage.setItem("cls_session_start", Date.now().toString());
+    showApp();
+    return;
+  }
+
+  const pwHash = await sha256(pw);
+  if (pwHash !== u.passwordHash) {
+    const newCount = att.count + 1;
+    const lockedUntil = newCount >= MAX_LOGIN_ATTEMPTS ? Date.now() + LOCK_DURATION_MS : 0;
+    setLoginAttempts(phone, lockedUntil ? 0 : newCount, lockedUntil);
+    loginCaptchaAnswer = generateCaptcha("loginCaptchaBox"); document.getElementById("loginCaptcha").value = "";
+    if (lockedUntil) return authMsg.innerHTML = '<div class="msg err">🔒 پس از ۵ تلاش ناموفق، حساب ۱۵ دقیقه قفل شد.</div>';
+    return authMsg.innerHTML = `<div class="msg err">رمز اشتباه است! (${MAX_LOGIN_ATTEMPTS - newCount} تلاش باقی‌مانده)</div>`;
+  }
+
+  resetLoginAttempts(phone);
+  currentUser = u;
+  isTeacher = (localStorage.getItem("cls_teacher_owner") === phoneHash);
+  localStorage.setItem("cls_current", phoneHash);
+  localStorage.setItem("cls_session_start", Date.now().toString());
+  showApp();
+}
+
+function showForgotPassword() {
+  const overlay = document.createElement("div");
+  overlay.className = "modal-overlay";
+  overlay.id = "forgotModal";
+  overlay.innerHTML = `
+    <div class="modal-box">
+      <div style="font-size:50px; margin-bottom:10px;">🔑</div>
+      <h2>بازیابی رمز عبور</h2>
+      <p>شماره تلفن و نام پدر خود را وارد کنید تا رمز جدید برایتان تنظیم شود.</p>
+      <input id="forgotPhone" placeholder="شماره تماس" type="tel" inputmode="numeric" maxlength="11">
+      <input id="forgotFather" placeholder="نام پدر" maxlength="30">
+      <input id="forgotNewPass" placeholder="رمز جدید (حداقل ۸ کاراکتر، حرف + عدد)" type="password">
+      <div class="captcha-box" id="forgotCaptchaBox"></div>
+      <input id="forgotCaptcha" placeholder="حاصل جمع را وارد کنید" type="number" inputmode="numeric">
+      <button class="success" onclick="resetPassword()">✅ تنظیم رمز جدید</button>
+      <button class="ghost small" style="margin-top:8px;" onclick="closeForgotPassword()">🔙 انصراف</button>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  window._forgotCaptchaAnswer = generateCaptcha("forgotCaptchaBox");
+}
+
+function closeForgotPassword() {
+  const m = document.getElementById("forgotModal");
+  if (m) m.remove();
+}
+
+async function resetPassword() {
+  const phone = document.getElementById("forgotPhone").value.trim();
+  const father = document.getElementById("forgotFather").value.trim();
+  const newPass = document.getElementById("forgotNewPass").value.trim();
+  const captcha = parseInt(document.getElementById("forgotCaptcha").value);
+  
+  if (!validatePhone(phone)) return alert("شماره معتبر نیست!");
+  if (!father) return alert("نام پدر را وارد کنید!");
+  const v = validatePassword(newPass);
+  if (!v.ok) return alert(v.msg);
+  if (captcha !== window._forgotCaptchaAnswer) {
+    window._forgotCaptchaAnswer = generateCaptcha("forgotCaptchaBox");
+    document.getElementById("forgotCaptcha").value = "";
+    return alert("کپچا اشتباه است! دوباره تلاش کن.");
+  }
+  
+  const phoneHash = await sha256(phone);
+  let u = DB_DATA.users.find(x => x.phoneHash === phoneHash);
+  if (!u) u = DB_DATA.users.find(x => x.phone === phone);
+  if (!u) return alert("کاربری با این شماره پیدا نشد!");
+  
+  if (!u.fatherName || u.fatherName.trim() !== father.trim()) {
+    return alert("نام پدر مطابقت ندارد! اگر نام پدر را وارد نکرده‌اید، از پشتیبانی کمک بگیرید.");
+  }
+  
+  u.passwordHash = await sha256(newPass);
+  u.phoneHash = phoneHash;
+  delete u.phone;
+  
+  const ok = await saveData();
+  if (!ok) return alert("ذخیره نشد! دوباره تلاش کن.");
+  
+  closeForgotPassword();
+  alert("✅ رمز جدید تنظیم شد! حالا با رمز جدید وارد شوید.");
+  document.getElementById("loginPhone").value = phone;
+  document.getElementById("loginPassword").value = "";
+}
+
+function logout() {
+  if (banCheckInterval) { clearInterval(banCheckInterval); banCheckInterval = null; }
+  if (sessionTimer) { clearTimeout(sessionTimer); sessionTimer = null; }
+  if (autoUpdateInterval) { clearInterval(autoUpdateInterval); autoUpdateInterval = null; }
+  const modal = document.getElementById("fatherModal");
+  if (modal) modal.remove();
+  currentUser = null; isTeacher = false; activeTab = "news"; activeChat = "public"; viewingExamId = null;
+  localStorage.removeItem("cls_current");
+  localStorage.removeItem("cls_session_start");
+  app.classList.add("hidden"); authPage.classList.remove("hidden");
+  document.getElementById("loginPassword").value = "";
+  loginCaptchaAnswer = generateCaptcha("loginCaptchaBox");
+}
+
+function startSessionTimer() {
+  if (sessionTimer) clearTimeout(sessionTimer);
+  sessionTimer = setTimeout(() => {
+    alert("⏰ نشست شما به پایان رسید. لطفاً دوباره وارد شوید.");
+    logout();
+  }, SESSION_TIMEOUT_MS);
+}
+
+function getAvatar(user) { return user.avatar || { bg: 'bg-default', icon: '👤' }; }
+function maskPhone(phone) { if (!phone || phone.length < 7) return "***"; return phone.substring(0, 4) + "***" + phone.substring(phone.length - 3); }
+
+function showFatherNameModal() {
+  const overlay = document.createElement("div");
+  overlay.className = "modal-overlay";
+  overlay.id = "fatherModal";
+  overlay.innerHTML = `
+    <div class="modal-box">
+      <div style="font-size:50px; margin-bottom:10px;">👨</div>
+      <h2>لطفاً نام پدر خود را وارد کنید</h2>
+      <p>برای ادامه استفاده از سایت، باید نام پدر خود را بنویسید. این اطلاعات فقط یک بار پرسیده می‌شود.</p>
+      <input id="fatherNameInput" placeholder="نام پدر..." maxlength="30">
+      <button class="success" onclick="submitFatherName()">✅ تأیید و ادامه</button>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  setTimeout(() => { const inp = document.getElementById("fatherNameInput"); if (inp) inp.focus(); }, 100);
+  document.getElementById("fatherNameInput").addEventListener("keypress", function(e) { if (e.key === "Enter") submitFatherName(); });
+}
+
+async function submitFatherName() {
+  const val = document.getElementById("fatherNameInput").value.trim();
+  if (!val) return alert("لطفاً نام پدر را وارد کنید!");
+  const me = DB_DATA.users.find(u => u.phoneHash === currentUser.phoneHash);
+  if (!me) return;
+  me.fatherName = sanitize(val);
+  const ok = await saveData();
+  if (!ok) return;
+  currentUser.fatherName = sanitize(val);
+  const modal = document.getElementById("fatherModal");
+  if (modal) modal.remove();
+  alert("✅ نام پدر ثبت شد. خوش آمدید!");
+}
+
+function checkFatherName() {
+  if (!currentUser) return;
+  const me = DB_DATA.users.find(u => u.phoneHash === currentUser.phoneHash);
+  if (!me) return;
+  if (!me.fatherName || me.fatherName.trim() === "") showFatherNameModal();
+}
+
+function changeTheme(themeName) {
+  document.body.className = "theme-" + themeName;
+  localStorage.setItem("cls_theme", themeName);
+  renderContent(); 
+}
+
+async function loadData(silent = false) {
+  if (!silent) document.getElementById("authMsg").innerHTML = '<div class="msg ok">در حال دریافت اطلاعات...</div>';
   try {
     const res = await fetch(API_URL + "/latest", { headers: { "X-Master-Key": API_KEY } });
     const data = await res.json();
     if (data.record && data.record.users) { 
-      DB_DATA = data.record; 
+      if (silent) {
+        data.record.users.forEach(u => {
+          if (!DB_DATA.users.find(x => x.phoneHash === u.phoneHash)) DB_DATA.users.push(u);
+        });
+        if (data.record.chat.length >= DB_DATA.chat.length) DB_DATA.chat = data.record.chat;
+      } else {
+        DB_DATA = data.record; 
+      }
       if(!DB_DATA.attendance) DB_DATA.attendance = {};
       if(!DB_DATA.news) DB_DATA.news = {};
-      if(!DB_DATA.grades) DB_DATA.grades = [];
+      if(!DB_DATA.exams) DB_DATA.exams = [];
+      if(!DB_DATA.chat) DB_DATA.chat = [];
+      if(!DB_DATA.support) DB_DATA.support = [];
+      if(!DB_DATA.groups) DB_DATA.groups = [];
+      if(!DB_DATA.creatorBio) DB_DATA.creatorBio = "";
     }
-    document.getElementById("authMsg").innerHTML = '';
+    if (!silent) document.getElementById("authMsg").innerHTML = '';
   } catch (e) {
-    document.getElementById("authMsg").innerHTML = '<div class="msg err">خطا در ارتباط با سرور! اینترنت را چک کن.</div>';
+    if (!silent) document.getElementById("authMsg").innerHTML = '<div class="msg err">خطا در ارتباط با سرور! اینترنت را چک کن.</div>';
   }
 }
 
 async function saveData() {
   try {
-    await fetch(API_URL, {
+    const res = await fetch(API_URL, {
       method: "PUT",
       headers: { "Content-Type": "application/json", "X-Master-Key": API_KEY },
       body: JSON.stringify(DB_DATA)
     });
-  } catch (e) { console.log("خطا در ذخیره"); }
-}
-
-async function register() {
-  const name = regName.value.trim(), family = regFamily.value.trim(), phone = regPhone.value.trim();
-  if (!name || !family || !phone) return authMsg.innerHTML = '<div class="msg err">همه فیلدها را پر کن!</div>';
-  if (DB_DATA.users.find(u => u.phone === phone)) return authMsg.innerHTML = '<div class="msg err">این شماره قبلاً ثبت‌نام کرده!</div>';
-  DB_DATA.users.push({ name, family, phone, id: Date.now(), bio: "" });
-  await saveData();
-  authMsg.innerHTML = '<div class="msg ok">ثبت‌نام موفق! حالا وارد شو.</div>';
-  loginPhone.value = phone;
-  regName.value = regFamily.value = regPhone.value = "";
-}
-
-function login() {
-  const phone = loginPhone.value.trim();
-  const u = DB_DATA.users.find(x => x.phone === phone);
-  if (!u) return authMsg.innerHTML = '<div class="msg err">کاربری با این شماره پیدا نشد!</div>';
-  currentUser = u;
-  isTeacher = (localStorage.getItem("cls_teacher_owner") === phone);
-  localStorage.setItem("cls_current", phone);
-  showApp();
-}
-
-function logout() {
-  currentUser = null; isTeacher = false; activeTab = "news"; activeChat = "public";
-  localStorage.removeItem("cls_current");
-  app.classList.add("hidden"); authPage.classList.remove("hidden");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return true;
+  } catch (e) {
+    console.error("خطا در ذخیره:", e);
+    alert("⚠️ ذخیره در سرور ناموفق بود! تغییرات ممکن است از بین برود. اینترنت را چک کن.");
+    return false;
+  }
 }
 
 async function showApp() {
@@ -196,28 +611,61 @@ async function showApp() {
   currentUserEl.textContent = currentUser.name + " " + currentUser.family;
   teacherBadge.classList.toggle("hidden", !isTeacher);
   await loadData();
+  const fresh = DB_DATA.users.find(x => x.phoneHash === currentUser.phoneHash);
+  if (fresh) currentUser = fresh;
   renderTabs(); renderContent();
+  checkFatherName();
+  startSessionTimer();
+
+  if (banCheckInterval) { clearInterval(banCheckInterval); banCheckInterval = null; }
+  if (autoUpdateInterval) { clearInterval(autoUpdateInterval); autoUpdateInterval = null; }
+
+  if (!isTeacher) {
+    banCheckInterval = setInterval(async () => {
+      if (!currentUser || isTeacher) return;
+      try {
+        const res = await fetch(API_URL + "/latest", { headers: { "X-Master-Key": API_KEY } });
+        const data = await res.json();
+        if (!data.record || !data.record.users) return;
+        const freshU = data.record.users.find(x => x.phoneHash === currentUser.phoneHash);
+        if (!freshU) { alert("شما توسط مدیریت از سایت اخراج شدید."); logout(); return; }
+        if (freshU.isBanned) { alert("حساب شما مسدود شده است."); logout(); return; }
+        if (freshU.kickTrigger && freshU.kickTrigger !== currentUser.kickTrigger) { alert("شما توسط مدیریت اخراج شدید."); logout(); return; }
+        currentUser = freshU;
+      } catch (e) {}
+    }, 10000);
+  }
+
+  autoUpdateInterval = setInterval(async () => {
+    await loadData(true);
+    if (activeTab === "chat") renderChat();
+    else if (activeTab === "attendance") renderAttendance();
+    else if (activeTab === "teacher") renderTeacherPanel();
+  }, 4000);
 }
 
 function renderTabs() {
   const tabs = [
-    { id: "news", label: "📰 اخبار" },
-    { id: "attendance", label: "📋 حضور" },
-    { id: "grades", label: "📊 نمرات" },
-    { id: "chat", label: "💬 چت" },
-    { id: "support", label: "🆘 پشتیبانی" },
-    { id: "profile", label: "👤 پروفایل" },
+    { id: "news", label: "📰 اخبار" }, { id: "attendance", label: "📋 حضور" },
+    { id: "grades", label: "📝 نمرات" }, { id: "chat", label: "💬 چت" },
+    { id: "support", label: "🆘 پشتیبانی" }, { id: "profile", label: "👤 پروفایل" },
+    { id: "creator", label: "💡 سازنده" }, { id: "themes", label: "🎨 ظاهر" }, 
     { id: "teacher", label: "🔐 پنل معلم" }
   ];
-  tabsEl.innerHTML = tabs.map(t =>
-    `<button onclick="switchTab('${t.id}')" class="${activeTab===t.id?'active':''}">${t.label}</button>`
-  ).join("");
+  tabsEl.innerHTML = tabs.map(t => `<button onclick="switchTab('${t.id}')" class="${activeTab===t.id?'active':''}">${t.label}</button>`).join("");
 }
-function switchTab(id) { activeTab = id; renderTabs(); renderContent(); }
+function switchTab(id) { activeTab = id; if(id !== "grades") viewingExamId = null; renderTabs(); renderContent(); }
 
 async function renderContent() {
-  contentEl.innerHTML = "<p style='text-align:center;color:white;font-weight:bold'>در حال بارگذاری...</p>";
+  contentEl.innerHTML = "<p style='text-align:center;font-weight:bold;color:#a78bfa'>در حال بارگذاری...</p>";
   await loadData();
+  if (!isTeacher && currentUser) {
+    const u = DB_DATA.users.find(x => x.phoneHash === currentUser.phoneHash);
+    if (!u) { alert("شما توسط مدیریت از سایت اخراج شدید."); logout(); return; }
+    if (u.isBanned) { alert("حساب شما مسدود شده است."); logout(); return; }
+    if (u.kickTrigger && currentUser.kickTrigger && u.kickTrigger !== currentUser.kickTrigger) { alert("شما توسط مدیریت اخراج شدید."); logout(); return; }
+    currentUser = u;
+  }
   contentEl.innerHTML = "";
   switch(activeTab) {
     case "news": renderNews(); break;
@@ -226,235 +674,335 @@ async function renderContent() {
     case "chat": renderChat(); break;
     case "support": renderSupport(); break;
     case "profile": renderProfile(); break;
+    case "themes": renderThemes(); break; 
+    case "creator": renderCreator(); break;
     case "teacher": renderTeacherPanel(); break;
   }
 }
 
-function getDateOptions() {
-  const months = [
-    { name: "مهر", days: 30 }, { name: "آبان", days: 30 }, { name: "آذر", days: 30 },
-    { name: "دی", days: 30 }, { name: "بهمن", days: 30 }, { name: "اسفند", days: 29 },
-    { name: "فروردین", days: 31 }, { name: "اردیبهشت", days: 31 }
-  ];
-  let optionsHtml = ""; let monthCounter = 7; 
-  months.forEach(m => {
-    for(let d = 1; d <= m.days; d++) {
-       let mStr = monthCounter.toString().padStart(2, '0');
-       let dStr = d.toString().padStart(2, '0');
-       let dateStr = `1405/${mStr}/${dStr}`;
-       optionsHtml += `<option value="${dateStr}" ${selectedDate === dateStr ? 'selected' : ''}>${d} ${m.name}</option>`;
-    }
-    monthCounter++; if(monthCounter === 13) monthCounter = 1; 
-  });
-  return optionsHtml;
-}
-
-function renderNews() {
-  const news = DB_DATA.news || {};
-  const dayNews = news[selectedDate] || {};
+function viewOtherProfile(phoneHash) {
+  const u = DB_DATA.users.find(x => x.phoneHash === phoneHash);
+  if (!u) return;
   contentEl.innerHTML = `<div class="card">
-    <h2>📰 اخبار و تکالیف روز</h2>
-    <div class="row" style="margin-bottom: 16px; background: rgba(255,255,255,0.5); padding: 10px; border-radius: 8px;">
-      <label style="font-weight:bold; color:#4a148c;">📅 تاریخ:</label>
-      <select id="newsDate" onchange="changeNewsDate()" style="margin:0; flex:1; font-weight:bold; cursor:pointer;">
-        ${getDateOptions()}
-      </select>
-    </div>
-    <div style="margin-bottom:12px;"><b>📚 درس‌های امروز:</b><p style="white-space:pre-wrap;color:#555;">${dayNews.lessons || "هنوز ثبت نشده"}</p></div>
-    <div style="margin-bottom:12px;"><b>📝 تکالیف امروز:</b><p style="white-space:pre-wrap;color:#555;">${dayNews.homework || "هنوز ثبت نشده"}</p></div>
-    <div><b>🎒 وسایل لازم برای فردا:</b><p style="white-space:pre-wrap;color:#555;">${dayNews.supplies || "هنوز ثبت نشده"}</p></div>
+    <button class="small ghost" style="margin-bottom:15px;" onclick="renderChat();">🔙 بازگشت به چت</button>
+    <h2>👤 پروفایل کاربر</h2>
+    <div class="avatar-display ${getAvatar(u).bg}">${getAvatar(u).icon}</div>
+    <p style="text-align:center; margin-bottom:20px;"><b>${u.name} ${u.family}</b></p>
+    <h3>درباره من:</h3>
+    <p style="background:rgba(0,0,0,0.2); padding:10px; border-radius:8px; font-style:italic;">${u.bio || "این کاربر چیزی درباره خودش ننوشته است."}</p>
   </div>`;
-}
-
-function changeNewsDate() { selectedDate = document.getElementById("newsDate").value; renderNews(); }
-
-function renderAttendance() {
-  const att = DB_DATA.attendance || {};
-  const savedDates = Object.keys(att).sort().reverse();
-  let dateSelector = `
-    <div class="row" style="margin-bottom: 16px; background: rgba(255,255,255,0.5); padding: 10px; border-radius: 8px;">
-      <label style="font-weight:bold; color:#4a148c;">📅 تاریخ:</label>
-      <select id="attDate" onchange="changeAttDate()" style="margin:0; flex:1; font-weight:bold; cursor:pointer;">${getDateOptions()}</select>
-    </div>`;
-  if (savedDates.length > 0) {
-    dateSelector += `<div style="margin-bottom:16px; font-size:13px;">تاریخ‌های ثبت شده: <br> ` + savedDates.map(d => `<span class="badge" style="cursor:pointer; margin:4px; display:inline-block;" onclick="setAttDate('${d}')">${d}</span>`).join("") + `</div>`;
-  }
-  const dayAtt = att[selectedDate] || {};
-  const rows = DB_DATA.users.map(u => {
-    const s = dayAtt[u.phone];
-    const label = s === true ? "✅ حاضر" : s === false ? "❌ غایب" : "⏳ نامشخص";
-    const btns = isTeacher ? `<button class="small success" onclick="setAtt('${u.phone}',true)">حاضر</button> <button class="small danger" onclick="setAtt('${u.phone}',false)">غایب</button>` : "";
-    return `<div class="list-item"><span>${u.name} ${u.family}</span><span class="row"><span>${label}</span>${btns}</span></div>`;
-  }).join("");
-  contentEl.innerHTML = `<div class="card"><h2>📋 حضور و غیاب</h2>${dateSelector}<hr style="border:0; border-top:1px dashed #ccc; margin-bottom:16px;">${rows || "<p>کسی نیست</p>"}</div>`;
-}
-
-function changeAttDate() { selectedDate = document.getElementById("attDate").value; renderAttendance(); }
-function setAttDate(d) { selectedDate = d; renderAttendance(); }
-async function setAtt(phone, val) {
-  if (!isTeacher) return alert("فقط معلم!");
-  if (!DB_DATA.attendance[selectedDate]) DB_DATA.attendance[selectedDate] = {};
-  DB_DATA.attendance[selectedDate][phone] = val; 
-  await saveData(); renderAttendance();
-}
-
-// ===== نمرات (کارت های تفکیک شده بر اساس درس) =====
-function renderGrades() {
-  const grades = DB_DATA.grades || [];
-  let html = "";
-  
-  if (isTeacher) {
-    html = `<h3>نمرات کل کلاس:</h3>` + DB_DATA.users.map(u => {
-      const g = grades.filter(x => x.phone === u.phone);
-      return `<div class="list-item" style="background:rgba(255,255,255,0.5); margin-bottom:5px; border-radius:8px;"><span><b>${u.name} ${u.family}</b></span><span>${g.map(x=>`${x.subject}: <b style="color:#27ae60">${x.score}</b>`).join(" | ") || "بدون نمره"}</span></div>`;
-    }).join("");
-  } else {
-    const my = grades.filter(x => x.phone === currentUser.phone);
-    if (my.length === 0) {
-      html = "<p style='text-align:center; color:#888'>هنوز نمره‌ای برای شما ثبت نشده است.</p>";
-    } else {
-      // آیکون برای هر درس
-      const icons = { "ریاضی": "➗", "علوم": "🔬", "فارسی": "📖", "مطالعات": "🗺️", "قرآن": "🕌", "نگارش": "✍️", "ورزش": "⚽", "انگلیسی": "🇬🇧" };
-      
-      html = `<h3>کارنامه من:</h3><div class="grades-grid">` + my.map(x => {
-        let icon = icons[x.subject] || "📝";
-        return `<div class="grade-card">
-          <div class="grade-icon">${icon}</div>
-          <div class="grade-subject">${x.subject}</div>
-          <div class="grade-score">${x.score}</div>
-        </div>`;
-      }).join("") + `</div>`;
-    }
-  }
-  contentEl.innerHTML = `<div class="card"><h2>📊 نمرات</h2>${html}</div>`;
-}
-
-// ===== چت =====
-function renderChat() {
-  const users = DB_DATA.users;
-  const groups = DB_DATA.groups || [];
-  const others = users.filter(u => u.phone !== currentUser.phone);
-
-  let convList = `<div class="group-item ${activeChat==='public'?'active':''}" onclick="openChat('public')"><span>🌐 چت عمومی</span></div>`;
-  convList += `<div class="section-title">👥 گروه‌ها</div>`;
-  convList += groups.map(g => `<div class="group-item ${activeChat==='group:'+g.id?'active':''}" onclick="openChat('group:${g.id}')"><span>👥 ${g.name}</span></div>`).join("") || "<p style='font-size:13px;color:#888'>گروهی نیست</p>";
-  convList += `<div class="row" style="margin-top:8px"><input id="newGroupName" placeholder="اسم گروه جدید" style="margin:0"><button class="small" onclick="createGroup()">+ گروه</button></div>`;
-  convList += `<div class="section-title">💬 چت خصوصی</div>`;
-  convList += others.map(u => `<div class="group-item ${activeChat==='pv:'+u.phone?'active':''}" onclick="openChat('pv:${u.phone}')"><span>${u.name} ${u.family}</span></div>`).join("") || "<p style='font-size:13px;color:#888'>کسی نیست</p>";
-
-  let msgsHtml = "";
-  let title = "";
-  const allMsgs = DB_DATA.chat || [];
-  
-  if (activeChat === "public") {
-    title = "🌐 چت عمومی"; msgsHtml = allMsgs.filter(m => !m.to && !m.group).map(m => renderMsg(m)).join("");
-  } else if (activeChat.startsWith("pv:")) {
-    const other = activeChat.slice(3); const otherUser = users.find(x => x.phone === other);
-    title = "💬 چت خصوصی با " + (otherUser ? otherUser.name : "?");
-    msgsHtml = allMsgs.filter(m => (m.from === currentUser.phone && m.to === other) || (m.from === other && m.to === currentUser.phone)).map(m => renderMsg(m)).join("");
-  } else if (activeChat.startsWith("group:")) {
-    const gid = activeChat.slice(6); const g = groups.find(x => x.id == gid);
-    if (g) { title = "👥 " + g.name; msgsHtml = allMsgs.filter(m => m.group == g.id).map(m => renderMsg(m)).join(""); }
-  }
-  if (!msgsHtml) msgsHtml = "<p style='color:#888;text-align:center'>هنوز پیامی نیست</p>";
-
-  contentEl.innerHTML = `<div class="card">
-    <h2>💬 چت</h2>
-    <div style="display:grid;grid-template-columns:1fr 2fr;gap:12px" class="chat-layout">
-      <div style="background:rgba(255,255,255,0.5);padding:8px;border-radius:8px;max-height:420px;overflow-y:auto">${convList}</div>
-      <div>
-        <h3>${title}</h3>
-        <div class="chat-box" id="chatBox">${msgsHtml}</div>
-        <div class="row"><input id="chatInput" placeholder="پیامت..." style="margin:0" onkeypress="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">ارسال</button></div>
-      </div>
-    </div>
-  </div>`;
-  const box = document.getElementById("chatBox"); if (box) box.scrollTop = box.scrollHeight;
-}
-
-function renderMsg(m) {
-  const mine = m.from === currentUser.phone;
-  const from = DB_DATA.users.find(u => u.phone === m.from);
-  let timeStr = "";
-  if(m.time) { timeStr = new Date(m.time).toLocaleTimeString('fa-IR', {hour: '2-digit', minute:'2-digit'}); }
-  return `<div class="chat-msg ${mine?'mine':'other'}"><div class="name">${from ? from.name : "?"}</div>${m.text}<div class="time">${timeStr}</div></div>`;
-}
-function openChat(c) { activeChat = c; renderChat(); }
-async function sendChat() {
-  const t = chatInput.value.trim(); if (!t) return;
-  const msg = { from: currentUser.phone, text: t, time: Date.now() };
-  if (activeChat.startsWith("pv:")) msg.to = activeChat.slice(3);
-  else if (activeChat.startsWith("group:")) msg.group = activeChat.slice(6);
-  DB_DATA.chat.push(msg); await saveData(); renderChat();
-}
-async function createGroup() {
-  const name = newGroupName.value.trim(); if (!name) return alert("اسم گروه را بنویس");
-  DB_DATA.groups.push({ id: Date.now(), name, members: DB_DATA.users.map(u => u.phone) });
-  await saveData(); renderChat();
-}
-
-function renderSupport() {
-  const msgs = DB_DATA.support || [];
-  const owner = localStorage.getItem("cls_teacher_owner"); const isSupporter = owner && owner === currentUser.phone;
-  const html = msgs.map(m => {
-    if (m.type === "q") { const u = DB_DATA.users.find(x => x.phone === m.from); return `<div class="chat-msg question"><div class="name">❓ ${u?u.name:"?"}</div>${m.text}</div>`;
-    } else { return `<div class="chat-msg answer"><div class="name">✅ پاسخ پشتیبان</div>${m.text}</div>`; }
-  }).join("") || "<p style='color:#888'>هنوز سؤالی پرسیده نشده</p>";
-  contentEl.innerHTML = `<div class="card"><h2>🆘 پشتیبانی</h2><p style="font-size:13px;color:#888;margin-bottom:8px">${isSupporter ? "✅ شما پشتیبان هستید" : "سؤالت را بپرس"}</p><div class="chat-box" id="supportBox">${html}</div><div class="row"><input id="supportInput" placeholder="سؤالت..." style="margin:0"><button onclick="sendSupport()">ارسال سؤال</button></div></div>`;
-}
-async function sendSupport() {
-  const t = supportInput.value.trim(); if (!t) return;
-  DB_DATA.support.push({ type: "q", from: currentUser.phone, text: t, time: Date.now() });
-  await saveData(); renderSupport();
 }
 
 function renderProfile() {
-  const me = DB_DATA.users.find(u => u.phone === currentUser.phone);
-  contentEl.innerHTML = `<div class="card"><h2>👤 پروفایل من</h2><p style="margin-bottom:8px"><b>نام:</b> ${me.name} ${me.family}</p><p style="margin-bottom:12px"><b>شماره:</b> ${me.phone}</p><b>درباره من:</b><textarea id="bioInput" rows="4" style="margin-top:8px">${me.bio || ""}</textarea><button onclick="saveBio()">💾 ذخیره</button></div>`;
+  const me = DB_DATA.users.find(u => u.phoneHash === currentUser.phoneHash);
+  let avatarsHtml = AVATARS.map((av, index) => {
+    const isSelected = me.avatar && me.avatar.bg === av.bg;
+    return `<div class="avatar-option ${av.bg} ${isSelected ? 'selected' : ''}" onclick="selectAvatar(${index})">${av.icon}</div>`;
+  }).join("");
+  contentEl.innerHTML = `<div class="card">
+    <h2>👤 پروفایل من</h2>
+    <div class="avatar-display ${getAvatar(me).bg}">${getAvatar(me).icon}</div>
+    <p style="text-align:center; margin-bottom:20px;"><b>${me.name} ${me.family}</b></p>
+    <h3>آواتار خود را انتخاب کنید:</h3>
+    <div class="avatar-grid">${avatarsHtml}</div>
+    <h3>درباره من:</h3>
+    <textarea id="bioInput" rows="3" style="margin-top:8px">${me.bio || ""}</textarea>
+    <button onclick="saveProfile()">💾 ذخیره تغییرات</button>
+  </div>`;
 }
-async function saveBio() {
-  const me = DB_DATA.users.find(u => u.phone === currentUser.phone);
-  me.bio = bioInput.value; await saveData(); alert("✅ ذخیره شد!");
+
+async function selectAvatar(index) {
+  const me = DB_DATA.users.find(u => u.phoneHash === currentUser.phoneHash);
+  const oldAvatar = me.avatar;
+  me.avatar = AVATARS[index];
+  const ok = await saveData();
+  if (!ok) { me.avatar = oldAvatar; return; }
+  currentUser.avatar = AVATARS[index];
+  renderProfile();
+}
+
+async function saveProfile() {
+  const me = DB_DATA.users.find(u => u.phoneHash === currentUser.phoneHash);
+  const oldBio = me.bio;
+  me.bio = sanitize(document.getElementById("bioInput").value);
+  const ok = await saveData(); 
+  if (!ok) { me.bio = oldBio; return; }
+  alert("✅ پروفایل ذخیره شد!");
+}
+
+function renderCreator() {
+  contentEl.innerHTML = `<div class="card" style="text-align:center;">
+    <h2>💡 درباره سازنده</h2>
+    <div style="font-size:50px; margin-bottom:15px;">👨‍💻</div>
+    <p style="line-height:1.8; font-size:15px;">${DB_DATA.creatorBio || "هنوز متنی توسط معلم نوشته نشده است."}</p>
+  </div>`;
 }
 
 function renderTeacherPanel() {
   if (!isTeacher) {
-    contentEl.innerHTML = `<div class="card"><h2>🔐 ورود معلم</h2><p style="margin-bottom:12px;color:#888">کد مخصوص را وارد کن:</p><input id="codeInput" placeholder="کد ورود" type="password"><button onclick="checkCode()">ورود</button></div>`;
+    contentEl.innerHTML = `<div class="card"><h2>🔐 ورود معلم</h2><p style="margin-bottom:12px;">کد مخصوص را وارد کن:</p><input id="codeInput" placeholder="کد ورود" type="password"><button onclick="checkCode()">ورود</button></div>`;
     return;
   }
   const dayNews = (DB_DATA.news || {})[selectedDate] || {};
+  let usersHtml = DB_DATA.users.map(u => {
+    if (u.phoneHash === currentUser.phoneHash) return "";
+    let status = u.isBanned ? "<span style='color:#e74c3c'>(مسدود)</span>" : (u.isMuted ? "<span style='color:#f39c12'>(سکوت)</span>" : "<span style='color:#2ecc71'>(فعال)</span>");
+    return `<div class="list-item">
+      <span>${u.name} ${u.family} ${status}<br><small style="color:#888;">نام پدر: ${u.fatherName || "نامشخص"}</small></span>
+      <div class="row">
+        <button class="small warning" onclick="toggleMute('${u.phoneHash}')">${u.isMuted ? 'آن‌میوت' : 'سکوت'}</button>
+        <button class="small danger" onclick="toggleBan('${u.phoneHash}')">${u.isBanned ? 'آن‌بن' : 'بن'}</button>
+        <button class="small ghost" onclick="kickUser('${u.phoneHash}')">اخراج</button>
+      </div>
+    </div>`;
+  }).join("");
   contentEl.innerHTML = `<div class="card"><h2>🔐 پنل معلم</h2><div class="msg ok">✅ شما معلم/پشتیبان هستید</div>
+    <h3>👥 مدیریت دانش‌آموزان</h3>
+    <div style="background:rgba(0,0,0,0.2); border-radius:10px; padding:10px; margin-bottom:20px;">${usersHtml || "<p>دانش‌آموزی ثبت‌نام نکرده است.</p>"}</div>
     <h3>📰 ویرایش اخبار</h3>
     <div class="row" style="margin-bottom: 12px;"><label style="font-weight:bold;">📅 تاریخ:</label><select id="tDate" onchange="changeTeacherDate()" style="margin:0; font-weight:bold;">${getDateOptions()}</select></div>
     <label>درس‌های امروز:</label><textarea id="tLessons" rows="2">${dayNews.lessons||""}</textarea>
     <label>تکالیف امروز:</label><textarea id="tHomework" rows="2">${dayNews.homework||""}</textarea>
     <label>وسایل فردا:</label><textarea id="tSupplies" rows="2">${dayNews.supplies||""}</textarea>
     <button onclick="saveNews()">💾 ذخیره اخبار این روز</button>
-
-    <h3>📊 ثبت نمره</h3>
-    <input id="gPhone" placeholder="شماره دانش‌آموز">
-    <input id="gSubject" placeholder="اسم درس (مثلاً ریاضی، علوم)">
-    <input id="gScore" placeholder="نمره" type="number">
-    <button onclick="addGrade()">افزودن نمره</button>
+    <h3 style="margin-top:24px; color:#f39c12;">💡 ویرایش بخش سازنده</h3>
+    <textarea id="creatorBioInput" rows="3">${DB_DATA.creatorBio || ""}</textarea>
+    <button class="success" onclick="saveCreatorBio()">💾 ذخیره متن سازنده</button>
   </div>`;
 }
+
+async function toggleBan(phoneHash) {
+  const u = DB_DATA.users.find(x => x.phoneHash === phoneHash);
+  if (!u) return;
+  const oldBan = u.isBanned, oldMute = u.isMuted;
+  u.isBanned = !u.isBanned;
+  if (u.isBanned) u.isMuted = false;
+  const ok = await saveData();
+  if (!ok) { u.isBanned = oldBan; u.isMuted = oldMute; return; }
+  renderTeacherPanel();
+}
+async function toggleMute(phoneHash) {
+  const u = DB_DATA.users.find(x => x.phoneHash === phoneHash);
+  if (!u) return;
+  const oldMute = u.isMuted;
+  u.isMuted = !u.isMuted;
+  const ok = await saveData();
+  if (!ok) { u.isMuted = oldMute; return; }
+  renderTeacherPanel();
+}
+async function kickUser(phoneHash) {
+  if (!confirm("این کاربر اخراج شود؟")) return;
+  const target = DB_DATA.users.find(u => u.phoneHash === phoneHash);
+  if (!target) return;
+  target.kickTrigger = Date.now();
+  const ok = await saveData();
+  if (!ok) return;
+  alert("کاربر در صورت آنلاین بودن، از سایت اخراج خواهد شد.");
+  renderTeacherPanel();
+}
+
+async function saveCreatorBio() {
+  DB_DATA.creatorBio = sanitize(document.getElementById("creatorBioInput").value);
+  const ok = await saveData();
+  if (!ok) return;
+  alert("✅ متن بخش سازنده ذخیره شد!");
+}
+
+function renderThemes() {
+  const currentTheme = localStorage.getItem("cls_theme") || "gaming";
+  contentEl.innerHTML = `<div class="card">
+    <h2>🎨 حالت پس‌زمینه را انتخاب کنید</h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+      <button class="${currentTheme==='gaming'?'success':'ghost'}" style="height:80px;" onclick="changeTheme('gaming')">🌌 گیمینگ</button>
+      <button class="${currentTheme==='ocean'?'success':'ghost'}" style="height:80px;" onclick="changeTheme('ocean')">🌊 اقیانوس</button>
+      <button class="${currentTheme==='sunset'?'success':'ghost'}" style="height:80px;" onclick="changeTheme('sunset')">🌅 غروب</button>
+      <button class="${currentTheme==='light'?'success':'ghost'}" style="height:80px;" onclick="changeTheme('light')">☀️ روز</button>
+    </div>
+  </div>`;
+}
+
+function getDateOptions() { 
+  const months = [ { name: "مهر", days: 30 }, { name: "آبان", days: 30 }, { name: "آذر", days: 30 }, { name: "دی", days: 30 }, { name: "بهمن", days: 30 }, { name: "اسفند", days: 29 }, { name: "فروردین", days: 31 }, { name: "اردیبهشت", days: 31 } ];
+  let optionsHtml = ""; let monthCounter = 7; 
+  months.forEach(m => { for(let d = 1; d <= m.days; d++) { let mStr = monthCounter.toString().padStart(2, '0'); let dStr = d.toString().padStart(2, '0'); let dateStr = `1405/${mStr}/${dStr}`; optionsHtml += `<option value="${dateStr}" ${selectedDate === dateStr ? 'selected' : ''}>${d} ${m.name}</option>`; } monthCounter++; if(monthCounter === 13) monthCounter = 1; });
+  return optionsHtml;
+}
+
+function renderNews() { 
+  const news = DB_DATA.news || {}; const dayNews = news[selectedDate] || {};
+  contentEl.innerHTML = `<div class="card"><h2>📰 اخبار و تکالیف روز</h2>
+    <div class="row" style="margin-bottom: 16px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px;">
+      <label style="font-weight:bold;">📅 تاریخ:</label><select id="newsDate" onchange="changeNewsDate()" style="margin:0; flex:1; font-weight:bold; cursor:pointer;">${getDateOptions()}</select>
+    </div>
+    <div style="margin-bottom:12px;"><b>📚 درس‌های امروز:</b><p style="white-space:pre-wrap;">${dayNews.lessons || "هنوز ثبت نشده"}</p></div>
+    <div style="margin-bottom:12px;"><b>📝 تکالیف امروز:</b><p style="white-space:pre-wrap;">${dayNews.homework || "هنوز ثبت نشده"}</p></div>
+    <div><b>🎒 وسایل لازم برای فردا:</b><p style="white-space:pre-wrap;">${dayNews.supplies || "هنوز ثبت نشده"}</p></div>
+  </div>`;
+}
+function changeNewsDate() { selectedDate = document.getElementById("newsDate").value; renderNews(); }
+
+function renderAttendance() { 
+  const att = DB_DATA.attendance || {}; const savedDates = Object.keys(att).sort().reverse();
+  let dateSelector = `<div class="row" style="margin-bottom: 16px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px;"><label style="font-weight:bold;">📅 تاریخ:</label><select id="attDate" onchange="changeAttDate()" style="margin:0; flex:1; font-weight:bold; cursor:pointer;">${getDateOptions()}</select></div>`;
+  if (savedDates.length > 0) { dateSelector += `<div style="margin-bottom:16px; font-size:13px;">تاریخ‌های ثبت شده: <br> ` + savedDates.map(d => `<span class="badge" style="cursor:pointer; margin:4px; display:inline-block;" onclick="setAttDate('${d}')">${d}</span>`).join("") + `</div>`; }
+  const dayAtt = att[selectedDate] || {};
+  const rows = DB_DATA.users.map(u => { const s = dayAtt[u.phoneHash]; const label = s === true ? "✅ حاضر" : s === false ? "❌ غایب" : "⏳ نامشخص"; const btns = isTeacher ? `<button class="small success" onclick="setAtt('${u.phoneHash}',true)">حاضر</button> <button class="small danger" onclick="setAtt('${u.phoneHash}',false)">غایب</button>` : ""; return `<div class="list-item"><span>${u.name} ${u.family}</span><span class="row"><span>${label}</span>${btns}</span></div>`; }).join("");
+  contentEl.innerHTML = `<div class="card"><h2>📋 حضور و غیاب</h2>${dateSelector}<hr style="border:0; border-top:1px dashed #444; margin-bottom:16px;">${rows || "<p>کسی نیست</p>"}</div>`;
+}
+function changeAttDate() { selectedDate = document.getElementById("attDate").value; renderAttendance(); }
+function setAttDate(d) { selectedDate = d; renderAttendance(); }
+async function setAtt(phoneHash, val) { if (!isTeacher) return alert("فقط معلم!"); if (!DB_DATA.attendance[selectedDate]) DB_DATA.attendance[selectedDate] = {}; const oldVal = DB_DATA.attendance[selectedDate][phoneHash]; DB_DATA.attendance[selectedDate][phoneHash] = val; const ok = await saveData(); if (!ok) { if (oldVal === undefined) delete DB_DATA.attendance[selectedDate][phoneHash]; else DB_DATA.attendance[selectedDate][phoneHash] = oldVal; return; } renderAttendance(); }
+
+function renderGrades() { 
+  const exams = DB_DATA.exams || [];
+  if (isTeacher) {
+    let html = `<h3>مدیریت آزمون‌ها</h3><div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 10px; margin-bottom: 20px;"><b>➕ ساخت آزمون جدید:</b><div class="row" style="margin-top:10px;"><input id="newExamTitle" placeholder="مثلاً: امتحان ریاضی آبان" style="margin:0; flex:2;"><button class="small success" onclick="createExam()">ساخت آزمون</button></div></div>`;
+    if (exams.length === 0) { html += "<p>هنوز آزمونی ساخته نشده است.</p>"; } else {
+      exams.forEach(exam => {
+        html += `<div style="background:rgba(0,0,0,0.2); border-radius:12px; padding:15px; margin-bottom:15px; border-right:5px solid #f39c12; border-top:1px solid rgba(255,255,255,0.1);"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><b style="color:#f39c12; font-size:18px;">${exam.title}</b><button class="small danger" onclick="deleteExam(${exam.id})">حذف آزمون</button></div>`;
+        DB_DATA.users.forEach(u => { const result = exam.results.find(r => r.phoneHash === u.phoneHash) || { score: "", note: "" }; html += `<div style="border-top:1px solid #444; padding-top:10px; margin-top:10px;"><b>${u.name} ${u.family}:</b><div class="row" style="margin-top:5px;"><input id="score_${exam.id}_${u.phoneHash}" value="${result.score}" placeholder="نمره" type="number" style="width:80px; margin:0;"><input id="note_${exam.id}_${u.phoneHash}" value="${result.note}" placeholder="یادداشت معلم..." style="margin:0; flex:1;"><button class="small" onclick="saveExamResult(${exam.id}, '${u.phoneHash}')">💾 ثبت</button></div></div>`; });
+        html += `</div>`;
+      });
+    }
+    contentEl.innerHTML = `<div class="card"><h2>📝 نمرات و آزمون‌ها</h2>${html}</div>`;
+  } else {
+    if (viewingExamId !== null) {
+      const exam = exams.find(e => e.id === viewingExamId); if (!exam) { viewingExamId = null; renderGrades(); return; }
+      const result = exam.results.find(r => r.phoneHash === currentUser.phoneHash) || { score: "ثبت نشده", note: "یادداشتی ثبت نشده است." };
+      contentEl.innerHTML = `<div class="card"><button class="small ghost" style="margin-bottom:15px;" onclick="viewingExamId=null; renderGrades();">🔙 بازگشت به لیست</button><div class="exam-card"><div class="exam-title">${exam.title}</div><div style="font-size:13px; margin-bottom:10px;">نمره شما در این آزمون:</div><div class="exam-score">${result.score}</div><div style="font-size:13px; margin-top:15px; margin-bottom:10px;">یادداشت معلم:</div><div class="exam-note">${result.note || "معلم برای این آزمون یادداشتی ننوشته است."}</div></div></div>`;
+    } else {
+      let html = `<h3>لیست آزمون‌ها:</h3><p style="font-size:13px; margin-bottom:15px;">برای دیدن نمره و یادداشت، روی هر آزمون کلیک کنید.</p>`;
+      const myExams = exams.filter(exam => exam.results.some(r => r.phoneHash === currentUser.phoneHash && r.score !== ""));
+      if (myExams.length === 0) { html += "<p style='text-align:center;'>هنوز نمره‌ای برای شما ثبت نشده است.</p>"; } else { myExams.forEach(exam => { html += `<button class="exam-btn" onclick="viewingExamId=${exam.id}; renderGrades();">📄 ${exam.title}</button>`; }); }
+      contentEl.innerHTML = `<div class="card"><h2>📊 کارنامه من</h2>${html}</div>`;
+    }
+  }
+}
+async function createExam() { const title = sanitize(document.getElementById("newExamTitle").value.trim()); if (!title) return alert("اسم آزمون را بنویسید."); DB_DATA.exams.push({ id: Date.now(), title: title, results: [] }); const ok = await saveData(); if (!ok) { DB_DATA.exams = DB_DATA.exams.filter(e => e.title !== title); return; } renderGrades(); }
+async function deleteExam(id) { if (!confirm("مطمئنی می‌خوای این آزمون حذف بشه؟")) return; const backup = JSON.parse(JSON.stringify(DB_DATA.exams)); DB_DATA.exams = DB_DATA.exams.filter(e => e.id !== id); const ok = await saveData(); if (!ok) { DB_DATA.exams = backup; return; } renderGrades(); }
+async function saveExamResult(examId, phoneHash) { const exam = DB_DATA.exams.find(e => e.id === examId); if (!exam) return; const scoreVal = document.getElementById(`score_${examId}_${phoneHash}`).value.trim(); const noteVal = sanitize(document.getElementById(`note_${examId}_${phoneHash}`).value.trim()); let resultIndex = exam.results.findIndex(r => r.phoneHash === phoneHash); const oldResult = resultIndex !== -1 ? { ...exam.results[resultIndex] } : null; if (resultIndex !== -1) { exam.results[resultIndex].score = scoreVal; exam.results[resultIndex].note = noteVal; } else { exam.results.push({ phoneHash: phoneHash, score: scoreVal, note: noteVal }); } const ok = await saveData(); if (!ok) { if (oldResult) exam.results[resultIndex] = oldResult; else exam.results = exam.results.filter(r => r.phoneHash !== phoneHash); return; } alert("✅ نمره و یادداشت ذخیره شد."); }
+
+function renderChat() { 
+  const users = DB_DATA.users; const groups = DB_DATA.groups || []; const others = users.filter(u => u.phoneHash !== currentUser.phoneHash);
+  let convList = `<div class="group-item ${activeChat==='public'?'active':''}" onclick="openChat('public')"><span>🌐 چت عمومی</span></div>`;
+  convList += `<div class="section-title">👥 گروه‌ها</div>`;
+  convList += groups.map(g => `<div class="group-item ${activeChat==='group:'+g.id?'active':''}" onclick="openChat('group:${g.id}')"><span>👥 ${g.name}</span></div>`).join("") || "<p style='font-size:13px;'>گروهی نیست</p>";
+  convList += `<div class="row" style="margin-top:8px"><input id="newGroupName" placeholder="اسم گروه جدید" style="margin:0"><button class="small" onclick="createGroup()">+ گروه</button></div>`;
+  convList += `<div class="section-title">💬 چت خصوصی</div>`;
+  convList += others.map(u => `<div class="group-item ${activeChat==='pv:'+u.phoneHash?'active':''}" onclick="openChat('pv:${u.phoneHash}')"><span>${u.name} ${u.family}</span></div>`).join("") || "<p style='font-size:13px;'>کسی نیست</p>";
+  
+  let msgsHtml = ""; let title = ""; const allMsgs = DB_DATA.chat || [];
+  
+  if (activeChat === "public") { title = "🌐 چت عمومی"; msgsHtml = allMsgs.filter(m => !m.to && !m.group).map(m => renderMsg(m)).join(""); } 
+  else if (activeChat.startsWith("pv:")) { const other = activeChat.slice(3); const otherUser = users.find(x => x.phoneHash === other); title = "💬 چت خصوصی با " + (otherUser ? otherUser.name : "ناشناس"); msgsHtml = allMsgs.filter(m => (m.from === currentUser.phoneHash && m.to === other) || (m.from === other && m.to === currentUser.phoneHash)).map(m => renderMsg(m)).join(""); } 
+  else if (activeChat.startsWith("group:")) { const gid = activeChat.slice(6); const g = groups.find(x => x.id == gid); if (g) { title = "👥 " + g.name; msgsHtml = allMsgs.filter(m => m.group == g.id).map(m => renderMsg(m)).join(""); } }
+  if (!msgsHtml) msgsHtml = "<p style='text-align:center'>هنوز پیامی نیست</p>";
+
+  let inputHtml = "";
+  if (currentUser.isMuted) {
+    inputHtml = `<div class="msg err" style="text-align:center;">🚫 شما توسط مدیریت سکوت شده‌اید و نمی‌توانید پیام بفرستید.</div>`;
+  } else {
+    inputHtml = `<div class="row"><input id="chatInput" placeholder="پیامت..." style="margin:0" onkeypress="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">ارسال</button></div>`;
+  }
+
+  contentEl.innerHTML = `<div class="card"><h2>💬 چت</h2>
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:12px;min-width:0;" class="chat-layout">
+      <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:8px;max-height:420px;overflow-y:auto;min-width:0;">${convList}</div>
+      <div style="min-width:0; overflow:hidden;">
+        <h3>${title}</h3>
+        <div class="chat-box" id="chatBox">${msgsHtml}</div>
+        ${inputHtml}
+      </div>
+    </div>
+  </div>`;
+  
+  const box = document.getElementById("chatBox"); if (box) box.scrollTop = box.scrollHeight;
+}
+
+function renderMsg(m) { 
+  const mine = m.from === currentUser.phoneHash; 
+  const from = DB_DATA.users.find(u => u.phoneHash === m.from); 
+  let timeStr = ""; if(m.time) { timeStr = new Date(m.time).toLocaleTimeString('fa-IR', {hour: '2-digit', minute:'2-digit'}); } 
+  const av = from ? getAvatar(from) : { bg: 'bg-default', icon: '👤' };
+  const clickAction = mine ? '' : `onclick="viewOtherProfile('${m.from}')"`; 
+  return `<div class="chat-msg ${mine?'mine':'other'}" ${clickAction}><div class="chat-header"><div class="chat-avatar ${av.bg}">${av.icon}</div><div class="name">${from ? from.name : "?"}</div></div>${sanitize(m.text)}<div class="time">${timeStr}</div></div>`; 
+}
+
+function openChat(c) { activeChat = c; renderChat(); }
+async function sendChat() { 
+  if (currentUser.isMuted) return alert("شما سکوت هستید!");
+  const now = Date.now();
+  if (now - lastMessageTime < RATE_LIMIT_MS) return alert("⏳ لطفاً کمی صبر کن و بعد پیام بفرست.");
+  const t = sanitize(chatInput.value.trim()); if (!t) return; 
+  const msg = { from: currentUser.phoneHash, text: t, time: now }; 
+  if (activeChat.startsWith("pv:")) msg.to = activeChat.slice(3); else if (activeChat.startsWith("group:")) msg.group = activeChat.slice(6); 
+  DB_DATA.chat.push(msg); lastMessageTime = now;
+  const ok = await saveData(); if (!ok) { DB_DATA.chat = DB_DATA.chat.filter(m => m !== msg); return; } renderChat(); 
+}
+async function createGroup() { 
+  if (currentUser.isMuted) return alert("شما سکوت هستید!");
+  const name = sanitize(newGroupName.value.trim()); if (!name) return alert("اسم گروه را بنویس"); 
+  const group = { id: Date.now(), name, members: DB_DATA.users.map(u => u.phoneHash) };
+  DB_DATA.groups.push(group); 
+  const ok = await saveData(); if (!ok) { DB_DATA.groups = DB_DATA.groups.filter(g => g.id !== group.id); return; } renderChat(); 
+}
+
+function renderSupport() { 
+  const msgs = DB_DATA.support || []; const owner = localStorage.getItem("cls_teacher_owner"); const isSupporter = owner && owner === currentUser.phoneHash;
+  let html = "";
+  if (isSupporter) {
+    if (msgs.length === 0) { html = `<div style="text-align:center; padding:20px;"><h3>👋 سلام!</h3><p>هنوز کسی پیامی نفرستاده است.</p></div>`; } else {
+      html = msgs.map(m => {
+        if (m.type === "q") { const u = DB_DATA.users.find(x => x.phoneHash === m.from); return `<div class="chat-msg question"><button class="del-btn" onclick="deleteSupportMsg(${m.id})">×</button><div class="name">❓ سوال از: ${u?u.name:"?"}</div>${sanitize(m.text)}<div class="row" style="margin-top:8px;"><input id="ans_${m.id}" placeholder="پاسخ شما..." style="margin:0; padding:6px; font-size:12px;"><button class="small success" onclick="answerSupport(${m.id})">ارسال پاسخ</button></div></div>`;
+        } else { return `<div class="chat-msg answer" style="margin-right:20px;"><button class="del-btn" onclick="deleteSupportMsg(${m.id})">×</button><div class="name">✅ پاسخ پشتیبان:</div>${sanitize(m.text)}</div>`; }
+      }).join("");
+    }
+  } else {
+    const myQuestions = msgs.filter(m => m.type === "q" && m.from === currentUser.phoneHash);
+    if (myQuestions.length === 0) { html = `<div style="text-align:center; padding:20px;"><h3>👋 سلام!</h3><p>چه کمکی می‌تونم بکنم؟ در سریع‌ترین زمان پاسخ می‌دم.</p></div>`; } 
+    else {
+      html = msgs.filter(m => (m.type === "q" && m.from === currentUser.phoneHash) || (m.type === "a" && msgs.find(q => q.id === m.replyTo && q.from === currentUser.phoneHash))).map(m => {
+        if (m.type === "q") { return `<div class="chat-msg question"><div class="name">❓ سوال شما:</div>${sanitize(m.text)}</div>`; } else { return `<div class="chat-msg answer" style="margin-right:20px;"><div class="name">✅ پاسخ پشتیبان:</div>${sanitize(m.text)}</div>`; }
+      }).join("");
+    }
+  }
+  let inputHtml = "";
+  if (!isSupporter) { 
+    if(currentUser.isMuted) inputHtml = `<div class="msg err" style="text-align:center;">🚫 شما سکوت هستید و نمی‌توانید سوال بپرسید.</div>`;
+    else inputHtml = `<div class="row"><input id="supportInput" placeholder="سوال خود را بنویسید..." style="margin:0" onkeypress="if(event.key==='Enter')sendSupport()"><button onclick="sendSupport()">ارسال سوال</button></div>`; 
+  } 
+  else { inputHtml = `<p style="text-align:center; font-weight:bold; font-size:13px;">شما در حال مشاهده پیام‌های کاربران هستید.</p>`; }
+  contentEl.innerHTML = `<div class="card"><h2>🆘 پشتیبانی</h2><div class="chat-box" id="supportBox">${html}</div>${inputHtml}</div>`;
+  const box = document.getElementById("supportBox"); if (box) box.scrollTop = box.scrollHeight;
+}
+async function sendSupport() { 
+  if (currentUser.isMuted) return alert("شما سکوت هستید!");
+  const t = sanitize(document.getElementById("supportInput").value.trim()); if (!t) return; 
+  const msg = { id: Date.now(), type: "q", from: currentUser.phoneHash, text: t, time: Date.now() };
+  DB_DATA.support.push(msg); 
+  const ok = await saveData(); if (!ok) { DB_DATA.support = DB_DATA.support.filter(m => m.id !== msg.id); return; } renderSupport(); 
+}
+async function answerSupport(qid) { const t = sanitize(document.getElementById(`ans_${qid}`).value.trim()); if (!t) return; const msg = { id: Date.now(), type: "a", replyTo: qid, from: currentUser.phoneHash, text: t, time: Date.now() }; DB_DATA.support.push(msg); const ok = await saveData(); if (!ok) { DB_DATA.support = DB_DATA.support.filter(m => m.id !== msg.id); return; } renderSupport(); }
+async function deleteSupportMsg(id) { if (!confirm("مطمئنی می‌خوای این پیام حذف بشه؟")) return; const backup = JSON.parse(JSON.stringify(DB_DATA.support)); DB_DATA.support = DB_DATA.support.filter(m => m.id !== id); const ok = await saveData(); if (!ok) { DB_DATA.support = backup; return; } renderSupport(); }
+
 function changeTeacherDate() { selectedDate = document.getElementById("tDate").value; renderTeacherPanel(); }
-function checkCode() {
-  if (codeInput.value === TEACHER_CODE) {
-    if (!localStorage.getItem("cls_teacher_owner")) localStorage.setItem("cls_teacher_owner", currentUser.phone);
-    isTeacher = true; teacherBadge.classList.remove("hidden"); renderContent();
-  } else alert("❌ کد اشتباه!");
+function checkCode() { 
+  if (codeInput.value === TEACHER_CODE) { 
+    if (!localStorage.getItem("cls_teacher_owner")) localStorage.setItem("cls_teacher_owner", currentUser.phoneHash); 
+    isTeacher = true; 
+    teacherBadge.classList.remove("hidden"); 
+    if (banCheckInterval) { clearInterval(banCheckInterval); banCheckInterval = null; }
+    renderContent(); 
+  } else alert("❌ کد اشتباه!"); 
 }
-async function saveNews() {
-  if (!DB_DATA.news) DB_DATA.news = {};
-  DB_DATA.news[selectedDate] = { lessons: tLessons.value, homework: tHomework.value, supplies: tSupplies.value };
-  await saveData(); alert("✅ اخبار ذخیره شد!"); renderContent();
-}
-async function addGrade() {
-  const phone = gPhone.value.trim(), subject = gSubject.value.trim(), score = gScore.value.trim();
-  if (!phone || !subject || !score) return alert("همه فیلدها را پر کن");
-  DB_DATA.grades.push({ phone, subject, score: Number(score) });
-  await saveData(); alert("✅ نمره ثبت شد!"); renderContent();
+async function saveNews() { 
+  if (!DB_DATA.news) DB_DATA.news = {}; 
+  const oldNews = DB_DATA.news[selectedDate] ? { ...DB_DATA.news[selectedDate] } : null;
+  DB_DATA.news[selectedDate] = { lessons: sanitize(tLessons.value), homework: sanitize(tHomework.value), supplies: sanitize(tSupplies.value) }; 
+  const ok = await saveData(); 
+  if (!ok) { if (oldNews) DB_DATA.news[selectedDate] = oldNews; else delete DB_DATA.news[selectedDate]; return; }
+  alert("✅ اخبار ذخیره شد!"); 
+  renderContent(); 
 }
 
 const authPage = document.getElementById("authPage");
@@ -466,12 +1014,23 @@ const tabsEl = document.getElementById("tabs");
 const contentEl = document.getElementById("content");
 
 async function init() {
+  const savedTheme = localStorage.getItem("cls_theme") || "gaming";
+  if (localStorage.getItem("cls_teacher_owner")) { isTeacher = true; }
+  document.body.className = "theme-" + savedTheme;
   await loadData();
-  const saved = localStorage.getItem("cls_current");
-  if (saved) {
-    const u = DB_DATA.users.find(x => x.phone === saved);
-    if (u) { currentUser = u; isTeacher = (localStorage.getItem("cls_teacher_owner") === u.phone); showApp(); }
+  const savedHash = localStorage.getItem("cls_current");
+  const sessionStart = parseInt(localStorage.getItem("cls_session_start") || "0");
+  if (savedHash) {
+    if (Date.now() - sessionStart > SESSION_TIMEOUT_MS) {
+      localStorage.removeItem("cls_current"); localStorage.removeItem("cls_session_start");
+      authMsg.innerHTML = '<div class="msg warn">⏰ نشست قبلی منقضی شده. دوباره وارد شو.</div>';
+    } else {
+      const u = DB_DATA.users.find(x => x.phoneHash === savedHash);
+      if (u && !u.isBanned) { currentUser = u; isTeacher = (localStorage.getItem("cls_teacher_owner") === u.phoneHash); showApp(); }
+      else if (u && u.isBanned) { alert("حساب شما مسدود شده است."); localStorage.removeItem("cls_current"); }
+    }
   }
+  loginCaptchaAnswer = generateCaptcha("loginCaptchaBox");
 }
 init();
 </script>
